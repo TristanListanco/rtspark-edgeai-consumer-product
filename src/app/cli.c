@@ -20,6 +20,7 @@
 #include "drivers/sdcard.h"
 #include "drivers/spi_flash.h"
 #include "io_probe.h"
+#include "model_bench.h"
 #include "monitor.h"
 #include "sensors.h"
 #include "task.h"
@@ -202,6 +203,18 @@ static void cmd_cap(int argc, char **argv)
     }
 }
 
+/* model | model bench [reps] */
+static void cmd_model(int argc, char **argv)
+{
+    unsigned reps = 100;
+    if (argc >= 2 && strcmp(argv[1], "bench") == 0) {
+        if (argc >= 3) parse_uint(argv[2], &reps, 200);
+        model_bench(reps);
+    } else {
+        model_print_info();
+    }
+}
+
 static void cmd_beep(int argc, char **argv)
 {
     unsigned ms = 200;
@@ -235,6 +248,7 @@ static const struct {
     {"calib", cmd_calib, "IMU offsets and noise at rest (2 s)"},
     {"ioprobe", cmd_ioprobe, "re-probe Wi-Fi, CAN and RS485"},
     {"cap", cmd_cap, "dataset capture (driven by ml/capture.py)"},
+    {"model", cmd_model, "classifier info | model bench [reps]: time it on a stored window"},
     {"beep", cmd_beep, "beep [ms]"},
     {"reboot", cmd_reboot, "software reset"},
 };

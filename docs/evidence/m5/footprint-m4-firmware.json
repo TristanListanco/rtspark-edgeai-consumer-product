@@ -1,0 +1,52 @@
+{
+  "tag": "m4-firmware",
+  "rev": "394cbdf",
+  "commit": "394cbdfccecc1dd55e2e8d55d83e9d4392207a92",
+  "measured_at": "2026-12-20T12:21:07",
+  "build": {
+    "sections": {
+      ".isr_vector": 392,
+      ".text": 60964,
+      ".rodata": 9912,
+      ".ARM.extab": 0,
+      ".ARM": 8,
+      ".preinit_array": 0,
+      ".init_array": 4,
+      ".fini_array": 4,
+      ".data": 536,
+      ".ccmram": 0,
+      ".bss": 72728,
+      "._user_heap_stack": 1536,
+      ".ARM.attributes": 48,
+      ".comment": 69,
+      ".debug_frame": 4204,
+      ".debug_line_str": 506
+    },
+    "flash_used": 71820,
+    "ram_used_static": 74800,
+    "flash_total": 1048576,
+    "ram_total": 131072,
+    "groups": {
+      "features code": {
+        "flash": 0,
+        "ram": 0,
+        "symbols": {}
+      },
+      "model runtime code": {
+        "flash": 0,
+        "ram": 0,
+        "symbols": {}
+      },
+      "model tables": {
+        "flash": 0,
+        "ram": 0,
+        "symbols": {}
+      },
+      "bench only": {
+        "flash": 0,
+        "ram": 0,
+        "symbols": {}
+      }
+    }
+  }
+}

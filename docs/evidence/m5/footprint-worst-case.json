@@ -1,0 +1,175 @@
+{
+  "tag": "worst-case",
+  "measured_at": "2026-12-20T12:21:10",
+  "model": {
+    "kind": "random forest, 20 trees, max_depth 8, fully grown on random data (upper bound of the ml/train.py search space)",
+    "trees": 20,
+    "decision_nodes": 2503,
+    "leaves": 1177,
+    "table_bytes": 24812
+  },
+  "build": {
+    "sections": {
+      ".isr_vector": 392,
+      ".text": 63828,
+      ".rodata": 38976,
+      ".ARM.extab": 0,
+      ".ARM": 8,
+      ".preinit_array": 0,
+      ".init_array": 4,
+      ".fini_array": 4,
+      ".data": 564,
+      ".ccmram": 0,
+      ".bss": 73528,
+      "._user_heap_stack": 1536,
+      ".ARM.attributes": 48,
+      ".comment": 69,
+      ".debug_frame": 4272,
+      ".debug_line_str": 506
+    },
+    "flash_used": 103776,
+    "ram_used_static": 75628,
+    "flash_total": 1048576,
+    "ram_total": 131072,
+    "groups": {
+      "features code": {
+        "flash": 1382,
+        "ram": 0,
+        "symbols": {
+          "acc_std": 134,
+          "ks_features": 1248
+        }
+      },
+      "model runtime code": {
+        "flash": 404,
+        "ram": 0,
+        "symbols": {
+          "ks_baseline": 4,
+          "ks_class_names": 16,
+          "ks_forest_predict_proba": 28,
+          "ks_model_info": 52,
+          "ks_classify": 68,
+          "eml_trees_predict_proba": 236
+        }
+      },
+      "model tables": {
+        "flash": 24840,
+        "ram": 28,
+        "symbols": {
+          "ks_forest": 28,
+          "ks_forest_tree_roots": 80,
+          "ks_forest_leaves": 4708,
+          "ks_forest_nodes": 20024
+        }
+      },
+      "bench only": {
+        "flash": 4476,
+        "ram": 800,
+        "symbols": {
+          "cmd_model": 64,
+          "model_print_info": 104,
+          "report": 144,
+          "model_bench": 564,
+          "cycles": 800,
+          "ks_ref_window": 3600
+        }
+      }
+    }
+  },
+  "bench": {
+    "features_mcu": [
+      4085,
+      51,
+      3914,
+      4281,
+      367,
+      52,
+      65,
+      -78,
+      295,
+      4073,
+      68,
+      76,
+      49,
+      51,
+      4,
+      66,
+      4,
+      9,
+      3,
+      95,
+      94,
+      99,
+      0,
+      2,
+      11,
+      7
+    ],
+    "features_python": [
+      4085,
+      51,
+      3914,
+      4281,
+      367,
+      52,
+      65,
+      -78,
+      295,
+      4073,
+      68,
+      76,
+      49,
+      51,
+      4,
+      66,
+      4,
+      9,
+      3,
+      95,
+      94,
+      99,
+      0,
+      2,
+      11,
+      7
+    ],
+    "features_identical": true,
+    "class": 0,
+    "proba_x1000": [
+      252,
+      248,
+      246,
+      251
+    ],
+    "baseline_class": 0,
+    "timing_cycles": {
+      "features": {
+        "reps": 100,
+        "min": 104326,
+        "median": 104389,
+        "max": 106061,
+        "mhz": 168,
+        "median_us": 621.4,
+        "max_us": 631.3
+      },
+      "classify": {
+        "reps": 100,
+        "min": 7801,
+        "median": 7801,
+        "max": 7934,
+        "mhz": 168,
+        "median_us": 46.4,
+        "max_us": 47.2
+      },
+      "baseline": {
+        "reps": 100,
+        "min": 15,
+        "median": 15,
+        "max": 27,
+        "mhz": 168,
+        "median_us": 0.1,
+        "max_us": 0.2
+      }
+    }
+  }
+}

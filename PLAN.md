@@ -183,23 +183,26 @@ docs/                          # report, diagrams, test plan, evidence/ (logs, p
 
 ---
 
-## M5: Features, baseline, model, footprint check (Week 3) · 15 pts
+## M5: Features, baseline, model, footprint check (Week 3) · 15 pts · pipeline + footprint spike ✅ 2026-12-20; **training waits for the M4 dataset**
+
+*Done without data (see `docs/evidence/m5/README.md`): feature spec v1 in Python and integer C, bit-identical on host and MCU; baseline, model selection and export code tested end to end on a synthetic scratch dataset (never committed or reported); emlearn threshold bug found and fixed (13.6 % disagreement before, 0 after); worst-case footprint spike on the board: 9.9 % flash, +828 B RAM, 668 µs window-to-decision. Still to do once the dataset is frozen: run `ml/train.py`, explain the misclassifications, re-measure with `ml/footprint.py --tag model --port ...`.*
 
 **Do**
-- [ ] **Features/DSP:**
+- [x] **Features/DSP:**
   - per-axis and magnitude statistics: mean, std, min/max, RMS, peak-to-peak, mean-crossings
   - FFT band energies, only if the signal is periodic
   - light/proximity statistics (mean, delta, max)
   - Write **one feature spec** that the Python code and the C code both implement exactly.
-- [ ] **Baseline:** a threshold/rule classifier (e.g., accel-magnitude std plus a light threshold), evaluated on the same held-out sessions.
-- [ ] **Model:** a small MLP or a decision tree / random forest in scikit-learn, exported to C with `emlearn`. Edge Impulse with the EON compiler is an alternative. Tune with **GroupKFold by session**, and only touch the held-out sessions for the final evaluation.
+  - *(Done: `docs/03-feature-spec.md`, `ml/features.py`, `src/model/features.c`, parity test `ml/test_features.py`. No FFT: CARRIED's walking rhythm is captured by `acc_mag_cross`; revisit only if CV shows CARRIED/ROUGH confusion.)*
+- [ ] **Baseline:** a threshold/rule classifier (e.g., accel-magnitude std plus a light threshold), evaluated on the same held-out sessions. *(Code ready: rule from `docs/01-concept.md` §4.3, thresholds grid-searched on train, same rule in C as the M6 fallback.)*
+- [ ] **Model:** a small MLP or a decision tree / random forest in scikit-learn, exported to C with `emlearn`. Edge Impulse with the EON compiler is an alternative. Tune with **GroupKFold by session**, and only touch the held-out sessions for the final evaluation. *(Code ready: 28 pre-declared tree/forest candidates, leave-one-plan-session-out CV, test evaluated once and logged.)*
 - [ ] **Metrics:**
   - confusion matrix
   - per-class precision, recall, and F1, plus macro-F1
   - baseline vs. model table
   - an explanation of the misclassifications and any class imbalance
-- [ ] **Footprint spike:** drop the exported model into the M3 firmware right away. Measure the Flash/RAM it adds (from the linker map file) and time one inference. This is the "verify it fits before finishing the UI" check.
-- [ ] Record versions: Python, scikit-learn, exporter, `arm-none-eabi-gcc`, FreeRTOS kernel, STM32CubeF4.
+- [x] **Footprint spike:** drop the exported model into the M3 firmware right away. Measure the Flash/RAM it adds (from the linker map file) and time one inference. This is the "verify it fits before finishing the UI" check. *(Done with the worst-case model of the search space; repeat with the trained model.)*
+- [ ] Record versions: Python, scikit-learn, exporter, `arm-none-eabi-gcc`, FreeRTOS kernel, STM32CubeF4. *(`ml/train.py` writes them into `report.md`.)*
 
 **Evidence:** `ml/train.py` (or a notebook) with a fixed seed, the training config, exported model files, a metrics report, and plots. Store them in `docs/evidence/m5/`.
 **Done when:** the model beats the baseline on held-out sessions (or you can explain why it doesn't) and fits with a comfortable memory margin. Tag `m5-model`.

@@ -7,6 +7,11 @@
 | `dataset.py` | shared definitions: labels, session plan and split, trim/window/hop, file readers, freeze check |
 | `check_dataset.py` | M4 cleaning: file/manifest/split checks and rule-based window exclusions (`--write` saves them) |
 | `freeze_dataset.py` | freeze the dataset into `data/FREEZE.json` before training (`--verify` re-checks the hashes) |
+| `features.py` | the 26 integer features of [docs/03-feature-spec.md](../docs/03-feature-spec.md) (same as `src/model/features.c`) |
+| `test_features.py` | compiles the C features on the host and checks they are bit-identical to Python |
+| `train.py` | M5: threshold baseline, model selection by leave-one-session-out CV, held-out test, C export |
+| `model_export.py` | scikit-learn tree/forest to C via emlearn, with integer-exact thresholds |
+| `footprint.py` | firmware flash/RAM per component and on-MCU timing (`model bench`); worst-case spike; reference window |
 
 Python 3.12 pipeline: capture, features, baseline, training, export to C.
 
