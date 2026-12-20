@@ -4,6 +4,11 @@
  * Transfers use DMA and block the calling task on a notification until the
  * HAL completion/error callback fires, so other tasks keep running.
  * IRQ priorities 6 (>= configMAX_SYSCALL_INTERRUPT_PRIORITY: callbacks notify tasks).
+ *
+ * Re-detect (`sd`, M7 T6): every sd_init() first puts SDIO and its DMA streams back to
+ * their reset state, and the 4-bit switch is done with CMD55 + ACMD6 directly. The HAL's
+ * HAL_SD_ConfigWideBusOperation() first reads the SCR in a loop whose timeout is
+ * 0xFFFFFFFF ms; a re-detect once left the console task spinning there for good.
  */
 #include "drivers/sdcard.h"
 
@@ -76,6 +81,35 @@ static void hw_setup(void)
     HAL_NVIC_EnableIRQ(DMA2_Stream6_IRQn);
 }
 
+/* SDIO and both DMA streams back to their reset state, whatever an earlier transfer, an
+ * error or a pulled card left behind (flags, masks, DMAEN, FIFO, a stream still armed) */
+static void sdio_reset(void)
+{
+    HAL_NVIC_DisableIRQ(SDIO_IRQn);
+    __HAL_RCC_SDIO_FORCE_RESET();
+    __HAL_RCC_SDIO_RELEASE_RESET();
+    dma_setup(&hdma_rx, DMA2_Stream3, DMA_PERIPH_TO_MEMORY); /* DeInit + Init: stream off, flags cleared */
+    dma_setup(&hdma_tx, DMA2_Stream6, DMA_MEMORY_TO_PERIPH);
+    memset(&hsd, 0, sizeof hsd);
+    __HAL_LINKDMA(&hsd, hdmarx, hdma_rx);
+    __HAL_LINKDMA(&hsd, hdmatx, hdma_tx);
+    HAL_NVIC_ClearPendingIRQ(SDIO_IRQn);
+    HAL_NVIC_EnableIRQ(SDIO_IRQn);
+}
+
+/* 4-bit bus without the SCR read: the 4-bit bus is mandatory for SD memory cards (SD
+ * Physical Layer spec), and every step here has a bounded command timeout. Same steps as
+ * HAL_SD_ConfigWideBusOperation() otherwise. */
+static bool bus_4bit(void)
+{
+    if ((SDIO_GetResponse(hsd.Instance, SDIO_RESP1) & SDMMC_CARD_LOCKED) != 0U) return false;
+    if (SDMMC_CmdAppCommand(hsd.Instance, (uint32_t)hsd.SdCard.RelCardAdd << 16U) != HAL_SD_ERROR_NONE) return false;
+    if (SDMMC_CmdBusWidth(hsd.Instance, 2U) != HAL_SD_ERROR_NONE) return false;
+    hsd.Init.BusWide = SDIO_BUS_WIDE_4B;
+    (void)SDIO_Init(hsd.Instance, hsd.Init);
+    return SDMMC_CmdBlockLength(hsd.Instance, BLOCKSIZE) == HAL_SD_ERROR_NONE;
+}
+
 static bool wait_transfer(void)
 {
     if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(XFER_TIMEOUT_MS)) == 0 || xfer_error) {
@@ -96,7 +130,9 @@ sd_info_t sd_init(void)
         configASSERT(sd_lock != NULL);
         hw_setup();
     }
+    xSemaphoreTake(sd_lock, portMAX_DELAY);
     memset(&info, 0, sizeof info);
+    sdio_reset();
 
     hsd.Instance = SDIO;
     hsd.Init.ClockEdge = SDIO_CLOCK_EDGE_RISING;
@@ -107,8 +143,7 @@ sd_info_t sd_init(void)
     hsd.Init.ClockDiv = 2;
     hsd.State = HAL_SD_STATE_RESET;
 
-    xSemaphoreTake(sd_lock, portMAX_DELAY);
-    if (HAL_SD_Init(&hsd) != HAL_OK || HAL_SD_ConfigWideBusOperation(&hsd, SDIO_BUS_WIDE_4B) != HAL_OK) {
+    if (HAL_SD_Init(&hsd) != HAL_OK || !bus_4bit()) {
         info.error = (int)hsd.ErrorCode;
         HAL_SD_DeInit(&hsd);
         xSemaphoreGive(sd_lock);

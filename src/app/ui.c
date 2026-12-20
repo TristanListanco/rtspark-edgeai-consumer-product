@@ -165,9 +165,12 @@ static void play(uint8_t snd)
         [SND_REMINDER] = {reminder, 1}, [SND_OK] = {ok, 3}, [SND_ERROR] = {error, 1}, [SND_ARMING] = {arming, 3},
         [SND_ARMED] = {armed, 5}, [SND_TICK] = {tick, 1},
     };
+    static const char *const names[SND_COUNT] = {"NONE", "CARE", "ALERT", "ALARM", "FAULT", "REMINDER",
+                                                 "OK", "ERROR", "ARMING", "ARMED", "TICK"};
     if (snd == SND_NONE || snd >= SND_COUNT || pat[snd].p == NULL) return;
     if (capture_active()) return; /* dataset recording: no product sounds */
     buzzer_play(pat[snd].p, pat[snd].n);
+    if (inference_trace()) console_printf("U,sound,%s", names[snd]); /* M7: observed response */
 }
 
 static void led_set(uint8_t r, uint8_t g, uint8_t b)
@@ -282,7 +285,11 @@ static void apply(const prod_actions_t *a, uint32_t now)
     if (a->sound != SND_NONE) play(a->sound);
     if (a->sound == SND_ALARM) next_alarm_ms = now + 1500U;
     if (a->sound == SND_ALERT) next_alert_ms = now + 2000U;
-    if (a->show_summary) summary_until = now + SUMMARY_MS;
+    if (a->show_summary) {
+        summary_until = now + SUMMARY_MS;
+        if (inference_trace()) console_printf("U,summary");
+    }
+    if (a->stop_sound && inference_trace()) console_printf("U,stop");
     if (a->save_config) save_config(); /* new code: salt mixed with RNG entropy in product.c */
     if (a->nav) {
         screen = (screen_t)((screen + SCR_COUNT + (unsigned)(a->nav > 0 ? 1 : SCR_COUNT - 1)) % SCR_COUNT);
@@ -329,9 +336,12 @@ static void apply(const prod_actions_t *a, uint32_t now)
 }
 
 /* repeating sounds while a mode lasts */
+#define ALARM_PATTERN_MS 1300U /* play(): 4 x 250 ms beeps with 100 ms gaps */
+
 static void sound_tick(uint32_t now)
 {
-    if (prod.mode == MODE_ALARM && now - prod.mode_since_ms < PROD_ALARM_SOUND_MS &&
+    /* the last repeat must also end within PROD_ALARM_SOUND_MS (safety limit) */
+    if (prod.mode == MODE_ALARM && now - prod.mode_since_ms + ALARM_PATTERN_MS <= PROD_ALARM_SOUND_MS &&
         (int32_t)(now - next_alarm_ms) >= 0) {
         play(SND_ALARM);
         next_alarm_ms = now + 1500U;
@@ -745,6 +755,14 @@ static void ui_task(void *arg)
                    (idle & 8U) ? "high" : "low");
 
     self_test();
+    /* T7: label the product honestly before it starts */
+    lcd_fill(COLOR_BLACK);
+    lcd_text(24, 40, "KeepSafe Box", COLOR_WHITE, COLOR_BLACK, 2);
+    lcd_text(32, 96, "EXPERIMENTAL PROTOTYPE", COLOR_YELLOW, COLOR_BLACK, 1);
+    lcd_text(4, 120, "not a security or medical", COLOR_WHITE, COLOR_BLACK, 1);
+    lcd_text(4, 136, "device: awareness only", COLOR_WHITE, COLOR_BLACK, 1);
+    lcd_text(4, 200, FW_VERSION, COLOR_GRAY, COLOR_BLACK, 1);
+    vTaskDelay(pdMS_TO_TICKS(2000));
     load_config();
     post_event(EV_BOOT, 0, 0);
     xQueueReset(result_q); /* windows from the self-test time are stale */
@@ -800,7 +818,10 @@ static void ui_task(void *arg)
             draw_header(now);
             draw_state_rows();
         }
-        if (result_in) inference_note_response(&r, cycles_now()); /* LED frame started + LCD state redrawn */
+        if (result_in) { /* LED frame started + LCD state rows redrawn (status screen) */
+            uint32_t us = inference_note_response(&r, cycles_now());
+            if (inference_trace()) console_printf("A,%lu,%lu,%s", r.n, us, screen_names[screen]);
+        }
         if (result_in || a.n_ev || a.nav || now - last_draw >= REFRESH_MS || redraw_all) {
             draw(now);
             last_draw = now;

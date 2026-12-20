@@ -58,6 +58,8 @@ void sensors_scan_all(void);
 void sensors_get(sensor_snapshot_t *out);
 /* Copy the IMU period min/max and restart the window. */
 void sensors_take_period(uint32_t *min_us, uint32_t *max_us);
+/* `stats`: IMU samples vs 10 ms slots on the board clock since start (missed samples, AC6) */
+void sensors_print_counters(void);
 
 const char *sensor_health_str(sensor_health_t h);
 

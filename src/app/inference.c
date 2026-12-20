@@ -162,9 +162,10 @@ static void count(const infer_result_t *r)
 static void print_trace(const infer_result_t *r)
 {
     /* one machine-readable line per window, for the M7 analysis scripts */
-    console_printf("I,%lu,%lu,%s,%s,%u,%u,%u,%u,%u,%u,%02x,%lu,%u,%u,%u%s%s", r->n, r->end_ms, ks_state_names[r->raw],
-                   ks_state_names[r->state], r->votes, r->conf_pct, r->p_pm[0], r->p_pm[1], r->p_pm[2], r->p_pm[3],
-                   r->fault, r->cycles, r->max_gap_ms, r->stuck_run, r->saturated, r->by_rule ? ",rule" : "",
+    console_printf("I,%lu,%lu,%s,%s,%u,%u,%u,%u,%u,%u,%02x,%lu,%u,%u,%u,%s%s%s", r->n, r->end_ms,
+                   ks_state_names[r->raw], ks_state_names[r->state], r->votes, r->conf_pct, r->p_pm[0], r->p_pm[1],
+                   r->p_pm[2], r->p_pm[3], r->fault, r->cycles, r->max_gap_ms, r->stuck_run, r->saturated,
+                   r->model_cls >= 0 ? ks_state_names[r->model_cls] : "-", r->by_rule ? ",rule" : "",
                    r->forced ? ",forced" : "");
 }
 
@@ -209,15 +210,16 @@ static void inference_task(void *arg)
     }
 }
 
-void inference_note_response(const infer_result_t *r, uint32_t now_cycles)
+uint32_t inference_note_response(const infer_result_t *r, uint32_t now_cycles)
 {
-    if (r->raw == KS_FAULT && r->fault == INF_FAULT_NODATA) return; /* no sample to measure from */
+    if (r->raw == KS_FAULT && r->fault == INF_FAULT_NODATA) return 0; /* no sample to measure from */
     uint32_t c = now_cycles - r->end_cycles;
     taskENTER_CRITICAL();
     resp_cyc[n_resp % STAT_N] = c;
     n_resp++;
     if (c > resp_max) resp_max = c;
     taskEXIT_CRITICAL();
+    return c / (SystemCoreClock / 1000000U);
 }
 
 static void print_dist(const char *what, const uint32_t *ring, uint32_t total, uint32_t max_ever)

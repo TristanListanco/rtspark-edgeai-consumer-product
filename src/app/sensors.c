@@ -22,6 +22,7 @@ static ap3216c_t light;
 static aht_t env;
 
 static sensor_snapshot_t snap;
+static volatile uint32_t imu_t0_ms; /* board time of the sensor loop's first slot (AC6 counters) */
 static volatile sensor_inject_t inject_kind;
 static volatile uint32_t inject_until_ms;
 static unsigned i2c1_found = 0;
@@ -129,6 +130,7 @@ static void sensor_task(void *arg)
         uint32_t now_cycles = cycles_now();
         uint32_t period_us = cycles_to_us(now_cycles - prev_cycles);
         prev_cycles = now_cycles;
+        if (imu_t0_ms == 0U) imu_t0_ms = HAL_GetTick() - IMU_PERIOD_MS + 1U; /* this slot counts */
         sensor_inject_t inj = inject_kind;
         if (inj != INJECT_NONE && (int32_t)(HAL_GetTick() - inject_until_ms) >= 0) inj = inject_kind = INJECT_NONE;
 
@@ -262,6 +264,22 @@ void sensors_get(sensor_snapshot_t *out)
     xSemaphoreTake(snap_lock, portMAX_DELAY);
     *out = snap;
     xSemaphoreGive(snap_lock);
+}
+
+void sensors_print_counters(void)
+{
+    /* missed = 10 ms slots elapsed on the board clock since the loop started, minus IMU
+     * samples read: read errors and slots lost to a stall both count */
+    const uint32_t now = HAL_GetTick();
+    sensor_snapshot_t s;
+    sensors_get(&s);
+    const uint32_t periods = imu_t0_ms ? (now - imu_t0_ms) / IMU_PERIOD_MS : 0U;
+    const uint32_t missed = periods > s.imu_samples + 1U ? periods - s.imu_samples - 1U : 0U; /* 1: slot in progress */
+    console_printf("sensors: imu %lu samples in %lu periods of 10 ms: missed %lu (%lu.%03lu %%), read errors %lu, "
+                   "late wake-ups %lu, saturated %lu; light %lu samples, %lu errors",
+                   s.imu_samples, periods, missed, periods ? missed * 100U / periods : 0U,
+                   periods ? (missed * 100000U / periods) % 1000U : 0U, s.imu_errors, s.imu_overruns,
+                   s.imu_saturated, s.light_samples, s.light_errors);
 }
 
 void sensors_take_period(uint32_t *min_us, uint32_t *max_us)

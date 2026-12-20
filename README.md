@@ -2,7 +2,7 @@
 
 BCA182 Embedded Systems Programming, Laboratory Activity No. 4 (MSU-IIT).
 
-> **Status:** M0–M3 done. M4 capture, cleaning and freeze tooling done; dataset recording in progress ([data/PROTOCOL.md](data/PROTOCOL.md)). M5 features, baseline, training/export pipeline and on-target footprint spike done ([docs/evidence/m5/](docs/evidence/m5/README.md)); training waits for the frozen dataset. M6 product firmware done and checked on the board with the placeholder model ([docs/evidence/m6/](docs/evidence/m6/README.md)): windowing, sensor validation, inference, decision logic, LCD/LED/buzzer feedback, flash event log, golden-vector replay. Concept: **KeepSafe Box** ([docs/01-concept.md](docs/01-concept.md)). FreeRTOS bring-up: [docs/02-bringup-freertos.md](docs/02-bringup-freertos.md). Verified hardware + diagnostics: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md). Features: [docs/03-feature-spec.md](docs/03-feature-spec.md). Next: record the dataset, then train.
+> **Status:** M0–M3 done. M4 capture, cleaning and freeze tooling done; dataset recording in progress ([data/PROTOCOL.md](data/PROTOCOL.md)). M5 features, baseline, training/export pipeline and on-target footprint spike done ([docs/evidence/m5/](docs/evidence/m5/README.md)); training waits for the frozen dataset. M6 product firmware done and checked on the board with the placeholder model ([docs/evidence/m6/](docs/evidence/m6/README.md)): windowing, sensor validation, inference, decision logic, LCD/LED/buzzer feedback, flash event log, golden-vector replay. M7 test plan written before any test ([docs/05-test-plan.md](docs/05-test-plan.md)), test tools ready and checked on the board in simulation; the tests themselves wait for the trained model. Concept: **KeepSafe Box** ([docs/01-concept.md](docs/01-concept.md)). FreeRTOS bring-up: [docs/02-bringup-freertos.md](docs/02-bringup-freertos.md). Verified hardware + diagnostics: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md). Features: [docs/03-feature-spec.md](docs/03-feature-spec.md). Next: record the dataset, then train.
 > See [PLAN.md](PLAN.md) for milestones.
 
 This is an original consumer product on the RT-Thread **RT-Spark (STM32F407ZGT6)** board. It reads onboard sensors, runs a trained ML model **on the microcontroller**, and responds to the user locally, with no Internet connection required.
@@ -48,20 +48,22 @@ Connect to the ST-LINK virtual COM port (115200 8N1), e.g. `pio device monitor`.
 | Command | Purpose |
 |---|---|
 | `help` | list commands |
+| `version` | firmware version and model (trained or PLACEHOLDER) |
 | `diag` | live self-test of every component (console + LCD page) |
 | `live on` / `live off` | 1 Hz timestamped sensor readings (+ RTOS stats every 30 s) |
-| `stats` / `stats reset` | FreeRTOS heap / stack / CPU table, inference timing (median, p95), event-log counters |
+| `stats` / `stats reset` | FreeRTOS heap / stack / CPU table, IMU samples vs 10 ms slots (missed samples), inference and response timing (median, p95), event-log counters |
 | `rtc set YYYY-MM-DD HH:MM:SS` | set the clock (kept across resets) |
 | `flash test` | write/verify/erase test on the blank last flash sector |
 | `calib` | IMU offsets and noise at rest |
 | `model` / `model bench [n]` | classifier info; time features + classifier + baseline on a stored real window |
-| `infer` / `infer trace on\|off` / `infer force <class> [n]` | inference counters; one `I,...` line per window; test hook that makes the next n windows report a class (marked FORCED everywhere) |
+| `infer` / `infer trace on\|off` / `infer force <class> [n]` | inference counters; trace: one `I,...` line per window, `A,...` response time, `U,...` sounds and summaries; test hook that makes the next n windows report a class (marked FORCED everywhere) |
+| `trial <id> <class> <s> [sim]` | M7 system-test cues (3 beeps, GO, STOP), driven by `ml/system_test.py` |
 | `prod` / `prod arm` / `prod disarm` | product mode and state; service-console arm and disarm (logged as SERVICE) |
 | `storage` / `storage limits <RH> <T> <min>` / `storage offset <C>` | storage rule state; change the limits (0 min = 10 s test) or the temperature correction; saved in flash |
 | `log [n]` / `log info` | newest events read back from the SPI flash log; log counters |
 | `fault imu\|stuck\|light [ms]` / `fault off` | inject read errors or a stuck IMU (test T6; refused during a capture) |
 | `replay` | golden-vector mode, driven by `ml/replay.py` |
-| `i2cscan`, `ioprobe`, `sd`, `beep`, `reboot` | scans, Wi-Fi/CAN/RS485 probes, SD re-detect, buzzer, reset |
+| `i2cscan`, `ioprobe`, `sd`, `beep`, `reboot` | scans, Wi-Fi/CAN/RS485 probes, SD re-detect (SDIO reset first; safe to repeat with or without a card), buzzer, reset |
 
 Scripted evidence capture (types commands for you):
 
@@ -113,6 +115,23 @@ sh test/host/run.sh                                               # decision log
 .venv/bin/python ml/replay.py --port <VCP port> --source test     # golden vectors, after training
 .venv/bin/python ml/replay.py --port <VCP port> --source bench [--worst-case]   # before training
 ```
+
+## System tests (M7)
+
+The plan, with procedures and pass criteria fixed before any test, is [docs/05-test-plan.md](docs/05-test-plan.md). The tests run on a committed build with the trained model: `ml/system_test.py` refuses anything else. Each run saves its raw console log and conditions to `docs/evidence/m7/`, and `ml/analyze_tests.py` computes every reported number from those files:
+
+```sh
+.venv/bin/python ml/system_test.py --port <VCP port> --set-rtc faults          # T6
+.venv/bin/python ml/system_test.py --port <VCP port> trials --label OPENED --participant P02 \
+    --location room3 --lighting dark --surface desk                             # T1, per class
+.venv/bin/python ml/system_test.py --port <VCP port> trials --armed --label OPENED --trials 5 ...   # T1b
+.venv/bin/python ml/system_test.py --port <VCP port> soak --minutes 20         # T4
+.venv/bin/python ml/system_test.py --port <VCP port> readlog                   # T5, after the battery run
+.venv/bin/python ml/system_test.py --port <VCP port> storage --t-limit 85      # AC9
+.venv/bin/python ml/analyze_tests.py                                            # results.md / results.json
+```
+
+`--simulate` checks the tools before the model is trained: it forces each trial's class and writes to a scratch folder, never to the evidence.
 
 ## ML environment
 
