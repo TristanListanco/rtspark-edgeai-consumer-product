@@ -67,6 +67,7 @@ Connect to the ST-LINK virtual COM port (115200 8N1), e.g. `pio device monitor`.
 | `fault imu\|stuck\|light [ms]` / `fault off` | inject read errors or a stuck IMU (test T6; refused during a capture) |
 | `cap start <LABEL> <SESSION>` / `cap trial <n> <s>` / `cap stop` | capture mode (M4): streams the raw 100 Hz samples of each cued trial; driven by `ml/capture.py` |
 | `replay` | golden-vector mode, driven by `ml/replay.py` |
+| `matrix` / `matrix demo` / `matrix show <n>` | LED matrix legend and the indicator shown now; show each indicator for 3 s; hold one for 10 s |
 | `i2cscan`, `ioprobe`, `sd`, `beep`, `reboot` | scans, Wi-Fi/CAN/RS485 probes, SD re-detect (SDIO reset first; safe to repeat with or without a card), buzzer, reset |
 
 Scripted evidence capture (types commands for you):
@@ -111,6 +112,26 @@ The LCD shows the decided state, its confidence and votes, what was sensed (lid 
 | LEFT / RIGHT | previous / next screen | LEFT: calibrate the lid-tilt reference (box closed, at rest). RIGHT: set a new 4-key code (enter it twice) |
 | DOWN | — | diagnostics self-test page |
 | while armed | every key is a code digit (factory code UP UP DOWN DOWN until you set one) | ignored |
+
+**LED matrix (status light).** All 19 LEDs show one indicator at a time. Two rules:
+
+- The **colour** says what it is about: green = disarmed, yellow = storage, blue = armed, red = someone is handling the armed box, purple = sensor fault.
+- The **rhythm** says how urgent it is: steady = settled; slow blink = the box is waiting for you (something to read, or the lid to close); fast flash = act now.
+
+| Matrix | Meaning | What to do |
+|---|---|---|
+| green, steady | disarmed, nothing new | — |
+| green, slow blink | disarmed; something happened since your last check (opened, carried, rough, fault, wrong code) | read the LCD (EVENTS screen), then press UP |
+| yellow, steady | storage warning: too humid or too hot right now | see the STORAGE screen |
+| yellow, slow blink | storage warning, and something new to read | press UP |
+| blue, slow blink | arming | close the lid within 30 s (UP cancels) |
+| blue, steady | armed | — |
+| blue, fast flash | lid opened while armed | enter the code within 15 s |
+| red, slow blink | armed box is being carried | enter the code |
+| red, fast flash | alarm (the sound stops after 30 s; the flashing goes on) | enter the code |
+| purple, double blink | sensor fault: no decisions until it clears | read the LCD, run `diag` |
+
+If several apply, the one higher in this order wins: alarm, grace, sensor fault, carried while armed, armed or arming, storage, disarmed. The matrix follows the product mode, not each classifier window, so it does not flicker while the box is handled. The LCD always says the same thing in words. `matrix` on the console prints this legend and what is shown now; `matrix demo` steps through every indicator for 3 s each.
 
 Events (state changes, alarms, faults, storage warnings, acks) go to the SPI flash with RTC timestamps (`log`), whether or not a microSD card is present. Check the board end to end, and the model on the MCU against Python:
 

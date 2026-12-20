@@ -64,6 +64,8 @@ The storage warning is a **rule**, not a class: RH ≥ 70 % or T ≥ 30 °C sust
 - A window below 60 % confidence counts as UNCERTAIN.
 - The decided state changes only when 2 of the last 3 windows agree.
 
+**Status light:** the 19-LED matrix shows one indicator at a time. The colour says what it is about (green disarmed, yellow storage, blue armed, red intrusion, purple sensor fault), and the rhythm says how urgent it is (steady; slow blink = waiting for the owner; fast flash = act now). It follows the product mode, not each classifier window. The full legend is in the README.
+
 **Every alert says why:** the LCD shows the state, the confidence and the sensed values behind it (lid tilt, light, motion, peak g). Every alert is also audible and visible, with the state in words (accessibility, AC12).
 
 ### 1.5 Acceptance criteria (design targets, fixed in M1)
@@ -97,7 +99,7 @@ Verified on the board on 2026-11-01 by the same FreeRTOS firmware that became th
 | AP3216C light/proximity/IR | I2C2, 0x1E | mode register read back; live readings | **Primary:** lid opening (light). **Context:** proximity |
 | AHT20/AHT21 temperature/RH | bit-banged I2C PE0/PE1, 0x38 | AHT2x init 0xBE accepted, CRC-8 passes | **Context:** storage rule |
 | ST7789V3 LCD 240×240 | FSMC 8-bit | RDDID 81 81 B3; by eye | **UI:** state, reason, values, diagnostics |
-| 19 × WS2812 LED matrix | TIM3_CH2 PWM + DMA | DMA frames complete; by eye | **UI:** state colour and pattern |
+| 19 × WS2812 LED matrix | TIM3_CH2 PWM + DMA | DMA frames complete; by eye | **UI:** status light (colour = situation, rhythm = urgency) |
 | Buzzer | TIM8_CH2N, 2.7 kHz | by ear | **UI:** alert patterns |
 | 4 keys | EXTI, active-low | 253 presses + 4 long presses logged | **UI:** acknowledge, arm, code, screens, diagnostics |
 | LED_R / LED_G | GPIO, active-low | by eye | **UI:** heartbeat, fault/alarm |
@@ -400,6 +402,7 @@ The test plan section 4 adds three improvements, each evaluated from the M7 logs
   - The AHT20 reads 32–37 °C in a normal room, and the RH reads low (section 2), so the default "≥ 30 °C for 10 min" warning fires on a desk.
   - `storage offset` corrects the temperature, but the offset is 0 until it is measured against a reference thermometer.
   - Mitigations planned in M3 and not done: sleeping the CPU in idle (`WFI`), and dew-point–based limits.
+- **LED matrix light inside the closed box.** The matrix is on the same board as the light sensor. On a desk it made no measurable difference (12.37–12.84 lx in every matrix state, [matrix-light-desk.log](evidence/m8/matrix-light-desk.log)). Light reflected inside the closed box is checked once before recording (PROTOCOL section 2, step 5).
 - **Not a security or medical device.** It provides awareness and a deterrent only.
   - The 4-key code has 256 values. It is stored as a salted hash, but that does not resist guessing.
   - Pulling the power stops the box. The events logged before that stay in flash.

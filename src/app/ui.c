@@ -181,28 +181,79 @@ static void led_set(uint8_t r, uint8_t g, uint8_t b)
     if (ws2812_show()) led_last = v;
 }
 
+/*
+ * LED matrix: one indicator at a time, all 19 LEDs in one colour, all at the same brightness.
+ *   Colour = what it is about: green disarmed, yellow storage, blue armed, red intrusion,
+ *            purple sensor fault.
+ *   Rhythm = how urgent: steady = settled; slow blink = the box is waiting for you
+ *            (something to read and acknowledge with UP, or the lid to close);
+ *            fast flash = act now (enter the code); double blink = the box cannot see.
+ * The matrix follows the product mode, not the classifier's state, so its own light can
+ * never feed back into the light sensor's next decision. Every rhythm is made of 100 ms
+ * slots, the UI loop's tick, so blinks stay even. `matrix` on the console lists them all.
+ */
+enum { PAT_STEADY, PAT_SLOW, PAT_FAST, PAT_DOUBLE };
+typedef enum {
+    IND_OK, IND_NEW, IND_STORAGE, IND_STORAGE_NEW, IND_ARMING, IND_ARMED, IND_GRACE, IND_REMOVAL, IND_ALARM,
+    IND_FAULT, IND_COUNT
+} led_ind_t;
+static const struct {
+    const char *look, *meaning;
+    uint8_t r, g, b, pat;
+} led_ind[IND_COUNT] = {
+    [IND_OK] = {"green, steady", "disarmed, nothing new", 0, LVL, 0, PAT_STEADY},
+    [IND_NEW] = {"green, slow blink", "disarmed, something happened since your last check: read the LCD, press UP",
+                 0, LVL, 0, PAT_SLOW},
+    [IND_STORAGE] = {"yellow, steady", "storage warning: too humid or too hot right now (STORAGE screen)", LVL,
+                     LVL * 2U / 3U, 0, PAT_STEADY},
+    [IND_STORAGE_NEW] = {"yellow, slow blink", "storage warning, and something new to read: press UP", LVL,
+                         LVL * 2U / 3U, 0, PAT_SLOW},
+    [IND_ARMING] = {"blue, slow blink", "arming: close the lid within 30 s (UP cancels)", 0, 0, LVL, PAT_SLOW},
+    [IND_ARMED] = {"blue, steady", "armed", 0, 0, LVL, PAT_STEADY},
+    [IND_GRACE] = {"blue, fast flash", "lid opened while armed: enter the code within 15 s", 0, 0, LVL, PAT_FAST},
+    [IND_REMOVAL] = {"red, slow blink", "armed box is being carried: enter the code", LVL, 0, 0, PAT_SLOW},
+    [IND_ALARM] = {"red, fast flash", "alarm: enter the code", LVL, 0, 0, PAT_FAST},
+    [IND_FAULT] = {"purple, double blink", "sensor fault: no decisions until it clears (LCD, diag)", LVL * 2U / 3U,
+                   0, LVL, PAT_DOUBLE},
+};
+static volatile int8_t led_preview = -1; /* `matrix demo` / `matrix show`: indicator shown instead */
+static volatile uint32_t led_preview_until;
+static volatile int8_t led_now = IND_OK;
+
+/* Highest priority first: what needs the owner most. */
+static led_ind_t led_indicator(const product_t *p)
+{
+    if (p->mode == MODE_ALARM) return IND_ALARM;
+    if (p->mode == MODE_GRACE) return IND_GRACE;
+    if (p->state == PS_FAULT) return IND_FAULT;
+    if (p->mode == MODE_ARMED) return p->alerting ? IND_REMOVAL : IND_ARMED;
+    if (p->mode == MODE_ARMING) return IND_ARMING;
+    if (p->storage_warn) return p->unread ? IND_STORAGE_NEW : IND_STORAGE;
+    return p->unread ? IND_NEW : IND_OK;
+}
+
+static bool led_lit(uint8_t pat, uint32_t now)
+{
+    const uint32_t slot = now / TICK_MS; /* 100 ms */
+    switch (pat) {
+    case PAT_SLOW: return slot % 10U < 5U;                          /* 1 Hz: 0.5 s on, 0.5 s off */
+    case PAT_FAST: return slot % 4U < 2U;                           /* 2.5 Hz: 0.2 s on, 0.2 s off */
+    case PAT_DOUBLE: return slot % 10U == 0U || slot % 10U == 2U;   /* two 0.1 s blinks, then 0.7 s dark */
+    default: return true;
+    }
+}
+
 static void led_update(uint32_t now)
 {
-    const bool fast = (now / 125U) % 2U, slow = (now / 500U) % 2U;
-    switch (prod.mode) {
-    case MODE_ALARM: led_set(fast ? LVL : 0, 0, 0); return;
-    case MODE_GRACE: led_set(LVL, slow ? LVL / 2U : 0, 0); return;
-    case MODE_ARMING: led_set(slow ? LVL / 3U : 0, 0, 0); return;
-    default: break;
+    led_ind_t ind = led_indicator(&prod);
+    const int8_t pv = led_preview;
+    if (pv >= 0) {
+        if ((int32_t)(now - led_preview_until) < 0) ind = (led_ind_t)pv;
+        else led_preview = -1;
     }
-    switch (prod.state) {
-    case PS_CARRIED: led_set(0, 0, LVL); break;
-    case PS_OPENED: led_set(LVL, LVL, 0); break;
-    case PS_ROUGH: led_set(LVL, LVL / 3U, 0); break;
-    case PS_FAULT: led_set(slow ? LVL : 0, 0, slow ? LVL : 0); break;
-    case PS_STARTING: led_set(3, 3, 3); break;
-    default: /* IDLE */
-        if (prod.mode == MODE_ARMED) led_set(4, 0, 0);
-        else if (prod.storage_warn) led_set(0, LVL / 2U, LVL / 2U);
-        else led_set(0, 6, 0);
-        break;
-    }
-    if (prod.mode == MODE_ARMED && prod.alerting) led_set(fast ? LVL : 0, 0, fast ? 0 : LVL);
+    led_now = (int8_t)ind;
+    if (led_lit(led_ind[ind].pat, now)) led_set(led_ind[ind].r, led_ind[ind].g, led_ind[ind].b);
+    else led_set(0, 0, 0);
 }
 
 static void save_config(void)
@@ -771,7 +822,9 @@ static void ui_task(void *arg)
     uint32_t last_draw = 0;
 
     for (;;) {
-        QueueSetMemberHandle_t m = xQueueSelectFromSet(qset, pdMS_TO_TICKS(TICK_MS));
+        /* wake on the 100 ms grid, so the LED rhythms (led_lit) stay even */
+        const uint32_t wait = TICK_MS - HAL_GetTick() % TICK_MS;
+        QueueSetMemberHandle_t m = xQueueSelectFromSet(qset, pdMS_TO_TICKS(wait));
         const uint32_t now = HAL_GetTick();
         prod_actions_t a = {0};
         bool result_in = false;
@@ -851,6 +904,32 @@ void ui_product_snapshot(product_t *out)
 {
     taskENTER_CRITICAL();
     *out = prod_copy;
+    taskEXIT_CRITICAL();
+}
+
+unsigned ui_matrix_count(void)
+{
+    return IND_COUNT;
+}
+
+bool ui_matrix_info(unsigned i, const char **look, const char **meaning)
+{
+    if (i >= IND_COUNT) return false;
+    *look = led_ind[i].look;
+    *meaning = led_ind[i].meaning;
+    return true;
+}
+
+unsigned ui_matrix_now(void)
+{
+    return (unsigned)led_now;
+}
+
+void ui_matrix_preview(int i, uint32_t ms)
+{
+    taskENTER_CRITICAL();
+    led_preview_until = HAL_GetTick() + ms;
+    led_preview = (int8_t)((i >= 0 && i < (int)IND_COUNT) ? i : -1);
     taskEXIT_CRITICAL();
 }
 

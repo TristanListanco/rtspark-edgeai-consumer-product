@@ -26,6 +26,12 @@ The handout says every student must be able to explain the firmware, the model, 
 - **USB OTG:** not used.
 - All of these are in the proposed exception list: [02-hardware-inventory.md](02-hardware-inventory.md) section 5.
 
+**Q: What does the LED matrix tell me?**
+- One indicator at a time. The colour says what it is about: green disarmed, yellow storage, blue armed, red someone handling the armed box, purple sensor fault.
+- The rhythm says how urgent: steady = settled, slow blink = the box is waiting for you (read and press UP, or close the lid), fast flash = act now (enter the code).
+- It follows the product mode, not every classifier window, so it doesn't flicker while you handle the box, and its own light can't feed back into the light sensor.
+- `matrix demo` shows all ten patterns; the README has the legend.
+
 **Q: How did you verify the inventory?**
 - One integrated self-test (`diag`, or hold DOWN): 19 checks, 17 PASS, 0 FAIL, 2 ABSENT ([evidence/m3/serial-m3-final.log](evidence/m3/serial-m3-final.log)).
 - I also found where the handout and BSP are wrong for this board: AHT20 not AHT10, W25Q64 not W25Q128, no EEPROM.

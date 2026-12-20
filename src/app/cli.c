@@ -20,6 +20,7 @@
 #include "drivers/rw007.h"
 #include "drivers/sdcard.h"
 #include "drivers/spi_flash.h"
+#include "drivers/ws2812.h"
 #include "eventlog.h"
 #include "inference.h"
 #include "io_probe.h"
@@ -403,6 +404,39 @@ static void cmd_replay(int argc, char **argv)
     replay_run();
 }
 
+/* matrix | matrix demo | matrix show <n> */
+static void cmd_matrix(int argc, char **argv)
+{
+    const char *look, *meaning;
+    const unsigned n = ui_matrix_count();
+    unsigned i;
+    if (argc == 2 && strcmp(argv[1], "demo") == 0) {
+        for (i = 0; i < n && ui_matrix_info(i, &look, &meaning); i++) {
+            ui_matrix_preview((int)i, 3000);
+            console_printf("matrix demo %u/%u: %s = %s", i + 1U, n, look, meaning);
+            vTaskDelay(pdMS_TO_TICKS(3000));
+        }
+        ui_matrix_preview(-1, 0);
+        console_printf("matrix demo: done, back to live");
+        return;
+    }
+    if (argc == 3 && strcmp(argv[1], "show") == 0 && parse_uint(argv[2], &i, n) && i >= 1U &&
+        ui_matrix_info(i - 1U, &look, &meaning)) {
+        ui_matrix_preview((int)(i - 1U), 10000);
+        console_printf("matrix: showing %s for 10 s (%s)", look, meaning);
+        return;
+    }
+    if (argc != 1) {
+        console_printf("usage: matrix | matrix demo | matrix show <1-%u>", n);
+        return;
+    }
+    if (ui_matrix_info(ui_matrix_now(), &look, &meaning))
+        console_printf("matrix: now %s = %s (frames sent %lu)", look, meaning, ws2812_frames_done());
+    console_printf("matrix: colour = what it is about, rhythm = how urgent (steady settled, slow blink waiting "
+                   "for you, fast flash act now)");
+    for (i = 0; i < n && ui_matrix_info(i, &look, &meaning); i++) console_printf("  %2u %-21s %s", i + 1U, look, meaning);
+}
+
 static void cmd_beep(int argc, char **argv)
 {
     unsigned ms = 200;
@@ -445,6 +479,7 @@ static const struct {
     {"log", cmd_log, "last [n] events from SPI flash | log info"},
     {"prod", cmd_prod, "product state | prod arm | prod disarm (service)"},
     {"storage", cmd_storage, "storage rule | limits <RH> <T> <min> | offset <C>"},
+    {"matrix", cmd_matrix, "LED matrix legend and what it shows now | demo | show <n>"},
     {"beep", cmd_beep, "beep [ms]"},
     {"reboot", cmd_reboot, "software reset"},
 };

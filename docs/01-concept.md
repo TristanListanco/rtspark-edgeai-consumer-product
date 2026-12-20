@@ -95,6 +95,7 @@ Changes from the M1 draft, made in M6: the long press is the key driver's 1.5 s 
 - Arming fails (error tone, logged) if the lid is still OPENED, or a sensor is faulty, when the 30 s exit delay ends. Classifier events during the exit delay never alert.
 - Storage rule: the warning clears 2 %RH / 0.5 °C below the limit (hysteresis), and a reading outside −40…85 °C or 0…100 %RH, or no reading for 15 s, turns the check off with an "ENV FAULT" event.
 - A window whose accelerometer or gyroscope is clipped on more than 5 % of samples is ROUGH by rule (marked RULE): the M4 cleaning keeps such windows out of the training data, so the model never saw one.
+- **LED matrix, revised 2026-12-20** because the M6 version was hard to read: it gave each classifier state its own colour, used red for four different things, and ran some states so dim they looked off. Now the colour says what the indicator is about (green disarmed, yellow storage, blue armed, red intrusion, purple sensor fault), and the rhythm says how urgent it is (steady, slow blink = waiting for you, fast flash = act now). It follows the product mode, not each classifier window, so the matrix's own light cannot feed back into the light sensor's next decision. Legend: README, "Using the product".
 
 ### 5.3 Explainable feedback
 

@@ -219,7 +219,7 @@ docs/                          # report, diagrams, test plan, evidence/ (logs, p
 - [x] **Inference pipeline:** window → `ks_features` (same spec as Python) → `ks_classify` → 60 % confidence threshold (UNCERTAIN) → 2-of-3 vote → decision logic (`src/app/product.c`, concept 5.1, 56 host unit checks). Clipped windows give ROUGH by rule.
 - [x] **User feedback:**
   - the LCD shows the decided state, confidence, votes, what was sensed (tilt, light, motion, peak g), the model probabilities and the action taken; four screens (status, events, storage, sensors)
-  - WS2812 colours per state and mode (alarm flashes red), buzzer patterns (care chirp, removal alert, grace ticks, alarm, fault chirp, reminder), and LED_R blinking on fault or alarm
+  - WS2812 status light per mode (revised 2026-12-20: colour = situation, rhythm = urgency; legend in the README and `matrix`), buzzer patterns (care chirp, removal alert, grace ticks, alarm, fault chirp, reminder), and LED_R blinking on fault or alarm
   - keys: acknowledge/mute, arm, disarm code, set code, calibrate (lid tilt), diagnostics (concept 5.2)
 - [x] **Logging:** RTC-timestamped events in the W25Q64 (top 1 MB: 30,720-event ring + settings), CRC-checked, read back with `log`. The microSD card is not involved, so the product runs without one.
 - [ ] **Optional comms task:** not done. The RW007 stays in reset; the product is offline by design.
