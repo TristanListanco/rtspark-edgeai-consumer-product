@@ -1,0 +1,89 @@
+$ ~/.platformio/penv/bin/pio run -t upload
+Processing rt_spark (platform: ststm32@20.0.0; framework: stm32cube; board: rt_spark)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Firmware version: m4-capture-tools-1-g394cbdf-dirty
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/rt_spark.html
+PLATFORM: ST STM32 (20.0.0) > RT-Thread RT-Spark (Spark-1, STM32F407ZGT6)
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (stlink) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-dfuutil @ 1.11.241029 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - tool-openocd @ 3.1200.7 (12.0) 
+ - tool-stm32duino @ 1.0.1 
+ - tool-stm32flash @ 0.7.0 
+ - toolchain-gccarmnoneeabi @ 1.140201.0 (14.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 61 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- FreeRTOS-Kernel @ 11.3.2
+|-- emlearn @ 0.23.2
+Building in release mode
+Checking size .pio/build/rt_spark/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [======    ]  56.5% (used 74092 bytes from 131072 bytes)
+Flash: [=         ]   9.9% (used 103368 bytes from 1048576 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, jlink, stlink
+CURRENT: upload_protocol = stlink
+Uploading .pio/build/rt_spark/firmware.elf
+========================= [SUCCESS] Took 5.38 seconds =========================
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:45)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x0800fa58 msp: 0x20020000
+** Programming Started **
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+[     2.941] i2c scan i2c1: 0 device(s), scan took 2890 ms, 110 bus recoveries
+[     2.941] i2c scan i2c2: 0x10  ES8388 audio codec
+[     2.941] i2c scan i2c2: 0x1e  AP3216C light/proximity
+[     2.944] i2c scan i2c2: 0x68  ICM20608 IMU
+[     2.944] i2c scan i2c2: 3 device(s), scan took 3 ms, 0 bus recoveries
+[     2.951] i2c scan i2c3: 0x38  AHT temp/humidity
+[     2.959] i2c scan i2c3: 1 device(s), scan took 15 ms, 0 bus recoveries
+[     3.069] ICM20608: ok (addr 0x68, WHO_AM_I 0xaf), +/-8 g, +/-1000 dps, ODR 100 Hz
+[     3.084] AP3216C: ok (addr 0x1e), ALS range 0..5162 lx, PS + IR on
+[     3.134] AHT: ok (addr 0x38, variant AHT20/21)
+[     3.134] RTC: LSE 32.768 kHz crystal, 2026-12-20 12:21:24 (kept across reset)
+[     3.134] SPI flash: W25Q64, 8192 KB, JEDEC ef 40 17
+[     3.144] microSD: SDHC/SDXC 'SD32G' 30448 MB, block 0 signature 0x55AA ok
+[     4.308] Wi-Fi RW007: INT/BUSY went high after 665 ms, 2 header tries, last reply magic 98badcfe 10325476 -> present; held in reset (not used)
+[     4.326] CAN1 probe: PB8 driven high, PB9 driven high, frame LEC 3 -> transceiver echoes TX; no other node on the bus
+[     4.336] RS485 probe (PG8=receive): PC7 floating, PG9 driven high -> transceiver RO on PG9 (USART6_RX)
+[     4.337] init done (33944 B heap free)
+[     4.337] cli: ready, type 'help'
+[     4.602] LCD: RDDID 81 81 b3 -> ST7789V3 ok
+[     4.602] LED matrix: 19 x WS2812 on PA7 (TIM3_CH2 + DMA1 Stream5)
+[     4.602] buzzer: PB0 TIM8_CH2N 2700 Hz
+[     4.605] keys: idle level UP=high DOWN=high LEFT=high RIGHT=high (pressed = opposite)
+[     4.605] selftest: LCD full red
+[     5.010] selftest: LCD full green
+[     5.415] selftest: LCD full blue
+[     5.820] selftest: LCD full white
+[     6.225] selftest: buzzer beep-beep (2700 Hz)
+[     6.225] selftest: LED matrix all red
+[     6.725] selftest: LED matrix all green
+[     7.225] selftest: LED matrix all blue
+[     7.725] selftest: done
+model bench 100
+[     8.448] model: PLACEHOLDER (not trained on the dataset): WORST-CASE SIZE SPIKE: 20 trees x depth 8, random data, not a classifier
+[     8.448] model: I,1,20,2503,1177,24812,1
+[     8.448] model: baseline ROUGH if acc_mag_max > 32767, OPENED if als_max > 32767, CARRIED if acc_mag_std > 32767
+[     8.449] model: F,4085,51,3914,4281,367,52,65,-78,295,4073,68,76,49,51,4,66,4,9,3,95,94,99,0,2,11,7
+[     8.449] model: P,0,252,248,246,251  (IDLE)
+[     8.449] model: B,0  (IDLE)
+[     8.523] model: T,features,100,104326,104389,106061,168  (median 621.4 us)
+[     8.529] model: T,classify,100,7801,7801,7934,168  (median 46.4 us)
+[     8.529] model: T,baseline,100,15,15,27,168  (median 0.1 us)
+[     8.529] model: window-to-decision 668 us median (features + classify) of a 1000 ms hop

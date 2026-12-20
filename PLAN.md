@@ -174,66 +174,75 @@ docs/                          # report, diagrams, test plan, evidence/ (logs, p
   - variation plan: different people, surfaces, orientations, rooms, times of day
 - [x] Add a **capture mode** to the firmware. A button or serial command starts and stops a labeled recording, which streams CSV over UART and/or logs to SD, with session ID, label, timestamp, and sequence counter. A host script `ml/capture.py` saves one file per session. *(Done: serial streaming via DMA console, beep-guided trials, 1000/1000 samples per 10 s trial, 0 drops in bench tests. SD logging not built: no card in the kit.)*
 - [ ] **Watch the USB cable.** A taut cable distorts IMU data. Use a power bank with SD logging, or a long slack cable, and keep that setup the same for data capture and real use.
-- [ ] **YOU:** record sessions A, B, C (+ C2 dark for OPENED) and D (test) from `data/PROTOCOL.md` §5. **Volume:** per class, ≥30 training windows and ≥10 held-out test windows, each from **separate recording sessions**. Aim for about 50 + 15 so exclusions don't drop you below the minimum.
+- [ ] **YOU:** record sessions A, B, C (+ C2 dark for OPENED) and D (test) from `data/PROTOCOL.md` §5, with `ml/capture.py --session A|B|C|C2|D` (the split follows from the letter). **Volume:** per class, ≥30 training windows and ≥10 held-out test windows, each from **separate recording sessions**. Aim for about 50 + 15 so exclusions don't drop you below the minimum.
 - [ ] Do **not** record the M7 system-test trials yet. They must come after the model is frozen.
-- [ ] Clean the data: drop invalid reads (error flags, saturation, stuck values) and record every exclusion in `data/EXCLUSIONS.md`.
+- [ ] Clean the data: drop invalid reads (error flags, saturation, stuck values) and record every exclusion in `data/EXCLUSIONS.md`. *(Tooling ready 2026-12-20: `ml/check_dataset.py` applies pre-declared rules and writes `data/exclusions.csv` and the generated block in `EXCLUSIONS.md`; `ml/freeze_dataset.py` hashes everything into `data/FREEZE.json`. See `data/PROTOCOL.md` §7. Also fixed: the capture header line was cut off at 200 bytes, losing humidity and lux, so re-flash before recording.)*
 - [x] Write `data/manifest.csv` with columns: file, session, label, anonymized participant ID, date, location, rates, split, notes. *(`ml/capture.py` appends rows automatically; `ml/dataset_status.py` checks the counts.)*
 
 **Done when:** the dataset is frozen and the **session-level train/test split** is decided and committed *before* any training. Tag `m4-dataset`.
 
 ---
 
-## M5: Features, baseline, model, footprint check (Week 3) · 15 pts
+## M5: Features, baseline, model, footprint check (Week 3) · 15 pts · pipeline + footprint spike ✅ 2026-12-20; **training waits for the M4 dataset**
+
+*Done without data (see `docs/evidence/m5/README.md`): feature spec v1 in Python and integer C, bit-identical on host and MCU; baseline, model selection and export code tested end to end on a synthetic scratch dataset (never committed or reported); emlearn threshold bug found and fixed (13.6 % disagreement before, 0 after); worst-case footprint spike on the board: 9.9 % flash, +828 B RAM, 668 µs window-to-decision. Still to do once the dataset is frozen: run `ml/train.py`, explain the misclassifications, re-measure with `ml/footprint.py --tag model --port ...`.*
 
 **Do**
-- [ ] **Features/DSP:**
+- [x] **Features/DSP:**
   - per-axis and magnitude statistics: mean, std, min/max, RMS, peak-to-peak, mean-crossings
   - FFT band energies, only if the signal is periodic
   - light/proximity statistics (mean, delta, max)
   - Write **one feature spec** that the Python code and the C code both implement exactly.
-- [ ] **Baseline:** a threshold/rule classifier (e.g., accel-magnitude std plus a light threshold), evaluated on the same held-out sessions.
-- [ ] **Model:** a small MLP or a decision tree / random forest in scikit-learn, exported to C with `emlearn`. Edge Impulse with the EON compiler is an alternative. Tune with **GroupKFold by session**, and only touch the held-out sessions for the final evaluation.
+  - *(Done: `docs/03-feature-spec.md`, `ml/features.py`, `src/model/features.c`, parity test `ml/test_features.py`. No FFT: CARRIED's walking rhythm is captured by `acc_mag_cross`; revisit only if CV shows CARRIED/ROUGH confusion.)*
+- [ ] **Baseline:** a threshold/rule classifier (e.g., accel-magnitude std plus a light threshold), evaluated on the same held-out sessions. *(Code ready: rule from `docs/01-concept.md` §4.3, thresholds grid-searched on train, same rule in C as the M6 fallback.)*
+- [ ] **Model:** a small MLP or a decision tree / random forest in scikit-learn, exported to C with `emlearn`. Edge Impulse with the EON compiler is an alternative. Tune with **GroupKFold by session**, and only touch the held-out sessions for the final evaluation. *(Code ready: 28 pre-declared tree/forest candidates, leave-one-plan-session-out CV, test evaluated once and logged.)*
 - [ ] **Metrics:**
   - confusion matrix
   - per-class precision, recall, and F1, plus macro-F1
   - baseline vs. model table
   - an explanation of the misclassifications and any class imbalance
-- [ ] **Footprint spike:** drop the exported model into the M3 firmware right away. Measure the Flash/RAM it adds (from the linker map file) and time one inference. This is the "verify it fits before finishing the UI" check.
-- [ ] Record versions: Python, scikit-learn, exporter, `arm-none-eabi-gcc`, FreeRTOS kernel, STM32CubeF4.
+- [x] **Footprint spike:** drop the exported model into the M3 firmware right away. Measure the Flash/RAM it adds (from the linker map file) and time one inference. This is the "verify it fits before finishing the UI" check. *(Done with the worst-case model of the search space; repeat with the trained model.)*
+- [ ] Record versions: Python, scikit-learn, exporter, `arm-none-eabi-gcc`, FreeRTOS kernel, STM32CubeF4. *(`ml/train.py` writes them into `report.md`.)*
 
 **Evidence:** `ml/train.py` (or a notebook) with a fixed seed, the training config, exported model files, a metrics report, and plots. Store them in `docs/evidence/m5/`.
 **Done when:** the model beats the baseline on held-out sessions (or you can explain why it doesn't) and fits with a comfortable memory margin. Tag `m5-model`.
 
 ---
 
-## M6: Integrated product firmware with on-device inference (Weeks 3–4) · 20 + 15 pts
+## M6: Integrated product firmware with on-device inference (Weeks 3–4) · 20 + 15 pts · firmware ✅ 2026-12-20 with the placeholder model; **battery run and the trained model still to do**
+
+*Done and checked on the board (see `docs/evidence/m6/README.md`): every part of the product runs end to end, but the model is still the M5 placeholder, which answers UNCERTAIN for every window (p = 0.25 per class), so the box decides nothing on its own until `ml/train.py` has run. The decision logic was driven on the board with forced classifier outputs (`infer force`, marked FORCED), and with the keys by hand. Still to do: re-flash with the trained model, run `ml/replay.py --source test` (golden vectors) and `ml/m6_check.py`, and the "on battery, no network" run below. Then tag `m6-integrated`.*
 
 **Do**
-- [ ] Implement the task architecture (draft below). Use `vTaskDelayUntil` or timer-triggered sampling, never busy-waits. Pass data between tasks with queues, task notifications, mutexes, and event groups.
-- [ ] **Sensor validation:** apply range checks, stuck-value detection, and I²C error checks. Reject an invalid window and show `SENSOR FAULT` instead of a prediction.
-- [ ] **Inference pipeline:** window → features (same spec as Python) → model → post-processing (e.g., confidence threshold or 2-of-3 vote) → decision logic.
-- [ ] **User feedback:**
-  - LCD shows the state, the confidence, the key sensed values, and **why** the action was taken
-  - LED color and buzzer patterns for alerts
-  - buttons for acknowledge/mute, calibrate, and diagnostics
-- [ ] **Logging:** write RTC-timestamped events to SPI flash or SD. If the SD card is missing, the product keeps running.
-- [ ] **Optional comms task:** Wi-Fi telemetry that never blocks, uses timeouts and reconnect, and falls back to local-only operation.
-- [ ] **Golden-vector check:** add a replay mode that sends held-out windows over UART. Compare the MCU's predictions with Python's and report the agreement percentage. This proves the MCU runs the exported model correctly.
-- [ ] **Instrumentation:** a serial `stats` command prints per-task stack high-water marks, current and min-ever free heap, run-time stats, and inference timing (DWT cycle counter). Add stack-overflow and malloc-failed hooks. A watchdog is optional.
+- [x] Implement the task architecture (table below). Sampling uses `xTaskDelayUntil`; no busy-waits. Data moves through a mutex-protected sample window with a task notification every 100 samples, a result queue, a queue set in the UI task (keys + results + CLI requests), a log queue, and the `ks_status` event group (fault/alarm/armed bits, read by the heartbeat LED).
+- [x] **Sensor validation:** the M4 cleaning rules run on every window on the MCU (gap > 15 ms, 50 identical IMU frames, light error or > 300 ms stale, 1.5 s without IMU data). An invalid window shows `SENSOR FAULT: <sensor>` and gives no prediction. I²C errors were already handled per read since M3. Range checks apply to the environment readings (−40…85 °C, 0…100 %RH) and the replay input. The `fault imu|stuck|light` command injects each fault for test T6. Measured: fault shown 0.3–1.5 s after injection, with no prediction from any faulty window.
+- [x] **Inference pipeline:** window → `ks_features` (same spec as Python) → `ks_classify` → 60 % confidence threshold (UNCERTAIN) → 2-of-3 vote → decision logic (`src/app/product.c`, concept 5.1, 56 host unit checks). Clipped windows give ROUGH by rule.
+- [x] **User feedback:**
+  - the LCD shows the decided state, confidence, votes, what was sensed (tilt, light, motion, peak g), the model probabilities and the action taken; four screens (status, events, storage, sensors)
+  - WS2812 colours per state and mode (alarm flashes red), buzzer patterns (care chirp, removal alert, grace ticks, alarm, fault chirp, reminder), and LED_R blinking on fault or alarm
+  - keys: acknowledge/mute, arm, disarm code, set code, calibrate (lid tilt), diagnostics (concept 5.2)
+- [x] **Logging:** RTC-timestamped events in the W25Q64 (top 1 MB: 30,720-event ring + settings), CRC-checked, read back with `log`. The microSD card is not involved, so the product runs without one.
+- [ ] **Optional comms task:** not done. The RW007 stays in reset; the product is offline by design.
+- [x] **Golden-vector check:** `replay` mode + `ml/replay.py`. Before training: 90/90 windows with identical features and classes on the placeholder, and on the largest model the search can select (20 trees × depth 8). After training: `--source test` against scikit-learn's predictions (`docs/evidence/m5/golden.csv`).
+- [x] **Instrumentation:** `stats` prints stack high-water marks, current and min-ever free heap, run-time stats, inference timing (DWT, median/p95 over the last 256 windows) and response time (newest sample → LCD/LED updated). Stack-overflow and malloc-failed hooks have been active since M2. No watchdog.
+- [ ] **Done when:** on battery with no network, the board senses, infers and responds, and diagnostics still reach every component. *Needs the trained model and a battery run by hand.*
 
-**Done when:** on battery with no network, the board senses, infers, and responds, and diagnostics still reach every component. Tag `m6-integrated`.
+### FreeRTOS task table (measured with `stats`, `docs/evidence/m6/integration-check.log`)
 
-### Draft FreeRTOS task table (replace numbers with measured values)
-
-| Task | Function | Priority | Stack (words) | Period / trigger | Communication |
+| Task | Function | Priority | Stack (B), peak / allocated | Period / trigger | Communication |
 |---|---|---|---|---|---|
-| `SensorTask` | Sample IMU and light/proximity, validate, timestamp, fill window | 4 | 512 | 10 ms (`vTaskDelayUntil`) | I²C mutex → `windowQueue` |
-| `EnvTask` | AHT10 temperature/humidity, storage-condition check | 2 | 256 | 1 s | Mutex-protected env struct |
-| `InferenceTask` | Features, model, decision | 3 | 1024–2048 | Each window (~1 s) | `windowQueue` → `resultQueue`, `logQueue` |
-| `UiTask` | LCD, LED, buzzer, modes, button handling | 2 | 768 | 50 ms and events | `resultQueue`, button event group (from EXTI) |
-| `LoggerTask` | RTC-stamped events to flash/SD | 1 | 1024 | On event | `logQueue`, SPI/SDIO mutex |
-| `ConsoleTask` | Serial CLI: `diag`, `stats`, `capture`, `replay` | 1 | 512 | On RX | UART stream buffer |
-| `CommsTask` (opt.) | Wi-Fi telemetry, reconnect | 1 | 1024 | 10 s / event | `telemetryQueue`, timeouts |
+| `sensor` | IMU 100 Hz + light 10 Hz, health, window fill | 4 | 404 / 2,044 | 10 ms (`xTaskDelayUntil`) | snapshot mutex; window mutex + notification to `inference`; capture stream |
+| `inference` | validate, features, model, threshold, vote | 3 | 1,284 / 3,068 | notification every 100 samples (1 s); 1.5 s timeout = no data | window → `result_q`; `ks_status` fault bits |
+| `keys` | debounce, press/long/release | 3 | 204 / 1,020 | EXTI → task notification; 20 ms debounce, 50 ms while held | → `key_q` |
+| `ui` | decision logic, LCD, LEDs, buzzer | 2 | 1,396 / 4,092 | queue set (`key_q`, `result_q`, `cmd_q`) or 100 ms | → `log_q`; `ks_status` mode bits |
+| `env` | AHT20 temperature/humidity | 2 | 220 / 1,532 | 5 s | snapshot mutex |
+| `buzzer` | tone patterns | 2 | 152 / 636 | `buzzer_q`, stop notification | — |
+| `capture` | dataset streaming (M4) | 2 | 280 / 2,044 | stream buffer | console |
+| `logger` | events + settings → SPI flash | 1 | 884 / 2,044 | `log_q` | SPI2 mutex (driver) |
+| `cli` | service console, replay | 1 | 988 / 4,092 | console RX | `cmd_q` to `ui` |
+| `monitor`, `heartbeat` | live readings; LED_G / LED_R | 1 | 504 / 2,044; 112 / 508 | 1 s; 250 ms | `ks_status` |
+
+Lowest free stack: 56 % (`logger`); min-ever free heap 25,280 of 65,536 B; CPU 88.6 % idle over 163 s. Firmware 109,748 B flash (10.5 %), 96,500 B static RAM (73.6 %, including the 64 KB FreeRTOS heap).
 
 ---
 

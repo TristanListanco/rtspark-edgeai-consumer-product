@@ -1,0 +1,225 @@
+prod disarm
+[    47.372] product: request sent (service console, logged)
+infer force IDLE 4
+[    47.976] test hook: the next 4 windows report IDLE (marked FORCED in the trace and the log)
+stats reset
+[    53.589] inference statistics reset
+infer trace on
+[    54.179] inference trace on: I,n,end_ms,raw,state,votes,conf%,p_IDLE,p_CARRIED,p_OPENED,p_ROUGH (per mille),fault,cycles,max_gap_ms,stuck_run,saturated[,rule][,forced]
+[    54.428] I,49,54427,UNCERTAIN,IDLE,0,25,251,251,251,251,00,102987,10,1,0
+model
+[    54.736] model: PLACEHOLDER (not trained on the dataset): placeholder: no trained model yet, always IDLE
+[    54.736] model: I,1,1,1,1,16,1
+[    54.736] model: baseline ROUGH if acc_mag_max > 32767, OPENED if als_max > 32767, CARRIED if acc_mag_std > 32767
+prod
+[    55.301] product: mode DISARMED, state IDLE for 5 s, unread 0, code DEFAULT
+[    55.301] storage: over, timing; T 32.49 C (offset 0), RH 72.09 %; limits RH >= 70.00 % or T >= 30.00 C for 600 s
+[    55.428] I,50,55427,UNCERTAIN,IDLE,0,25,251,251,251,251,00,102969,10,1,0
+infer force CARRIED 3
+[    55.922] test hook: the next 3 windows report CARRIED (marked FORCED in the trace and the log)
+[    56.428] I,51,56427,CARRIED,IDLE,0,100,251,251,251,251,00,102962,10,1,0,forced
+[    57.428] I,52,57427,CARRIED,CARRIED,2,100,251,251,251,251,00,103032,10,1,0,forced
+[    57.442] event: STATE #79 2026-12-20 14:05:10 CARRIED DISARMED | DISARMED CARRIED conf 100 | peak 1606 mg, 114 lx, tilt 26 deg | placeholder model | forced
+[    58.428] I,53,58427,CARRIED,CARRIED,3,100,251,251,251,251,00,103044,10,1,0,forced
+[    59.428] I,54,59427,UNCERTAIN,CARRIED,2,25,251,251,251,251,00,102867,10,1,0
+infer force ROUGH 3
+[    60.074] test hook: the next 3 windows report ROUGH (marked FORCED in the trace and the log)
+[    60.428] I,55,60427,ROUGH,CARRIED,1,100,251,251,251,251,00,102769,10,1,0,forced
+[    61.428] I,56,61427,ROUGH,ROUGH,2,100,251,251,251,251,00,103097,10,1,0,forced
+[    61.442] event: STATE #80 2026-12-20 14:05:14 ROUGH DISARMED | DISARMED ROUGH conf 100 | peak 1075 mg, 94 lx, tilt 33 deg | placeholder model | forced
+[    62.428] I,57,62427,ROUGH,ROUGH,3,100,251,251,251,251,00,103038,10,1,0,forced
+[    63.428] I,58,63427,UNCERTAIN,ROUGH,2,25,251,251,251,251,00,103043,10,1,0
+infer force OPENED 3
+[    64.237] test hook: the next 3 windows report OPENED (marked FORCED in the trace and the log)
+[    64.428] I,59,64427,OPENED,ROUGH,1,100,251,251,251,251,00,102860,10,1,0,forced
+[    65.428] I,60,65427,OPENED,OPENED,2,100,251,251,251,251,00,102743,10,1,0,forced
+[    65.442] event: STATE #81 2026-12-20 14:05:18 OPENED DISARMED | DISARMED OPENED conf 100 | peak 1307 mg, 114 lx, tilt 17 deg | placeholder model | forced
+[    66.428] I,61,66427,OPENED,OPENED,3,100,251,251,251,251,00,102349,10,1,0,forced
+[    67.428] I,62,67427,UNCERTAIN,OPENED,2,25,251,251,251,251,00,102324,10,1,0
+infer force IDLE 40
+[    68.402] test hook: the next 40 windows report IDLE (marked FORCED in the trace and the log)
+[    68.428] I,63,68427,IDLE,OPENED,1,100,251,251,251,251,00,102318,10,1,0,forced
+[    69.428] I,64,69427,IDLE,IDLE,2,100,251,251,251,251,00,102233,10,1,0,forced
+[    69.442] event: STATE #82 2026-12-20 14:05:22 IDLE DISARMED | DISARMED IDLE conf 100 | peak 1007 mg, 117 lx, tilt 15 deg | placeholder model | forced
+[    70.428] I,65,70427,IDLE,IDLE,3,100,251,251,251,251,00,102195,10,1,0,forced
+[    71.428] I,66,71427,IDLE,IDLE,3,100,251,251,251,251,00,102222,10,1,0,forced
+prod arm
+[    72.006] product: request sent (service console, logged)
+[    72.007] event: ARMING #83 2026-12-20 14:05:25 ARMING 30s | ARMING IDLE conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[    72.428] I,67,72427,IDLE,IDLE,3,100,251,251,251,251,00,102260,10,1,0,forced
+[    73.428] I,68,73427,IDLE,IDLE,3,100,251,251,251,251,00,102264,10,1,0,forced
+[    74.428] I,69,74427,IDLE,IDLE,3,100,251,251,251,251,00,102289,10,1,0,forced
+[    75.428] I,70,75427,IDLE,IDLE,3,100,251,251,251,251,00,102243,10,1,0,forced
+[    76.428] I,71,76427,IDLE,IDLE,3,100,251,251,251,251,00,102320,10,1,0,forced
+[    77.428] I,72,77427,IDLE,IDLE,3,100,251,251,251,251,00,102295,10,1,0,forced
+[    78.428] I,73,78427,IDLE,IDLE,3,100,251,251,251,251,00,102232,10,1,0,forced
+[    79.428] I,74,79427,IDLE,IDLE,3,100,251,251,251,251,00,102259,10,1,0,forced
+[    80.428] I,75,80427,IDLE,IDLE,3,100,251,251,251,251,00,102274,10,1,0,forced
+[    81.428] I,76,81427,IDLE,IDLE,3,100,251,251,251,251,00,102269,10,1,0,forced
+[    82.428] I,77,82427,IDLE,IDLE,3,100,251,251,251,251,00,102247,10,1,0,forced
+[    83.428] I,78,83427,IDLE,IDLE,3,100,251,251,251,251,00,102278,10,1,0,forced
+[    84.428] I,79,84427,IDLE,IDLE,3,100,251,251,251,251,00,102218,10,1,0,forced
+[    85.428] I,80,85427,IDLE,IDLE,3,100,251,251,251,251,00,102190,10,1,0,forced
+[    86.428] I,81,86427,IDLE,IDLE,3,100,251,251,251,251,00,102260,10,1,0,forced
+[    87.428] I,82,87427,IDLE,IDLE,3,100,251,251,251,251,00,102270,10,1,0,forced
+[    88.428] I,83,88427,IDLE,IDLE,3,100,251,251,251,251,00,102282,10,1,0,forced
+[    89.428] I,84,89427,IDLE,IDLE,3,100,251,251,251,251,00,102260,10,1,0,forced
+[    90.428] I,85,90427,IDLE,IDLE,3,100,251,251,251,251,00,102272,10,1,0,forced
+[    91.428] I,86,91427,IDLE,IDLE,3,100,251,251,251,251,00,102234,10,1,0,forced
+[    92.428] I,87,92427,IDLE,IDLE,3,100,251,251,251,251,00,102280,10,1,0,forced
+[    93.428] I,88,93427,IDLE,IDLE,3,100,251,251,251,251,00,102206,10,1,0,forced
+[    94.428] I,89,94427,IDLE,IDLE,3,100,251,251,251,251,00,102281,10,1,0,forced
+[    95.428] I,90,95427,IDLE,IDLE,3,100,251,251,251,251,00,102180,10,1,0,forced
+[    96.428] I,91,96427,IDLE,IDLE,3,100,251,251,251,251,00,102254,10,1,0,forced
+[    97.428] I,92,97427,IDLE,IDLE,3,100,251,251,251,251,00,102330,10,1,0,forced
+[    98.428] I,93,98427,IDLE,IDLE,3,100,251,251,251,251,00,102272,10,1,0,forced
+[    99.428] I,94,99427,IDLE,IDLE,3,100,251,251,251,251,00,102191,10,1,0,forced
+[   100.428] I,95,100427,IDLE,IDLE,3,100,251,251,251,251,00,102199,10,1,0,forced
+[   101.428] I,96,101427,IDLE,IDLE,3,100,251,251,251,251,00,102223,10,1,0,forced
+[   102.074] event: ARMED #84 2026-12-20 14:05:55 ARMED | ARMED IDLE conf 100 | peak 1008 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   102.428] I,97,102427,IDLE,IDLE,3,100,251,251,251,251,00,102383,10,1,0,forced
+[   103.428] I,98,103427,IDLE,IDLE,3,100,251,251,251,251,00,102325,10,1,0,forced
+[   104.428] I,99,104427,IDLE,IDLE,3,100,251,251,251,251,00,102278,10,1,0,forced
+[   105.428] I,100,105427,IDLE,IDLE,3,100,251,251,251,251,00,102213,10,1,0,forced
+infer force CARRIED 3
+[   105.618] test hook: the next 3 windows report CARRIED (marked FORCED in the trace and the log)
+[   106.428] I,101,106427,CARRIED,IDLE,2,100,251,251,251,251,00,102209,10,1,0,forced
+[   107.428] I,102,107427,CARRIED,CARRIED,2,100,251,251,251,251,00,102186,10,1,0,forced
+[   107.449] event: STATE #85 2026-12-20 14:06:00 CARRIED ARMED | ARMED CARRIED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   107.449] event: ALERT #86 2026-12-20 14:06:00 ALERT removal? | ARMED CARRIED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   108.428] I,103,108427,CARRIED,CARRIED,3,100,251,251,251,251,00,102332,10,1,0,forced
+[   109.428] I,104,109427,UNCERTAIN,CARRIED,2,25,251,251,251,251,00,102370,10,1,0
+infer force IDLE 3
+[   109.764] test hook: the next 3 windows report IDLE (marked FORCED in the trace and the log)
+[   110.428] I,105,110427,IDLE,CARRIED,1,100,251,251,251,251,00,102348,10,1,0,forced
+[   111.428] I,106,111427,IDLE,IDLE,2,100,251,251,251,251,00,102365,10,1,0,forced
+[   111.449] event: STATE #87 2026-12-20 14:06:04 IDLE ARMED | ARMED IDLE conf 100 | peak 1010 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   112.428] I,107,112427,IDLE,IDLE,3,100,251,251,251,251,00,102297,10,1,0,forced
+[   113.428] I,108,113427,UNCERTAIN,IDLE,2,25,251,251,251,251,00,102234,10,1,0
+infer force OPENED 3
+[   113.907] test hook: the next 3 windows report OPENED (marked FORCED in the trace and the log)
+[   114.428] I,109,114427,OPENED,IDLE,1,100,251,251,251,251,00,102228,10,1,0,forced
+[   115.428] I,110,115427,OPENED,OPENED,2,100,251,251,251,251,00,102245,10,1,0,forced
+[   115.451] event: STATE #88 2026-12-20 14:06:08 OPENED ARMED | GRACE OPENED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   115.452] event: GRACE #89 2026-12-20 14:06:08 OPENED armed 15s | GRACE OPENED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   116.428] I,111,116427,OPENED,OPENED,3,100,251,251,251,251,00,102401,10,1,0,forced
+[   117.428] I,112,117427,UNCERTAIN,OPENED,2,25,251,251,251,251,00,102359,10,1,0
+[   118.428] I,113,118427,UNCERTAIN,OPENED,1,25,251,251,251,251,00,102256,10,1,0
+[   119.428] I,114,119427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102276,10,1,0
+[   120.428] I,115,120427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102352,10,1,0
+[   121.428] I,116,121427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102317,10,1,0
+[   122.428] I,117,122427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102290,10,1,0
+[   123.428] I,118,123427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102352,10,1,0
+[   124.428] I,119,124427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102397,10,1,0
+[   125.428] I,120,125427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102289,10,1,0
+[   126.428] I,121,126427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102391,10,1,0
+[   127.428] I,122,127427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102306,10,1,0
+[   128.428] I,123,128427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102296,10,1,0
+[   129.428] I,124,129427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102307,10,1,0
+[   130.428] I,125,130427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102327,10,1,0
+[   130.451] event: ALARM #90 2026-12-20 14:06:23 ALARM OPENED | ALARM OPENED conf 25 | peak 1008 mg, 119 lx, tilt 15 deg | placeholder model
+[   131.428] I,126,131427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102312,10,1,0
+[   132.428] I,127,132427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102412,10,1,0
+prod disarm
+[   133.013] product: request sent (service console, logged)
+[   133.014] event: SERVICE #91 2026-12-20 14:06:26 SERVICE | DISARMED OPENED conf 25 | peak 1010 mg, 118 lx, tilt 15 deg | placeholder model
+[   133.015] event: DISARMED #92 2026-12-20 14:06:26 DISARMED from ALARM | DISARMED OPENED conf 25 | peak 1010 mg, 118 lx, tilt 15 deg | placeholder model
+[   133.428] I,128,133427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102483,10,1,0
+[   134.428] I,129,134427,UNCERTAIN,OPENED,0,25,251,251,251,251,00,102497,10,1,0
+infer force IDLE 4
+[   134.618] test hook: the next 4 windows report IDLE (marked FORCED in the trace and the log)
+[   135.428] I,130,135427,IDLE,OPENED,0,100,251,251,251,251,00,102270,10,1,0,forced
+[   136.428] I,131,136427,IDLE,IDLE,2,100,251,251,251,251,00,102301,10,1,0,forced
+[   136.449] event: STATE #93 2026-12-20 14:06:29 IDLE DISARMED | DISARMED IDLE conf 100 | peak 1007 mg, 117 lx, tilt 15 deg | placeholder model | forced
+[   137.428] I,132,137427,IDLE,IDLE,3,100,251,251,251,251,00,102207,10,1,0,forced
+[   138.428] I,133,138427,IDLE,IDLE,3,100,251,251,251,251,00,102254,10,1,0,forced
+[   139.428] I,134,139427,UNCERTAIN,IDLE,2,25,251,251,251,251,00,102257,10,1,0
+fault imu 3000
+[   139.759] fault injection: imu for 3000 ms (t=139759 ms)
+[   140.927] I,135,140927,FAULT,FAULT,0,0,0,0,0,0,08,0,0,0,0
+[   140.945] event: FAULT #94 2026-12-20 14:06:34 SENSOR FAULT 08 | DISARMED FAULT conf 0 | peak 1008 mg, 117 lx, tilt 15 deg | placeholder model
+[   142.427] I,136,142427,FAULT,FAULT,0,0,0,0,0,0,08,0,0,0,0
+[   143.428] I,137,143427,FAULT,FAULT,0,0,0,0,0,0,01,0,3010,1,0
+[   144.428] I,138,144427,FAULT,FAULT,0,0,0,0,0,0,01,0,3010,1,0
+[   145.428] I,139,145427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102162,10,1,0
+[   145.448] event: FAULT_CLEAR #95 2026-12-20 14:06:38 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1007 mg, 117 lx, tilt 15 deg | placeholder model
+[   146.428] I,140,146427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102229,10,1,0
+fault stuck 3000
+[   146.967] fault injection: stuck for 3000 ms (t=146967 ms)
+[   147.428] I,141,147427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102237,10,47,0
+[   148.428] I,142,148427,FAULT,FAULT,0,0,0,0,0,0,02,0,10,147,0
+[   148.446] event: FAULT #96 2026-12-20 14:06:41 SENSOR FAULT 02 | DISARMED FAULT conf 0 | peak 1007 mg, 116 lx, tilt 15 deg | placeholder model
+[   149.428] I,143,149427,FAULT,FAULT,0,0,0,0,0,0,02,0,10,200,0
+[   150.428] I,144,150427,FAULT,FAULT,0,0,0,0,0,0,02,0,10,154,0
+[   151.428] I,145,151427,FAULT,FAULT,0,0,0,0,0,0,02,0,10,54,0
+[   152.428] I,146,152427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102221,10,1,0
+[   152.448] event: FAULT_CLEAR #97 2026-12-20 14:06:45 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1007 mg, 116 lx, tilt 15 deg | placeholder model
+[   153.428] I,147,153427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102200,10,1,0
+fault light 3000
+[   154.145] fault injection: light for 3000 ms (t=154145 ms)
+[   154.427] I,148,154427,FAULT,FAULT,0,0,0,0,0,0,04,0,10,1,0
+[   154.445] event: FAULT #98 2026-12-20 14:06:47 SENSOR FAULT 04 | DISARMED FAULT conf 0 | peak 1007 mg, 116 lx, tilt 15 deg | placeholder model
+[   155.427] I,149,155427,FAULT,FAULT,0,0,0,0,0,0,04,0,10,1,0
+[   156.427] I,150,156427,FAULT,FAULT,0,0,0,0,0,0,04,0,10,1,0
+[   157.428] I,151,157427,FAULT,FAULT,0,0,0,0,0,0,04,0,10,1,0
+[   158.428] I,152,158427,FAULT,FAULT,0,0,0,0,0,0,04,0,10,1,0
+[   159.428] I,153,159427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102207,10,1,0
+[   159.448] event: FAULT_CLEAR #99 2026-12-20 14:06:52 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1009 mg, 116 lx, tilt 15 deg | placeholder model
+[   160.428] I,154,160427,UNCERTAIN,STARTING,0,25,251,251,251,251,00,102237,10,1,0
+infer trace off
+[   161.341] inference trace off: I,n,end_ms,raw,state,votes,conf%,p_IDLE,p_CARRIED,p_OPENED,p_ROUGH (per mille),fault,cycles,max_gap_ms,stuck_run,saturated[,rule][,forced]
+log 30
+[   161.907]   #99 2026-12-20 14:06:52 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1009 mg, 116 lx, tilt 15 deg | placeholder model
+[   161.908]   #98 2026-12-20 14:06:47 SENSOR FAULT 04 | DISARMED FAULT conf 0 | peak 1007 mg, 116 lx, tilt 15 deg | placeholder model
+[   161.908]   #97 2026-12-20 14:06:45 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1007 mg, 116 lx, tilt 15 deg | placeholder model
+[   161.908]   #96 2026-12-20 14:06:41 SENSOR FAULT 02 | DISARMED FAULT conf 0 | peak 1007 mg, 116 lx, tilt 15 deg | placeholder model
+[   161.908]   #95 2026-12-20 14:06:38 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1007 mg, 117 lx, tilt 15 deg | placeholder model
+[   161.909]   #94 2026-12-20 14:06:34 SENSOR FAULT 08 | DISARMED FAULT conf 0 | peak 1008 mg, 117 lx, tilt 15 deg | placeholder model
+[   161.909]   #93 2026-12-20 14:06:29 IDLE DISARMED | DISARMED IDLE conf 100 | peak 1007 mg, 117 lx, tilt 15 deg | placeholder model | forced
+[   161.909]   #92 2026-12-20 14:06:26 DISARMED from ALARM | DISARMED OPENED conf 25 | peak 1010 mg, 118 lx, tilt 15 deg | placeholder model
+[   161.909]   #91 2026-12-20 14:06:26 SERVICE | DISARMED OPENED conf 25 | peak 1010 mg, 118 lx, tilt 15 deg | placeholder model
+[   161.910]   #90 2026-12-20 14:06:23 ALARM OPENED | ALARM OPENED conf 25 | peak 1008 mg, 119 lx, tilt 15 deg | placeholder model
+[   161.910]   #89 2026-12-20 14:06:08 OPENED armed 15s | GRACE OPENED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.910]   #88 2026-12-20 14:06:08 OPENED ARMED | GRACE OPENED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.910]   #87 2026-12-20 14:06:04 IDLE ARMED | ARMED IDLE conf 100 | peak 1010 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.911]   #86 2026-12-20 14:06:00 ALERT removal? | ARMED CARRIED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.911]   #85 2026-12-20 14:06:00 CARRIED ARMED | ARMED CARRIED conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.911]   #84 2026-12-20 14:05:55 ARMED | ARMED IDLE conf 100 | peak 1008 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.911]   #83 2026-12-20 14:05:25 ARMING 30s | ARMING IDLE conf 100 | peak 1007 mg, 118 lx, tilt 15 deg | placeholder model | forced
+[   161.911]   #82 2026-12-20 14:05:22 IDLE DISARMED | DISARMED IDLE conf 100 | peak 1007 mg, 117 lx, tilt 15 deg | placeholder model | forced
+[   161.912]   #81 2026-12-20 14:05:18 OPENED DISARMED | DISARMED OPENED conf 100 | peak 1307 mg, 114 lx, tilt 17 deg | placeholder model | forced
+[   161.912]   #80 2026-12-20 14:05:14 ROUGH DISARMED | DISARMED ROUGH conf 100 | peak 1075 mg, 94 lx, tilt 33 deg | placeholder model | forced
+[   161.912]   #79 2026-12-20 14:05:10 CARRIED DISARMED | DISARMED CARRIED conf 100 | peak 1606 mg, 114 lx, tilt 26 deg | placeholder model | forced
+[   161.912]   #78 2026-12-20 14:04:21 BOOT | DISARMED STARTING conf 0 | peak 0 mg, 0 lx, tilt 0 deg | placeholder model
+[   161.913]   #77 2026-12-20 13:23:53 STORAGE RH 71.7 | DISARMED STARTING conf 25 | peak 1005 mg, 66 lx, tilt 3 deg | placeholder model
+[   161.913]   #76 2026-12-20 13:15:46 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1003 mg, 118 lx, tilt 4 deg | placeholder model
+[   161.913]   #75 2026-12-20 13:15:41 SENSOR FAULT 04 | DISARMED FAULT conf 0 | peak 1005 mg, 115 lx, tilt 4 deg | placeholder model
+[   161.913]   #74 2026-12-20 13:15:39 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1003 mg, 115 lx, tilt 4 deg | placeholder model
+[   161.914]   #73 2026-12-20 13:15:35 SENSOR FAULT 02 | DISARMED FAULT conf 0 | peak 1003 mg, 108 lx, tilt 4 deg | placeholder model
+[   161.914]   #72 2026-12-20 13:15:32 FAULT CLEARED | DISARMED STARTING conf 25 | peak 1005 mg, 107 lx, tilt 4 deg | placeholder model
+[   161.914]   #71 2026-12-20 13:15:27 SENSOR FAULT 08 | DISARMED FAULT conf 0 | peak 1004 mg, 96 lx, tilt 4 deg | placeholder model
+[   161.914]   #70 2026-12-20 13:15:23 IDLE DISARMED | DISARMED IDLE conf 100 | peak 1004 mg, 92 lx, tilt 4 deg | placeholder model | forced
+[   161.914] event log: 30 shown (newest first)
+stats
+[   163.476] heap: free 27424 B, min-ever free 25280 B, total 65536 B; uptime 163 s
+[   163.476]   task       st prio  stack peak/alloc (B)  min-free   cpu
+[   163.476]   IDLE       R     0     104 / 508           79 %   88.61 %
+[   163.476]   Tmr Svc    B     6     112 / 1020          89 %    0.00 %
+[   163.476]   capture    B     2     280 / 2044          86 %    0.00 %
+[   163.477]   logger     B     1     884 / 2044          56 %    0.00 %
+[   163.477]   inference  B     3    1284 / 3068          58 %    0.08 %
+[   163.477]   sensor     B     4     404 / 2044          80 %    4.48 %
+[   163.477]   env        B     2     220 / 1532          85 %    0.02 %
+[   163.477]   monitor    B     1     504 / 2044          75 %    0.00 %
+[   163.477]   heartbeat  B     1     112 / 508           77 %    0.00 %
+[   163.477]   ui         B     2    1396 / 4092          65 %    4.98 %
+[   163.477]   cli        X     1     988 / 4092          75 %    0.01 %
+[   163.477]   buzzer     B     2     152 / 636           76 %    0.00 %
+[   163.478]   keys       B     3     204 / 1020          80 %    0.00 %
+[   163.478] inference: model PLACEHOLDER (placeholder: no trained model yet, always IDLE); conf >= 60 %, 2-of-3 vote
+[   163.478]   windows 109: IDLE 45, CARRIED 6, OPENED 6, ROUGH 3 (0 by saturation rule), UNCERTAIN 36; results dropped 0
+[   163.478]   invalid windows: IMU gap 2, IMU stuck 4, light 5, no data 2
+[   163.478]   infer     last 96: median 608.7 us, p95 613.2 us, max 613.6 us (cycles 102278 / 103032 / 103097); max since reset 613.6 us, n=96
+[   163.478]   response  last 107: median 8460.8 us, p95 8540.0 us, max 10558.7 us (cycles 1421428 / 1434729 / 1773870); max since reset 10558.7 us, n=107
+[   163.478]   infer = features + model (DWT); response = newest sample of the window -> LCD/LED updated
+[   163.478] event log: SPI flash; next #100 at 0x700c60; ring 240 sectors (30720 events); since boot 22 written, 0 write errors, 0 dropped (queue full), 0 sector erases; settings #0

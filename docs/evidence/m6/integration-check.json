@@ -1,0 +1,136 @@
+{
+  "generated": "2026-12-20T14:06:58",
+  "checks": [
+    {
+      "check": "disarmed CARRIED: event logged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "disarmed ROUGH: event logged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "disarmed OPENED: event logged",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "arming then armed after the 30 s exit delay",
+      "pass": true,
+      "detail": "30.1 s"
+    },
+    {
+      "check": "armed CARRIED: removal alert",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "armed OPENED: grace period, alarm 15 s later",
+      "pass": true,
+      "detail": "15.0 s"
+    },
+    {
+      "check": "service disarm stops the alarm",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "fault imu: SENSOR FAULT within 2 s",
+      "pass": true,
+      "detail": "1168 ms"
+    },
+    {
+      "check": "fault imu: no prediction while the fault lasts",
+      "pass": true,
+      "detail": "2 windows, 0 predicted"
+    },
+    {
+      "check": "fault imu: logged, and cleared afterwards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "fault stuck: SENSOR FAULT within 2 s",
+      "pass": true,
+      "detail": "1461 ms"
+    },
+    {
+      "check": "fault stuck: no prediction while the fault lasts",
+      "pass": true,
+      "detail": "2 windows, 0 predicted"
+    },
+    {
+      "check": "fault stuck: logged, and cleared afterwards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "fault light: SENSOR FAULT within 2 s",
+      "pass": true,
+      "detail": "282 ms"
+    },
+    {
+      "check": "fault light: no prediction while the fault lasts",
+      "pass": true,
+      "detail": "3 windows, 0 predicted"
+    },
+    {
+      "check": "fault light: logged, and cleared afterwards",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "events read back from SPI flash",
+      "pass": true,
+      "detail": "30 shown"
+    },
+    {
+      "check": "min-ever free heap >= 4 KB (AC11)",
+      "pass": true,
+      "detail": "25280 B"
+    },
+    {
+      "check": "every task keeps >= 20 % stack free (AC11)",
+      "pass": true,
+      "detail": "lowest 56 %"
+    },
+    {
+      "check": "inference p95 <= 20 ms (AC4)",
+      "pass": true,
+      "detail": "median 608.7 us, p95 613.2 us over 96"
+    }
+  ],
+  "passed": 20,
+  "total": 20,
+  "faults": {
+    "imu": {
+      "injected_ms": 139759,
+      "fault_shown_ms": 140927,
+      "latency_ms": 1168,
+      "event_logged_ms": 140945,
+      "cleared_ms": 145448,
+      "windows_during": 2,
+      "predictions_during": 0
+    },
+    "stuck": {
+      "injected_ms": 146967,
+      "fault_shown_ms": 148428,
+      "latency_ms": 1461,
+      "event_logged_ms": 148446,
+      "cleared_ms": 152448,
+      "windows_during": 2,
+      "predictions_during": 0
+    },
+    "light": {
+      "injected_ms": 154145,
+      "fault_shown_ms": 154427,
+      "latency_ms": 282,
+      "event_logged_ms": 154445,
+      "cleared_ms": 159448,
+      "windows_during": 3,
+      "predictions_during": 0
+    }
+  }
+}

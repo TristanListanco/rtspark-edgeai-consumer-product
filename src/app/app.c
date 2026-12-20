@@ -14,9 +14,12 @@
 #include "drivers/sdcard.h"
 #include "drivers/rw007.h"
 #include "drivers/spi_flash.h"
+#include "eventlog.h"
+#include "inference.h"
 #include "io_probe.h"
 #include "monitor.h"
 #include "sensors.h"
+#include "status.h"
 #include "task.h"
 #include "ui.h"
 
@@ -61,10 +64,14 @@ static void io_probes(void)
 static void init_task(void *arg)
 {
     (void)arg;
+    status_init();
     sensors_init();
     storage_init();
+    eventlog_init();
     io_probes();
     capture_start();
+    eventlog_start();
+    inference_start(); /* before the sensors: the window needs its consumer */
     sensors_start();
     monitor_start();
     ui_start();

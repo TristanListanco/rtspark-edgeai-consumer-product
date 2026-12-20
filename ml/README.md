@@ -3,7 +3,17 @@
 | Script | Purpose |
 |---|---|
 | `capture.py` | record one labeled session from the board (see `data/PROTOCOL.md`) |
-| `dataset_status.py` | count sessions / independent windows per class and split vs. the lab minimums |
+| `dataset_status.py` | quick count of sessions / independent windows per class and split from the manifest |
+| `dataset.py` | shared definitions: labels, session plan and split, trim/window/hop, file readers, freeze check |
+| `check_dataset.py` | M4 cleaning: file/manifest/split checks and rule-based window exclusions (`--write` saves them) |
+| `freeze_dataset.py` | freeze the dataset into `data/FREEZE.json` before training (`--verify` re-checks the hashes) |
+| `features.py` | the 26 integer features of [docs/03-feature-spec.md](../docs/03-feature-spec.md) (same as `src/model/features.c`) |
+| `test_features.py` | compiles the C features on the host and checks they are bit-identical to Python |
+| `train.py` | M5: threshold baseline, model selection by leave-one-session-out CV, held-out test, C export |
+| `model_export.py` | scikit-learn tree/forest to C via emlearn, with integer-exact thresholds |
+| `footprint.py` | firmware flash/RAM per component and on-MCU timing (`model bench`); worst-case spike; reference window |
+| `replay.py` | M6 golden vectors: streams windows to the board's `replay` mode, compares the MCU's features and predictions with Python's (`--source test` uses `docs/evidence/m5/golden.csv` from `train.py`; `--source bench [--worst-case]` works before training) |
+| `m6_check.py` | M6 integration check on the board: decision table with forced classifier outputs, fault injection (SENSOR FAULT within 2 s, no prediction), flash log read-back, heap/stack/timing limits |
 
 Python 3.12 pipeline: capture, features, baseline, training, export to C.
 

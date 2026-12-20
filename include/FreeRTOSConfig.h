@@ -38,7 +38,7 @@ uint64_t rtos_stats_timer_value(void);
 #define configUSE_RECURSIVE_MUTEXES             0
 #define configUSE_COUNTING_SEMAPHORES           1
 #define configQUEUE_REGISTRY_SIZE               8
-#define configUSE_QUEUE_SETS                    0
+#define configUSE_QUEUE_SETS                    1
 
 /* ---- Memory ------------------------------------------------------------- */
 #define configSUPPORT_STATIC_ALLOCATION         0

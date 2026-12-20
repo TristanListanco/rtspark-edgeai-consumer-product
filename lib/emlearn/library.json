@@ -1,0 +1,11 @@
+{
+  "name": "emlearn",
+  "version": "0.23.2",
+  "description": "emlearn 0.23.2 C runtime for tree models (vendored: eml_trees.h, eml_common.h, eml_log.h, unmodified). Upstream: https://github.com/emlearn/emlearn/tree/0.23.2",
+  "license": "MIT",
+  "frameworks": "stm32cube",
+  "platforms": "ststm32",
+  "build": {
+    "includeDir": "."
+  }
+}

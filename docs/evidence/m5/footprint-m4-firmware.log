@@ -1,0 +1,991 @@
+$ git worktree add --detach <tmp>/ks-rev-1a6y91m4/tree 394cbdf
+HEAD is now at 394cbdf M4 prep: header fix, plan-session tagging, cleaning and freeze tools
+Preparing worktree (detached HEAD 394cbdf)
+$ git rev-parse HEAD
+394cbdfccecc1dd55e2e8d55d83e9d4392207a92
+$ ~/.platformio/penv/bin/pio run
+Processing rt_spark (platform: ststm32@20.0.0; framework: stm32cube; board: rt_spark)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Firmware version: m4-capture-tools-1-g394cbdf
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/rt_spark.html
+PLATFORM: ST STM32 (20.0.0) > RT-Thread RT-Spark (Spark-1, STM32F407ZGT6)
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (stlink) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - toolchain-gccarmnoneeabi @ 1.140201.0 (14.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 60 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- FreeRTOS-Kernel @ 11.3.2
+Building in release mode
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_adc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_adc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_can.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cec.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cortex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_crc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cryp.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cryp_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dac.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dac_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dcmi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dcmi_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dfsdm.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma2d.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dsi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_eth.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_exti.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash_ramfunc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpi2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpi2c_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpsmbus.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpsmbus_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_gpio.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hash.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hash_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hcd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2c_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2s.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2s_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_irda.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_iwdg.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_lptim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_ltdc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_ltdc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_mmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_nand.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_nor.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pccard.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pcd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pcd_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pwr.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pwr_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_qspi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rcc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rcc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rng.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rtc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rtc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sai.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sai_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sdram.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_smartcard.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_smbus.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_spdifrx.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_spi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sram.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_tim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_tim_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_uart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_usart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_wwdg.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_adc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_crc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dac.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dma.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dma2d.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_exti.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fmpi2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fsmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_gpio.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_i2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_lptim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_pwr.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rcc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rng.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rtc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_sdmmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_spi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_tim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_usart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_usb.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_utils.o
+Compiling .pio/build/rt_spark/src/app/app.o
+Compiling .pio/build/rt_spark/src/app/capture.o
+Compiling .pio/build/rt_spark/src/app/cli.o
+Compiling .pio/build/rt_spark/src/app/console.o
+Compiling .pio/build/rt_spark/src/app/diag.o
+Compiling .pio/build/rt_spark/src/app/io_probe.o
+Compiling .pio/build/rt_spark/src/app/monitor.o
+Compiling .pio/build/rt_spark/src/app/sensors.o
+Compiling .pio/build/rt_spark/src/app/ui.o
+Compiling .pio/build/rt_spark/src/drivers/aht.o
+Compiling .pio/build/rt_spark/src/drivers/ap3216c.o
+Compiling .pio/build/rt_spark/src/drivers/buzzer.o
+Compiling .pio/build/rt_spark/src/drivers/font8x16.o
+Compiling .pio/build/rt_spark/src/drivers/i2c_bus.o
+Compiling .pio/build/rt_spark/src/drivers/icm20608.o
+Compiling .pio/build/rt_spark/src/drivers/keys.o
+Compiling .pio/build/rt_spark/src/drivers/lcd.o
+Compiling .pio/build/rt_spark/src/drivers/rtc.o
+Compiling .pio/build/rt_spark/src/drivers/rw007.o
+Compiling .pio/build/rt_spark/src/drivers/sdcard.o
+Compiling .pio/build/rt_spark/src/drivers/spi2_bus.o
+Compiling .pio/build/rt_spark/src/drivers/spi_flash.o
+Compiling .pio/build/rt_spark/src/drivers/ws2812.o
+Compiling .pio/build/rt_spark/src/main.o
+Compiling .pio/build/rt_spark/src/system/board.o
+Compiling .pio/build/rt_spark/src/system/clock.o
+Compiling .pio/build/rt_spark/src/system/fault_handlers.o
+Compiling .pio/build/rt_spark/src/system/hal_timebase_tim6.o
+Compiling .pio/build/rt_spark/src/system/rtos_hooks.o
+Compiling .pio/build/rt_spark/src/system/syscalls.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/event_groups.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/list.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/portable/MemMang/heap_4.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/queue.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/stream_buffer.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/tasks.o
+Compiling .pio/build/rt_spark/lib2f4/FreeRTOS/timers.o
+Compiling .pio/build/rt_spark/FrameworkCMSISDevice/gcc/startup_stm32f407xx.o
+Compiling .pio/build/rt_spark/FrameworkCMSISDevice/system_stm32f4xx.o
+Archiving .pio/build/rt_spark/libFrameworkCMSISDevice.a
+Indexing .pio/build/rt_spark/libFrameworkCMSISDevice.a
+Archiving .pio/build/rt_spark/lib2f4/libFreeRTOS.a
+Indexing .pio/build/rt_spark/lib2f4/libFreeRTOS.a
+Linking .pio/build/rt_spark/firmware.elf
+Memory region         Used Size  Region Size  %age Used
+          CCMRAM:           0 B        64 KB      0.00%
+             RAM:       74800 B       128 KB     57.07%
+           FLASH:       71832 B         1 MB      6.85%
+Checking size .pio/build/rt_spark/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [======    ]  55.9% (used 73264 bytes from 131072 bytes)
+Flash: [=         ]   6.8% (used 71412 bytes from 1048576 bytes)
+Building .pio/build/rt_spark/firmware.bin
+========================= [SUCCESS] Took 3.32 seconds =========================
+$ ~/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-size -A <tmp>/ks-rev-1a6y91m4/tree/.pio/build/rt_spark/firmware.elf
+<tmp>/ks-rev-1a6y91m4/tree/.pio/build/rt_spark/firmware.elf  :
+section               size        addr
+.isr_vector            392   134217728
+.text                60964   134218128
+.rodata               9912   134279096
+.ARM.extab               0   134289008
+.ARM                     8   134289008
+.preinit_array           0   134289016
+.init_array              4   134289016
+.fini_array              4   134289020
+.data                  536   536870912
+.ccmram                  0   268435456
+.bss                 72728   536871448
+._user_heap_stack     1536   536944176
+.ARM.attributes         48           0
+.comment                69           0
+.debug_frame          4204           0
+.debug_line_str        506           0
+Total               150911
+
+
+$ ~/.platformio/packages/toolchain-gccarmnoneeabi/bin/arm-none-eabi-nm -S --size-sort -C <tmp>/ks-rev-1a6y91m4/tree/.pio/build/rt_spark/firmware.elf
+20011e1c 00000001 B __lock___malloc_recursive_mutex
+20011e1d 00000001 B __lock___sfp_recursive_mutex
+2000027c 00000001 b active
+200015c0 00000001 b busy
+20001044 00000001 b diag_mode
+200010a0 00000001 b idle_mask
+2000087c 00000001 b live
+20000272 00000001 b session_open
+200010ac 00000001 b source
+20000348 00000001 b tx_dma_busy
+20011cdc 00000001 b ucMaxSysCallPriority
+20000000 00000001 D uwTickFreq
+20001304 00000001 b xfer_error
+08000b3c 00000002 W __aeabi_idiv0
+08000b3c 00000002 W __aeabi_ldiv0
+0800d87a 00000002 T __retarget_lock_acquire_recursive
+0800d878 00000002 T __retarget_lock_init_recursive
+0800d87c 00000002 T __retarget_lock_release_recursive
+0800ef30 00000002 T _exit
+0800ef84 00000002 W ADC_IRQHandler
+0800ef84 00000002 W BusFault_Handler
+0800ef84 00000002 W CAN1_RX0_IRQHandler
+0800ef84 00000002 W CAN1_RX1_IRQHandler
+0800ef84 00000002 W CAN1_SCE_IRQHandler
+0800ef84 00000002 W CAN1_TX_IRQHandler
+0800ef84 00000002 W CAN2_RX0_IRQHandler
+0800ef84 00000002 W CAN2_RX1_IRQHandler
+0800ef84 00000002 W CAN2_SCE_IRQHandler
+0800ef84 00000002 W CAN2_TX_IRQHandler
+0800ef84 00000002 W DCMI_IRQHandler
+0800ef84 00000002 W DebugMon_Handler
+0800ef84 00000002 T Default_Handler
+0800ef84 00000002 W DMA1_Stream0_IRQHandler
+0800ef84 00000002 W DMA1_Stream1_IRQHandler
+0800ef84 00000002 W DMA1_Stream2_IRQHandler
+0800ef84 00000002 W DMA1_Stream3_IRQHandler
+0800ef84 00000002 W DMA1_Stream4_IRQHandler
+0800ef84 00000002 W DMA1_Stream6_IRQHandler
+0800ef84 00000002 W DMA1_Stream7_IRQHandler
+0800ef84 00000002 W DMA2_Stream0_IRQHandler
+0800ef84 00000002 W DMA2_Stream1_IRQHandler
+0800ef84 00000002 W DMA2_Stream2_IRQHandler
+0800ef84 00000002 W DMA2_Stream4_IRQHandler
+0800ef84 00000002 W DMA2_Stream5_IRQHandler
+0800ef84 00000002 W ETH_IRQHandler
+0800ef84 00000002 W ETH_WKUP_IRQHandler
+0800ef84 00000002 W EXTI15_10_IRQHandler
+0800ef84 00000002 W EXTI2_IRQHandler
+0800ef84 00000002 W EXTI3_IRQHandler
+0800ef84 00000002 W FLASH_IRQHandler
+0800ef84 00000002 W FPU_IRQHandler
+0800ef84 00000002 W FSMC_IRQHandler
+08000dcc 00000002 W HAL_CAN_MspDeInit
+08000cd4 00000002 W HAL_CAN_MspInit
+08001a1c 00000002 W HAL_I2C_MspDeInit
+080018ca 00000002 W HAL_I2C_MspInit
+08000c48 00000002 W HAL_MspInit
+080028f0 00000002 W HAL_RTC_MspInit
+08002e84 00000002 W HAL_SD_AbortCallback
+08002cf8 00000002 W HAL_SD_MspDeInit
+08002cf6 00000002 W HAL_SD_MspInit
+0800381c 00000002 W HAL_SPI_MspInit
+08003efe 00000002 W HAL_SRAM_MspInit
+0800405c 00000002 W HAL_TIM_Base_MspInit
+0800417a 00000002 W HAL_TIM_ErrorCallback
+080040d4 00000002 W HAL_TIM_PWM_MspInit
+08004140 00000002 W HAL_TIM_PWM_PulseFinishedHalfCpltCallback
+08004850 00000002 W HAL_UART_MspInit
+0800ef84 00000002 W HASH_RNG_IRQHandler
+0800ef84 00000002 W I2C1_ER_IRQHandler
+0800ef84 00000002 W I2C1_EV_IRQHandler
+0800ef84 00000002 W I2C2_ER_IRQHandler
+0800ef84 00000002 W I2C2_EV_IRQHandler
+0800ef84 00000002 W I2C3_ER_IRQHandler
+0800ef84 00000002 W I2C3_EV_IRQHandler
+0800ef84 00000002 W MemManage_Handler
+0800ef84 00000002 W OTG_FS_IRQHandler
+0800ef84 00000002 W OTG_FS_WKUP_IRQHandler
+0800ef84 00000002 W OTG_HS_EP1_IN_IRQHandler
+0800ef84 00000002 W OTG_HS_EP1_OUT_IRQHandler
+0800ef84 00000002 W OTG_HS_IRQHandler
+0800ef84 00000002 W OTG_HS_WKUP_IRQHandler
+0800ef84 00000002 W PVD_IRQHandler
+0800ef84 00000002 W RCC_IRQHandler
+0800ef84 00000002 W RTC_Alarm_IRQHandler
+0800ef84 00000002 W RTC_WKUP_IRQHandler
+0800ef84 00000002 W SPI1_IRQHandler
+0800ef84 00000002 W SPI2_IRQHandler
+0800ef84 00000002 W SPI3_IRQHandler
+0800ef84 00000002 W TAMP_STAMP_IRQHandler
+0800ef84 00000002 W TIM1_BRK_TIM9_IRQHandler
+0800ef84 00000002 W TIM1_CC_IRQHandler
+0800ef84 00000002 W TIM1_TRG_COM_TIM11_IRQHandler
+0800ef84 00000002 W TIM1_UP_TIM10_IRQHandler
+0800ef84 00000002 W TIM2_IRQHandler
+0800ef84 00000002 W TIM3_IRQHandler
+0800ef84 00000002 W TIM4_IRQHandler
+0800ef84 00000002 W TIM7_IRQHandler
+0800ef84 00000002 W TIM8_BRK_TIM12_IRQHandler
+0800ef84 00000002 W TIM8_CC_IRQHandler
+0800ef84 00000002 W TIM8_TRG_COM_TIM14_IRQHandler
+0800ef84 00000002 W TIM8_UP_TIM13_IRQHandler
+0800ef84 00000002 W UART4_IRQHandler
+0800ef84 00000002 W UART5_IRQHandler
+0800ef84 00000002 W UsageFault_Handler
+0800ef84 00000002 W USART2_IRQHandler
+0800ef84 00000002 W USART3_IRQHandler
+0800ef84 00000002 W USART6_IRQHandler
+0800ef84 00000002 W WWDG_IRQHandler
+08010e98 00000003 r cmd.0
+08010e9b 00000003 r init_10.1
+08010e9e 00000003 r init_2x.2
+20011e24 00000004 B __malloc_free_list
+20011e20 00000004 B __malloc_sbrk_start
+20011e18 00000004 B __stdio_exit_handler
+0800a814 00000004 T _getpid
+0800e920 00000004 T _getpid_r
+200001c4 00000004 D _impure_ptr
+0800a810 00000004 T _isatty
+0800a802 00000004 T _lseek
+0800a492 00000004 T board_led_toggle
+20001050 00000004 b buzzer_q
+20000280 00000004 b cap_q
+08005d3c 00000004 t cmd_diag
+08005cf4 00000004 t cmd_i2cscan
+08005cf8 00000004 t cmd_stats
+0800626c 00000004 T console_write_n
+20000238 00000004 b current_trial
+20000278 00000004 b dropped
+20011e28 00000004 B errno
+2000109c 00000004 b event_count
+200010a4 00000004 b event_queue
+200015bc 00000004 b frames_done
+08001374 00000004 T HAL_DMA_GetError
+08002268 00000004 T HAL_I2C_GetError
+08009a34 00000004 T HAL_SD_RxCpltCallback
+08009a38 00000004 T HAL_SD_TxCpltCallback
+080045ec 00000004 T HAL_TIM_PWM_Start_DMA
+080046bc 00000004 T HAL_TIM_PWM_Stop_DMA
+08004790 00000004 T HAL_TIMEx_PWMN_Start
+20011e2c 00000004 b heap_end.0
+20000ac4 00000004 b i2c1_found
+2000104c 00000004 b key_q
+200010a8 00000004 b key_task_handle
+20000878 00000004 b last_imu_samples
+20000874 00000004 b last_light_samples
+20001045 00000004 b lcd_id
+20000274 00000004 b lines
+20001454 00000004 b lock
+20011c98 00000004 B pxCurrentTCB
+20011cac 00000004 b pxCurrentTimerList
+20011be0 00000004 b pxDelayedTaskList
+20001b10 00000004 b pxEnd
+20011bdc 00000004 b pxOverflowDelayedTaskList
+20011ca8 00000004 b pxOverflowTimerList
+20000450 00000004 b rx_stream
+0800368c 00000004 t SD_DMARxAbort
+2000130c 00000004 b sd_lock
+20000ac0 00000004 b snap_lock
+20001afc 00000004 b stats_overflows
+20000214 00000004 D SystemCoreClock
+20000344 00000004 b tx_dropped
+20000514 00000004 b tx_mutex
+2000044c 00000004 b tx_stream
+20011cd8 00000004 b ulMaxPRIGROUPValue
+20000234 00000004 B uwTick
+20000004 00000004 D uwTickPrio
+200001b4 00000004 d uxCriticalNesting
+20011b98 00000004 b uxCurrentNumberOfTasks
+20011bb0 00000004 b uxDeletedTasksWaitingCleanUp
+20011b70 00000004 b uxSchedulerSuspended
+20011b7c 00000004 b uxTaskNumber
+20011b90 00000004 b uxTopReadyPriority
+08011540 00000004 r uxTopUsedPriority
+20001308 00000004 b waiter
+20001b0c 00000004 b xFreeBytesRemaining
+20011b74 00000004 b xIdleTaskHandles
+20011c9c 00000004 b xLastTime.0
+20001b08 00000004 b xMinimumEverFreeBytesRemaining
+20011b78 00000004 b xNextTaskUnblockTime
+20001b04 00000004 b xNumberOfSuccessfulAllocations
+20001b00 00000004 b xNumberOfSuccessfulFrees
+20011b80 00000004 b xNumOfOverflows
+20011b88 00000004 b xPendedTicks
+20011b8c 00000004 b xSchedulerRunning
+20011b94 00000004 b xTickCount
+20011ca4 00000004 b xTimerQueue
+20011ca0 00000004 b xTimerTaskHandle
+20011b84 00000004 b xYieldPendings
+08010e28 00000005 r CSWTCH.18
+08010e3c 00000006 r beep2.0
+08010e70 00000006 r beep2.4
+08008d8c 00000006 T EXTI0_IRQHandler
+08008d92 00000006 T EXTI1_IRQHandler
+08008d98 00000006 T EXTI4_IRQHandler
+08008d9e 00000006 T EXTI9_5_IRQHandler
+08004a06 00000006 T SDIO_GetResponse
+080049bc 00000006 T SDIO_ReadFIFO
+08010d74 00000006 r stop.0
+0800cff6 00000006 T vListInitialiseItem
+0800e1fc 00000008 T __sclose
+08011658 00000008 R APBPrescTable
+08006c48 00000008 T can_last_probe
+0800f058 00000008 r flagBitshiftOffset.0
+08009cf0 00000008 T flash_info
+08000ccc 00000008 T HAL_GetHalVersion
+20000b3c 00000008 b imu
+20000b34 00000008 b light
+08011650 00000008 r one
+20000860 00000008 b rs485_last
+08006c50 00000008 T rs485_last_probe
+0800966c 00000008 T rw007_last_probe
+080096f4 00000008 T sd_info
+080049dc 00000008 T SDIO_GetPowerState
+080049d4 00000008 T SDIO_PowerState_OFF
+080049cc 00000008 T SDIO_PowerState_ON
+08011648 00000008 r tiny
+08007e08 00000008 T ui_lcd_info
+20011b68 00000008 b ulTaskSwitchedInTime
+20011b60 00000008 b ulTotalRunTime
+20001b14 00000008 b xStart
+0800a806 0000000a T _fstat
+0800a488 0000000a T board_led_set
+08010e4e 0000000a r colors.2
+08001534 0000000a T HAL_GPIO_WritePin
+08002c1a 0000000a T HAL_RTCEx_BKUPRead
+08002c10 0000000a T HAL_RTCEx_BKUPWrite
+080049c2 0000000a T SDIO_WriteFIFO
+0800d824 0000000c T __errno
+0800e164 0000000c T __malloc_lock
+0800e170 0000000c T __malloc_unlock
+0800d550 0000000c T __sfp_lock_acquire
+0800d55c 0000000c T __sfp_lock_release
+200001b8 0000000c D __sglue
+20000868 0000000c b can_last
+0800530c 0000000c T capture_active
+08010e42 0000000c r color.1
+080114a4 0000000c r CSWTCH.34
+08010e30 0000000c r CSWTCH.35
+0800a2a4 0000000c T DMA1_Stream5_IRQHandler
+08009a58 0000000c T DMA2_Stream3_IRQHandler
+08009a64 0000000c T DMA2_Stream6_IRQHandler
+20000b28 0000000c b env
+08000c98 0000000c W HAL_GetTick
+08001528 0000000c T HAL_GPIO_ReadPin
+08002774 0000000c T HAL_RCC_GetHCLKFreq
+200015b0 0000000c b info
+08008d38 0000000c T keys_event_count
+08008d44 0000000c T keys_idle_mask
+08007088 0000000c T monitor_set_live
+080092d0 0000000c T rtc_source
+08009a4c 0000000c T SDIO_IRQHandler
+08007714 0000000c T sensors_aht_variant
+08007720 0000000c T sensors_i2c1_devices
+0800772c 0000000c T sensors_imu_whoami
+0800c3e8 0000000c T vTaskMissedYield
+0800a298 0000000c T ws2812_frames_done
+0800aab0 0000000c T xPortGetFreeHeapSize
+0800aabc 0000000c T xPortGetMinimumEverFreeHeapSize
+0800c3f4 0000000c T xTaskGetCurrentTaskHandle
+0800bcdc 0000000c T xTaskGetTickCount
+2000023c 0000000d b session_label
+0800e364 0000000e T abort
+08000a98 00000010 T __aeabi_cdcmpeq
+08000a98 00000010 T __aeabi_cdcmple
+0800a7f2 00000010 T _close
+0800a818 00000010 T _kill
+0800e68c 00000010 T _malloc_usable_size_r
+0800a7e2 00000010 T _read
+08011660 00000010 R AHBPrescTable
+08007f34 00000010 T aht_trigger
+08010ea4 00000010 r als_res_x10000
+08009c5c 00000010 t cs_high
+08010e18 00000010 r CSWTCH.41
+08009a3c 00000010 T HAL_SD_ErrorCallback
+0800892c 00000010 T i2c_write
+08008e80 00000010 T lcd_backlight
+0800dba0 00000010 T malloc
+0800d75c 00000010 T memset
+080114b0 00000010 r names.0
+0800a614 00000010 T NMI_Handler
+0800e8cc 00000010 T raise
+08002b80 00000010 T RTC_Bcd2ToByte
+08009a70 00000010 T spi2_acquire
+0800d87e 00000010 T strcpy
+080001a4 00000010 T strlen
+0800a6dc 00000010 T vApplicationStackOverflowHook
+0800bccc 00000010 T vTaskSuspendAll
+08000aa8 00000012 T __aeabi_dcmpeq
+08000ae4 00000012 T __aeabi_dcmpge
+08000af8 00000012 T __aeabi_dcmpgt
+08000ad0 00000012 T __aeabi_dcmple
+08000abc 00000012 T __aeabi_dcmplt
+0800153e 00000012 T HAL_GPIO_TogglePin
+0800a600 00000012 T HardFault_Handler
+0800b15e 00000012 t prvBytesInBuffer
+0800893c 00000014 T i2c_read
+08008ad8 00000014 T icm20608_temp_centi
+0800c608 00000014 T pvTaskIncrementMutexHeldCount
+08009a80 00000014 T spi2_release
+08000190 00000014 T strcmp
+0800d6ec 00000014 T strtoul
+0800ef88 00000014 T SystemInit
+0800a704 00000014 T vAssertCalled
+0800d108 00000014 t vPortEnableVFP
+20011cc4 00000014 b xActiveTimerList1
+20011cb0 00000014 b xActiveTimerList2
+20011bf8 00000014 b xDelayedTaskList1
+20011be4 00000014 b xDelayedTaskList2
+20011bc8 00000014 b xPendingReadyList
+20011b9c 00000014 b xSuspendedTaskList
+20011bb4 00000014 b xTasksWaitingTermination
+08008300 00000016 T buzzer_beep
+08008eae 00000016 T lcd_fill
+0800aac8 00000016 t prvIsQueueEmpty
+08002a22 00000016 T RTC_ByteToBcd2
+0800cfe0 00000016 T vListInitialise
+0800cffc 00000016 T vListInsertEnd
+0800811c 00000018 T ap3216c_lux_centi
+0800a590 00000018 T clock_apb1_timer_hz
+080068fc 00000018 T diag_status_str
+08001550 00000018 T HAL_GPIO_EXTI_IRQHandler
+08000c80 00000018 W HAL_IncTick
+200012ec 00000018 b info
+08008da4 00000018 T key_name
+08010e58 00000018 r m.3
+08011528 00000018 r names.1
+0800d4b8 00000018 t stdio_exit_handler
+0800a6ec 00000018 T vApplicationMallocFailedHook
+0800c364 00000018 T vTaskInternalSetTimeOutState
+0800ccbc 0000001a t prvTaskStatusArrayWriter
+0800ef14 0000001c T _sbrk
+08000fc8 0000001c T HAL_NVIC_EnableIRQ
+0800226c 0000001c T HAL_PWR_EnableBkUpAccess
+08008950 0000001c T i2c_reg_read
+0800898c 0000001c T i2c_status_str
+200010d0 0000001c b last
+0800d88e 0000001c T memcpy
+0800a798 0000001c T rtos_stats_timer_value
+080076f8 0000001c T sensor_health_str
+08009ab0 0000001c T spi2_rx
+08009a94 0000001c T spi2_tx
+0800443c 0000001c T TIM_CCxChannelCmd
+080046c0 0000001c t TIM_CCxNChannelCmd
+0800a6c0 0000001c T TIM6_DAC_IRQHandler
+0800d5f4 0000001c T vsniprintf
+0800d5f4 0000001c T vsnprintf
+0800a070 0000001c T ws2812_fill
+0800a054 0000001c T ws2812_set
+080004e4 0000001e T __aeabi_ui2d
+080004e4 0000001e T __floatunsidf
+0800896c 0000001e T i2c_reg_write
+08008e90 0000001e T lcd_fill_rect
+0800d040 0000001e T uxListRemove
+08007e94 0000001e t wait_ms
+08008e14 0000001e t wait_ms
+20000008 0000001f d last_key
+08000a88 00000020 T __aeabi_cdrcmple
+0800e344 00000020 T _close_r
+0800e8dc 00000020 T _isatty_r
+0800e300 00000020 T _sbrk_r
+08010e78 00000020 r bars.5
+0800865e 00000020 t bus_lock
+080082e0 00000020 T buzzer_ok
+0800a570 00000020 T clock_source_name
+0800565c 00000020 t cmd_help
+08002780 00000020 T HAL_RCC_GetPCLK1Freq
+080027a0 00000020 T HAL_RCC_GetPCLK2Freq
+200010b0 00000020 b hrtc
+08008dbc 00000020 T key_evt_name
+080114c0 00000020 r key_hw
+0800d73c 00000020 T memcmp
+0800d060 00000020 T SVC_Handler
+0800a778 00000020 T TIM5_IRQHandler
+0800c400 00000020 T xTaskGetSchedulerState
+08000504 00000022 T __aeabi_i2d
+08000504 00000022 T __floatsidf
+0800e17c 00000022 T __sread
+0800867e 00000022 t bus_unlock
+080049e4 00000022 T SDIO_SendCommand
+0800e436 00000024 T __sfputs_r
+0800e924 00000024 T _fstat_r
+0800e8fc 00000024 T _kill_r
+0800e2b8 00000024 T _lseek_r
+0800e2dc 00000024 T _read_r
+0800e320 00000024 T _write_r
+0800800c 00000024 T aht_variant_name
+08006220 00000024 T console_lock
+0800e204 00000024 T fiprintf
+0800e204 00000024 T fprintf
+080011d2 00000024 T HAL_DMA_Abort_IT
+08000f40 00000024 T HAL_NVIC_SetPriorityGrouping
+0800326e 00000024 T HAL_SD_GetCardInfo
+080069e0 00000024 T io_line_str
+08005f0c 00000024 t polled_transmit
+0800b83c 00000024 t prvResetNextTaskUnblockTime
+0800946c 00000024 T rtc_source_name
+08007504 00000024 T sensors_scan_all
+08009acc 00000024 T spi2_txrx
+0800b0a4 00000024 T uxQueueMessagesWaiting
+0800d214 00000024 W vPortSetupTimerInterrupt
+0800ae0c 00000024 T xQueueCreateMutex
+0800e1d6 00000026 T __sseek
+08005396 00000026 T capture_push_error
+08002cfa 00000026 T HAL_SD_DeInit
+080057c4 00000026 t parse_uint
+0800cd14 00000026 t prvReloadTimer
+08004a0c 00000026 T SDIO_ConfigData
+0800634c 00000028 t add
+08006244 00000028 T console_unlock
+08008318 00000028 t delay_us
+0800a5a8 00000028 T fault_halt
+08009cf8 00000028 T flash_read_jedec
+08000e80 00000028 T HAL_CAN_DeInit
+08000ca4 00000028 W HAL_Delay
+080033a8 00000028 T HAL_SD_GetCardState
+0800b8a8 00000028 t prvIdleTask
+0800d080 00000028 t prvPortStartFirstTask
+080052e4 00000028 t push
+08002966 00000028 T RTC_ExitInitMode
+080092dc 00000028 T rtc_is_set
+080074dc 00000028 t scan_bus
+0800d1c0 00000028 T vPortExitCritical
+20000249 00000029 b session_id
+0800ab44 0000002a t prvCopyDataFromQueue
+08000b40 0000002c T __aeabi_dcmpun
+08000b40 0000002c T __unorddf2
+080055e4 0000002c T capture_session_stop
+080061a8 0000002c T console_getc
+08000fe4 0000002c t DMA_CalcBaseAndBitshift
+0800cd7c 0000002c t prvSwitchTimerLists
+0800d158 0000002c T pxPortInitialiseStack
+08004db4 0000002c T SDMMC_CmdSendCID
+08004de0 0000002c T SDMMC_CmdSendCSD
+080084f4 0000002c t soft_wait_scl_high
+0800d1e8 0000002c T SysTick_Handler
+08007e10 0000002c T ui_show_diag
+0800e408 0000002e t __sfputc_r
+0800a7b4 0000002e T _write
+0800b6e0 0000002e t prvForEachTaskInList
+0800d012 0000002e T vListInsert
+0800d568 00000030 T __sinit
+080091ac 00000030 t current_source
+080028f4 00000030 T HAL_RTC_WaitForSynchro
+0800a5d0 00000030 T hardfault_report
+08006c58 00000030 t heartbeat_task
+08004f8c 00000030 T SDMMC_CmdOperCond
+0800b38c 00000030 T xStreamBufferSpacesAvailable
+08001a1e 00000032 T HAL_I2C_DeInit
+0800e284 00000032 T memmove
+08004c9e 00000032 T SDMMC_CmdAppCommand
+08004ba0 00000032 T SDMMC_CmdBlockLength
+08004cd0 00000032 T SDMMC_CmdBusWidth
+08004c04 00000032 T SDMMC_CmdReadMultiBlock
+08004bd2 00000032 T SDMMC_CmdReadSingleBlock
+08004c6c 00000032 T SDMMC_CmdSelDesel
+08004d02 00000032 T SDMMC_CmdSendSCR
+08004d34 00000032 T SDMMC_CmdSendStatus
+08004f04 00000032 T SDMMC_CmdSetRelAdd
+080057ec 00000034 t cmd_beep
+08005790 00000034 t cmd_reboot
+08004914 00000034 T FSMC_NORSRAM_Timing_Init
+08000c4c 00000034 T HAL_Init
+08001568 00000034 t I2C_IsAcknowledgeFailed
+080096c0 00000034 t notify_from_isr
+08004e50 00000034 T SDMMC_CmdAppOperCommand
+08004c38 00000034 T SDMMC_CmdStopTransfer
+08007688 00000034 T sensors_get
+0800c1dc 00000034 T vTaskPlaceOnEventList
+0800c330 00000034 T vTaskSetTimeOutState
+08003238 00000036 T HAL_SD_Init
+0800e19e 00000038 T __swrite
+0800a260 00000038 T HAL_TIM_PWM_PulseFinishedCallback
+08008aec 00000038 t post
+0800ef34 00000038 W Reset_Handler
+08004984 00000038 T SDIO_Init
+08008ddc 00000038 t set_window
+08004142 00000038 T TIM_DMADelayPulseHalfCplt
+200019d2 00000039 b grb
+08002bd6 0000003a T HAL_RTC_GetDate
+0800d8ac 0000003c T __assert_func
+0800d700 0000003c T _fwalk_sglue
+0800518c 0000003c T app_start
+08005318 0000003c T capture_push_imu
+08005ed0 0000003c T cli_start
+08004948 0000003c T FSMC_NORSRAM_Extended_Timing_Init
+08008d50 0000003c T HAL_GPIO_EXTI_Callback
+08008134 0000003c t pin_tone
+0800b2c4 0000003c t prvInitialiseNewStreamBuffer.isra.0
+0800ccd8 0000003c t prvInsertTimerInActiveList
+0800d11c 0000003c t prvTaskExitError
+080076bc 0000003c T sensors_take_period
+080084b8 0000003c t soft_start
+0800d184 0000003c T vPortEnterCritical
+08009c6c 0000003c t xfer
+0800d4d0 00000040 t cleanup_stdio
+08005cfc 00000040 t cmd_live
+08009da8 00000040 T flash_read
+0800d510 00000040 t global_stdio_init.part.0
+0800cd3c 00000040 t prvProcessExpiredTimer
+08002e44 00000040 t SD_DMAReceiveCplt
+0800c0ac 00000040 T uxTaskGetSystemState
+20011b1c 00000040 B xQueueRegistry
+08000528 00000042 T __aeabi_f2d
+08000528 00000042 T __extendsfdf2
+08005354 00000042 T capture_push_light
+08002924 00000042 T RTC_EnterInitMode
+08003430 00000042 t SD_DMATxAbort
+08008170 00000044 t buzzer_task
+0800dbb0 00000044 t sbrk_aligned
+08004e0c 00000044 T SDMMC_GetCmdResp3
+08009af0 00000044 T spi2_sck_park_low
+08002b90 00000046 T HAL_RTC_GetTime
+08008618 00000046 t hw_result
+0800b27c 00000046 t prvReadMessageFromBuffer
+0800b1dc 00000046 t prvWriteMessageToBuffer
+0800b118 00000046 T vQueueWaitForMessageRestricted
+08009ca8 00000046 t wait_ready
+0800d830 00000048 T __libc_init_array
+0800e7c0 00000048 T __swhatbuf_r
+08008298 00000048 T buzzer_play
+08006c88 00000048 t fx.constprop.0
+08002e86 00000048 T HAL_SD_GetCardCID
+20001a6c 00000048 b htim3
+20001ab4 00000048 b htim6
+20001054 00000048 b htim8
+20000518 00000048 b huart1
+0800b860 00000048 t prvCheckTasksWaitingTermination
+080114e0 00000048 r seq.0
+200001c8 0000004c D _impure_data
+08005610 0000004c T capture_status
+0800615c 0000004c T console_rx_start
+08007738 0000004c t draw_static
+080077d4 0000004c t fx.constprop.0
+08008e34 0000004c t lcd_fill_rect.part.0
+08005298 0000004c t raw_line
+08004d68 0000004c T SDMMC_GetCmdResp2
+08004010 0000004c t TIM_OC4_SetConfig
+080061d4 0000004c T USART1_IRQHandler
+0800c060 0000004c T vTaskDelay
+08009674 0000004c t wait_transfer
+08000b6c 0000004e T __aeabi_d2iz
+08000b6c 0000004e T __fixdfsi
+0800d7d4 00000050 T __strtok_r
+0800e114 00000050 T _fflush_r
+0800e87a 00000050 T _raise_r
+08007784 00000050 t line
+08004a34 00000050 T SDMMC_CmdGoIdleState
+0800b0c8 00000050 T vQueueAddToRegistry
+0800cf90 00000050 T xTimerCreateTimerTask
+0800110c 00000054 T HAL_DMA_DeInit
+08001810 00000054 t I2C_WaitOnBTFFlagUntilTimeout
+080016bc 00000054 t I2C_WaitOnTXEFlagUntilTimeout
+08008a84 00000054 T icm20608_read
+08004f38 00000054 T SDMMC_GetCmdResp7
+0800d38c 00000054 T vPortValidateInterruptPriority
+0800ac74 00000054 T xQueueGenericCreate
+08000dce 00000056 T HAL_CAN_Start
+0800a430 00000058 T board_led_init
+080053bc 00000058 T capture_start
+0800427c 00000058 T HAL_TIM_Base_Init
+080042d4 00000058 T HAL_TIM_PWM_Init
+20001458 00000058 b hspi2
+08007094 00000058 T monitor_start
+0800cda8 00000058 t prvCheckForValidListAndQueue
+0800b224 00000058 t prvReadBytesFromBuffer
+0800417c 00000058 T TIM_DMAError
+08003f5c 00000058 t TIM_OC1_SetConfig
+08007e3c 00000058 T ui_start
+0800cba4 00000058 T ulTaskGetRunTimeCounter
+0800c210 00000058 T vTaskPlaceOnEventListRestricted
+0800cb4c 00000058 T xTaskGenericNotifyStateClear
+0800057c 0000005a T __aeabi_l2d
+0800057c 0000005a T __floatdidf
+08003f00 0000005a T HAL_SRAM_Init
+0800e228 0000005c T _realloc_r
+0800d598 0000005c T _vsniprintf_r
+0800d598 0000005c T _vsnprintf_r
+08006914 0000005c T diag_print
+08000e24 0000005c T HAL_CAN_Stop
+080025e4 0000005c W HAL_RCC_GetSysClockFreq
+08009304 0000005c T rtc_get
+080037c0 0000005c t SPI_EndRxTransaction
+08003fb4 0000005c t TIM_OC3_SetConfig
+08004852 0000005e T HAL_UART_Init
+080062ec 00000060 T console_panic
+20001370 00000060 b hdma_rx
+20001a0c 00000060 b hdma_tim3_ch2
+20001310 00000060 b hdma_tx
+0800885c 00000060 T i2c_bus_init
+0800d0a8 00000060 T PendSV_Handler
+0800940c 00000060 T rtc_format
+0800a718 00000060 T rtos_stats_timer_init
+080033d0 00000060 t SD_DMAError
+20000ac8 00000060 b snap
+0800432c 00000060 T TIM_OC2_SetConfig
+08009de8 00000064 T flash_erase_sector
+080048b0 00000064 T FSMC_NORSRAM_Init
+08000f64 00000064 T HAL_NVIC_SetPriority
+08005f30 00000064 t transmit
+08001864 00000066 t I2C_WaitOnRXNEFlagUntilTimeout
+0800aade 00000066 t prvCopyDataToQueue
+0800ecbc 00000066 T sqrt
+080080b2 00000068 T ap3216c_read
+08007620 00000068 T sensors_start
+0800d76c 00000068 T strtok
+0800056c 0000006a T __aeabi_ul2d
+0800056c 0000006a T __floatundidf
+080040d6 0000006a t TIM_DMADelayPulseCplt
+0800ab6e 0000006c t prvUnlockQueue
+0800b170 0000006c t prvWriteBytesToBuffer
+0800d3e0 0000006c T sniprintf
+0800d3e0 0000006c T snprintf
+0800d44c 0000006c t std
+0800c37c 0000006c T xTaskCheckForTimeOut
+08006970 0000006e T io_line_state
+080088bc 00000070 T i2c_probe
+0800e808 00000072 T __smakebuf_r
+08001160 00000072 T HAL_DMA_Start_IT
+080085a4 00000074 t gpio_clock_enable
+08004060 00000074 T HAL_TIM_Base_Start_IT
+08005d40 00000078 t cmd_flash
+08003748 00000078 t SPI_EndRxTxTransaction
+08000a0c 0000007a T __cmpdf2
+08000a0c 0000007a T __eqdf2
+08000a0c 0000007a T __nedf2
+0800ec40 0000007a T lround
+0800e69c 0000007c T __swbuf_r
+08006030 0000007c T console_init
+08006270 0000007c T console_printf
+08007eb4 00000080 T aht_init
+0800b710 00000080 t prvCallForEachTask
+08004e84 00000080 T SDMMC_GetCmdResp6
+08000a04 00000082 T __ledf2
+08000a04 00000082 T __ltdf2
+08008030 00000082 T ap3216c_init
+200013d0 00000084 b hsd
+20000130 00000084 D i2c_bus1
+200000ac 00000084 D i2c_bus2
+20000028 00000084 D i2c_bus3
+08001638 00000084 t I2C_WaitOnMasterAddressFlagUntilTimeout
+08008520 00000084 t soft_write_byte
+08009d20 00000088 T flash_init
+0800b658 00000088 T xStreamBufferReceiveFromISR
+080009fc 0000008a T __gedf2
+080009fc 0000008a T __gtdf2
+08005c68 0000008c t cmd_sd
+20011c0c 0000008c b pxReadyTasksLists
+080096fc 0000008c T sd_read_blocks
+0800a08c 0000008c T ws2812_show
+0800b300 0000008c T xStreamBufferGenericCreate
+0800bfd4 0000008c T xTaskDelayUntil
+08002aee 00000092 T HAL_RTC_SetDate
+0800e374 00000094 T _free_r
+0800bb9c 00000094 T eTaskGetState
+08009e4c 00000094 T flash_program
+0800298e 00000094 T HAL_RTC_Init
+08000ea8 00000096 T HAL_CAN_AddTxMessage
+0800abdc 00000098 T xQueueGenericReset
+08010d7c 0000009c r commands
+08005f94 0000009c T DMA2_Stream7_IRQHandler
+0800a624 0000009c T HAL_InitTick
+0800159c 0000009c t I2C_WaitOnFlagUntilTimeout
+0800bc30 0000009c T vTaskStartScheduler
+0800c4c0 0000009c T xTaskPriorityDisinherit
+0800c420 000000a0 T xTaskPriorityInherit
+08005414 000000a4 T capture_session_start
+0800e718 000000a8 T __swsetup_r
+080058d8 000000a8 t cmd_ioprobe
+080041d4 000000a8 T TIM_Base_SetConfig
+0800b790 000000ac t prvAddCurrentTaskToDelayedList
+08009360 000000ac T rtc_set
+0800c61c 000000ac T ulTaskGenericNotifyTake
+0800c55c 000000ac T vTaskPriorityDisinheritAfterTimeout
+08008340 000000b0 t bus_recover
+080060ac 000000b0 T console_rtos_init
+0800438c 000000b0 T HAL_TIM_PWM_ConfigChannel
+0800b4d8 000000b0 T xStreamBufferSendFromISR
+080046dc 000000b4 T HAL_TIMEx_OCN_Start
+08002a38 000000b6 T HAL_RTC_SetTime
+08005820 000000b8 t cmd_cap
+080070ec 000000b8 t env_task
+08003690 000000b8 t SPI_WaitFlagStateUntilTimeout
+08004794 000000bc t UART_SetConfig
+0800d8e8 000000c0 T __ssputs_r
+20000454 000000c0 b line
+20000284 000000c0 b panic_line.0
+0800cbfc 000000c0 T vTaskGetInfo
+0800381e 000000c2 T HAL_SPI_Init
+08006b84 000000c4 T rs485_probe
+08007f44 000000c8 T aht_fetch
+080083f0 000000c8 t hw_init
+0800c268 000000c8 T xTaskRemoveFromEventList
+080045f0 000000cc T HAL_TIM_OC_Stop_DMA
+080051c8 000000d0 t capture_task
+0800b588 000000d0 T xStreamBufferReceive
+08002c24 000000d2 t SD_FindSCR.constprop.0
+0800a498 000000d8 T clock_init
+0800dcf4 000000da T _printf_common
+0800d610 000000dc t _strtoul_l.isra.0
+080089a8 000000dc T icm20608_init
+080090d0 000000dc T lcd_text
+0800c6c8 000000e0 T xTaskGenericNotifyWait
+080081b4 000000e4 T buzzer_init
+0800bab4 000000e8 T vTaskDelete
+080073f0 000000ec t scan_bus.part.0
+0800c0ec 000000f0 T vTaskSwitchContext
+080091dc 000000f4 T rtc_init
+08000cd6 000000f6 T HAL_CAN_Init
+08007528 000000f8 T sensors_init
+0800a9b8 000000f8 T vPortFree
+08001010 000000fc T HAL_DMA_Init
+0800dbf4 00000100 T _malloc_r
+200014b0 00000100 b buf.0
+08001710 00000100 t I2C_RequestMemoryRead
+20000349 00000100 b tx_chunk
+08011544 00000101 R _ctype_
+0800e010 00000104 T __sflush_r
+08008b24 00000108 t key_task
+08008c2c 0000010c T keys_init
+0800ca40 0000010c T vTaskGenericNotifyGiveFromISR
+0800567c 00000114 t cli_task
+08003294 00000114 T HAL_SD_ConfigWideBusOperation
+08005db8 00000118 t cmd_rtc
+08004a84 0000011c T SDMMC_GetCmdResp1
+0800b3bc 0000011c T xStreamBufferSend
+08002d20 00000124 T HAL_SD_ReadBlocks_DMA
+0800ae30 00000124 T xQueueReceive
+0800c7a8 00000124 T xTaskGenericNotify
+08009b34 00000128 T spi2_init
+080054b8 0000012c T capture_trial
+080027c0 00000130 T HAL_RCCEx_PeriphCLKConfig
+08002640 00000134 T HAL_RCC_ClockConfig
+20011ce0 00000138 B __sf
+0800acc8 00000144 T xQueueGenericSend
+0800a118 00000148 T ws2812_init
+080018cc 00000150 T HAL_I2C_Init
+0800af54 00000150 T xQueueSemaphoreTake
+0800d238 00000154 T xPortStartScheduler
+08002110 00000158 T HAL_I2C_IsDeviceReady
+0800be78 0000015c T xTaskResumeAll
+08002ed0 00000168 T HAL_SD_GetCardCSD
+08006cd0 0000016c T monitor_print_rtos_stats
+08009ee0 00000174 T flash_selftest
+0800c8cc 00000174 T xTaskGenericNotifyFromISR
+080011f8 0000017c T HAL_DMA_IRQHandler
+08006a04 00000180 T can_probe
+0800a2b0 00000180 T main
+08000000 00000188 R g_pfnVectors
+080038e0 0000018a T HAL_SPI_Transmit
+0800ce00 00000190 t prvTimerTask
+0800a828 00000190 T pvPortMalloc
+0800bce8 00000190 T xTaskIncrementTick
+08004458 00000194 T HAL_TIM_OC_Start_DMA
+08001378 000001b0 T HAL_GPIO_Init
+08001a50 000001b4 T HAL_I2C_Master_Transmit
+080086a0 000001bc t transfer
+0800082c 000001d0 T __aeabi_ddiv
+0800082c 000001d0 T __divdf3
+08004fbc 000001d0 t init_task
+08003d28 000001d6 T HAL_SPI_Receive
+08009490 000001dc T rw007_probe
+0800b8d0 000001e4 T xTaskCreate
+0800ed24 000001f0 T __ieee754_sqrt
+0800d9a8 000001f8 T _svfiprintf_r
+0800d9a8 000001f8 T _svfprintf_r
+200010ec 00000200 b block0
+08003038 00000200 T HAL_SD_InitCard
+08008ec4 0000020c T lcd_init
+08003474 00000218 T HAL_SD_IRQHandler
+08001ef4 0000021c T HAL_I2C_Mem_Read
+08007820 00000220 t draw_values
+0800e45c 00000230 T _vfiprintf_r
+0800e45c 00000230 T _vfprintf_r
+0800ddd0 00000240 T _printf_i
+20000880 00000240 b task_status
+08006e3c 0000024c t monitor_task
+080071a4 0000024c t sensor_task
+080005d8 00000254 T __aeabi_dmul
+080005d8 00000254 T __muldf3
+0800026c 00000276 T __adddf3
+0800026c 00000276 T __aeabi_dadd
+08000268 0000027a T __aeabi_dsub
+08000268 0000027a T __subdf3
+08009788 000002ac T sd_init
+08003a6a 000002be T HAL_SPI_TransmitReceive
+08005980 000002e8 t cmd_calib
+08001c04 000002ee T HAL_I2C_Master_Receive
+0800e948 000002f8 T __udivmoddi4
+20000560 00000300 b ts
+08002288 0000035c W HAL_RCC_OscConfig
+08007a40 000003c8 t ui_task
+200015c2 00000410 b dma_buf
+20000b44 00000500 b diag_items
+08006374 00000588 T diag_run
+08010eb4 000005f0 R font8x16
+20001b1c 00010000 b ucHeap
+$ git worktree remove --force <tmp>/ks-rev-1a6y91m4/tree

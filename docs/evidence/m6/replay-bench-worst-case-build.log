@@ -1,0 +1,384 @@
+$ ~/.platformio/penv/bin/pio run -t upload
+Processing rt_spark (platform: ststm32@20.0.0; framework: stm32cube; board: rt_spark)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Firmware version: m4-capture-tools-3-g483f0e6-dirty
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/rt_spark.html
+PLATFORM: ST STM32 (20.0.0) > RT-Thread RT-Spark (Spark-1, STM32F407ZGT6)
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (stlink) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-dfuutil @ 1.11.241029 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - tool-openocd @ 3.1200.7 (12.0) 
+ - tool-stm32duino @ 1.0.1 
+ - tool-stm32flash @ 0.7.0 
+ - toolchain-gccarmnoneeabi @ 1.140201.0 (14.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 61 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- FreeRTOS-Kernel @ 11.3.2
+|-- emlearn @ 0.23.2
+Building in release mode
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_adc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_adc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_can.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cec.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cortex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_crc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cryp.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cryp_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dac.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dac_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dcmi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dcmi_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dfsdm.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma2d.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dsi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_eth.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_exti.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash_ramfunc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpi2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpi2c_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpsmbus.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpsmbus_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_gpio.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hash.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hash_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hcd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2c_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2s.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2s_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_irda.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_iwdg.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_lptim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_ltdc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_ltdc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_mmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_nand.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_nor.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pccard.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pcd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pcd_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pwr.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pwr_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_qspi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rcc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rcc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rng.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rtc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rtc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sai.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sai_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sdram.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_smartcard.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_smbus.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_spdifrx.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_spi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sram.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_tim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_tim_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_uart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_usart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_wwdg.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_adc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_crc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dac.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dma.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dma2d.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_exti.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fmpi2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fsmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_gpio.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_i2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_lptim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_pwr.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rcc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rng.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rtc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_sdmmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_spi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_tim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_usart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_usb.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_utils.o
+Compiling .pio/build/rt_spark/src/app/app.o
+Compiling .pio/build/rt_spark/src/app/capture.o
+Compiling .pio/build/rt_spark/src/app/cli.o
+Compiling .pio/build/rt_spark/src/app/console.o
+Compiling .pio/build/rt_spark/src/app/diag.o
+Compiling .pio/build/rt_spark/src/app/eventlog.o
+Compiling .pio/build/rt_spark/src/app/inference.o
+Compiling .pio/build/rt_spark/src/app/io_probe.o
+Compiling .pio/build/rt_spark/src/app/model_bench.o
+Compiling .pio/build/rt_spark/src/app/monitor.o
+Compiling .pio/build/rt_spark/src/app/product.o
+Compiling .pio/build/rt_spark/src/app/replay.o
+Compiling .pio/build/rt_spark/src/app/sensors.o
+Compiling .pio/build/rt_spark/src/app/status.o
+Compiling .pio/build/rt_spark/src/app/ui.o
+Compiling .pio/build/rt_spark/src/app/window.o
+Compiling .pio/build/rt_spark/src/drivers/aht.o
+Compiling .pio/build/rt_spark/src/drivers/ap3216c.o
+Compiling .pio/build/rt_spark/src/drivers/buzzer.o
+Compiling .pio/build/rt_spark/src/drivers/font8x16.o
+Compiling .pio/build/rt_spark/src/drivers/i2c_bus.o
+Compiling .pio/build/rt_spark/src/drivers/icm20608.o
+Compiling .pio/build/rt_spark/src/drivers/keys.o
+Compiling .pio/build/rt_spark/src/drivers/lcd.o
+Compiling .pio/build/rt_spark/src/drivers/rtc.o
+Compiling .pio/build/rt_spark/src/drivers/rw007.o
+Compiling .pio/build/rt_spark/src/drivers/sdcard.o
+Compiling .pio/build/rt_spark/src/drivers/spi2_bus.o
+Compiling .pio/build/rt_spark/src/drivers/spi_flash.o
+Compiling .pio/build/rt_spark/src/drivers/ws2812.o
+Compiling .pio/build/rt_spark/src/main.o
+Compiling .pio/build/rt_spark/src/model/features.o
+Compiling .pio/build/rt_spark/src/model/model.o
+Compiling .pio/build/rt_spark/src/model/ref_window.o
+Compiling .pio/build/rt_spark/src/system/board.o
+Compiling .pio/build/rt_spark/src/system/clock.o
+Compiling .pio/build/rt_spark/src/system/fault_handlers.o
+Compiling .pio/build/rt_spark/src/system/hal_timebase_tim6.o
+Compiling .pio/build/rt_spark/src/system/rtos_hooks.o
+Compiling .pio/build/rt_spark/src/system/syscalls.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/event_groups.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/list.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/portable/MemMang/heap_4.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/queue.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/stream_buffer.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/tasks.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/timers.o
+Compiling .pio/build/rt_spark/FrameworkCMSISDevice/gcc/startup_stm32f407xx.o
+Compiling .pio/build/rt_spark/FrameworkCMSISDevice/system_stm32f4xx.o
+Linking .pio/build/rt_spark/firmware.elf
+Memory region         Used Size  Region Size  %age Used
+          CCMRAM:           0 B        64 KB      0.00%
+             RAM:       98040 B       128 KB     74.80%
+           FLASH:      134996 B         1 MB     12.87%
+Checking size .pio/build/rt_spark/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=======   ]  73.6% (used 96500 bytes from 131072 bytes)
+Flash: [=         ]  12.8% (used 134580 bytes from 1048576 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, jlink, stlink
+CURRENT: upload_protocol = stlink
+Uploading .pio/build/rt_spark/firmware.elf
+========================= [SUCCESS] Took 10.78 seconds =========================
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:45)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08015ad8 msp: 0x20020000
+** Programming Started **
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked
+$ ~/.platformio/penv/bin/pio run -t upload
+Processing rt_spark (platform: ststm32@20.0.0; framework: stm32cube; board: rt_spark)
+--------------------------------------------------------------------------------
+Verbose mode can be enabled via `-v, --verbose` option
+Firmware version: m4-capture-tools-3-g483f0e6
+CONFIGURATION: https://docs.platformio.org/page/boards/ststm32/rt_spark.html
+PLATFORM: ST STM32 (20.0.0) > RT-Thread RT-Spark (Spark-1, STM32F407ZGT6)
+HARDWARE: STM32F407ZGT6 168MHz, 128KB RAM, 1MB Flash
+DEBUG: Current (stlink) External (cmsis-dap, jlink, stlink)
+PACKAGES: 
+ - framework-stm32cubef4 @ 1.28.3 
+ - tool-dfuutil @ 1.11.241029 
+ - tool-dfuutil-arduino @ 1.11.0 
+ - tool-ldscripts-ststm32 @ 0.3.0 
+ - tool-openocd @ 3.1200.7 (12.0) 
+ - tool-stm32duino @ 1.0.1 
+ - tool-stm32flash @ 0.7.0 
+ - toolchain-gccarmnoneeabi @ 1.140201.0 (14.2.1)
+LDF: Library Dependency Finder -> https://bit.ly/configure-pio-ldf
+LDF Modes: Finder ~ chain+, Compatibility ~ soft
+Found 61 compatible libraries
+Scanning dependencies...
+Dependency Graph
+|-- FreeRTOS-Kernel @ 11.3.2
+|-- emlearn @ 0.23.2
+Building in release mode
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_adc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_adc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_can.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cec.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cortex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_crc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cryp.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_cryp_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dac.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dac_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dcmi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dcmi_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dfsdm.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma2d.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dma_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_dsi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_eth.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_exti.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_flash_ramfunc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpi2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpi2c_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpsmbus.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_fmpsmbus_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_gpio.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hash.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hash_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_hcd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2c_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2s.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_i2s_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_irda.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_iwdg.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_lptim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_ltdc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_ltdc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_mmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_nand.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_nor.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pccard.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pcd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pcd_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pwr.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_pwr_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_qspi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rcc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rcc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rng.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rtc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_rtc_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sai.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sai_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sd.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sdram.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_smartcard.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_smbus.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_spdifrx.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_spi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_sram.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_tim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_tim_ex.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_uart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_usart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_hal_wwdg.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_adc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_crc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dac.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dma.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_dma2d.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_exti.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fmpi2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_fsmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_gpio.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_i2c.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_lptim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_pwr.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rcc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rng.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_rtc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_sdmmc.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_spi.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_tim.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_usart.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_usb.o
+Compiling .pio/build/rt_spark/FrameworkHALDriver/Src/stm32f4xx_ll_utils.o
+Compiling .pio/build/rt_spark/src/app/app.o
+Compiling .pio/build/rt_spark/src/app/capture.o
+Compiling .pio/build/rt_spark/src/app/cli.o
+Compiling .pio/build/rt_spark/src/app/console.o
+Compiling .pio/build/rt_spark/src/app/diag.o
+Compiling .pio/build/rt_spark/src/app/eventlog.o
+Compiling .pio/build/rt_spark/src/app/inference.o
+Compiling .pio/build/rt_spark/src/app/io_probe.o
+Compiling .pio/build/rt_spark/src/app/model_bench.o
+Compiling .pio/build/rt_spark/src/app/monitor.o
+Compiling .pio/build/rt_spark/src/app/product.o
+Compiling .pio/build/rt_spark/src/app/replay.o
+Compiling .pio/build/rt_spark/src/app/sensors.o
+Compiling .pio/build/rt_spark/src/app/status.o
+Compiling .pio/build/rt_spark/src/app/ui.o
+Compiling .pio/build/rt_spark/src/app/window.o
+Compiling .pio/build/rt_spark/src/drivers/aht.o
+Compiling .pio/build/rt_spark/src/drivers/ap3216c.o
+Compiling .pio/build/rt_spark/src/drivers/buzzer.o
+Compiling .pio/build/rt_spark/src/drivers/font8x16.o
+Compiling .pio/build/rt_spark/src/drivers/i2c_bus.o
+Compiling .pio/build/rt_spark/src/drivers/icm20608.o
+Compiling .pio/build/rt_spark/src/drivers/keys.o
+Compiling .pio/build/rt_spark/src/drivers/lcd.o
+Compiling .pio/build/rt_spark/src/drivers/rtc.o
+Compiling .pio/build/rt_spark/src/drivers/rw007.o
+Compiling .pio/build/rt_spark/src/drivers/sdcard.o
+Compiling .pio/build/rt_spark/src/drivers/spi2_bus.o
+Compiling .pio/build/rt_spark/src/drivers/spi_flash.o
+Compiling .pio/build/rt_spark/src/drivers/ws2812.o
+Compiling .pio/build/rt_spark/src/main.o
+Compiling .pio/build/rt_spark/src/model/features.o
+Compiling .pio/build/rt_spark/src/model/model.o
+Compiling .pio/build/rt_spark/src/model/ref_window.o
+Compiling .pio/build/rt_spark/src/system/board.o
+Compiling .pio/build/rt_spark/src/system/clock.o
+Compiling .pio/build/rt_spark/src/system/fault_handlers.o
+Compiling .pio/build/rt_spark/src/system/hal_timebase_tim6.o
+Compiling .pio/build/rt_spark/src/system/rtos_hooks.o
+Compiling .pio/build/rt_spark/src/system/syscalls.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/event_groups.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/list.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/portable/GCC/ARM_CM4F/port.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/portable/MemMang/heap_4.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/queue.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/stream_buffer.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/tasks.o
+Compiling .pio/build/rt_spark/lib0ea/FreeRTOS/timers.o
+Compiling .pio/build/rt_spark/FrameworkCMSISDevice/gcc/startup_stm32f407xx.o
+Compiling .pio/build/rt_spark/FrameworkCMSISDevice/system_stm32f4xx.o
+Linking .pio/build/rt_spark/firmware.elf
+Memory region         Used Size  Region Size  %age Used
+          CCMRAM:           0 B        64 KB      0.00%
+             RAM:       98040 B       128 KB     74.80%
+           FLASH:      110164 B         1 MB     10.51%
+Checking size .pio/build/rt_spark/firmware.elf
+Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
+RAM:   [=======   ]  73.6% (used 96500 bytes from 131072 bytes)
+Flash: [=         ]  10.5% (used 109748 bytes from 1048576 bytes)
+Configuring upload protocol...
+AVAILABLE: cmsis-dap, jlink, stlink
+CURRENT: upload_protocol = stlink
+Uploading .pio/build/rt_spark/firmware.elf
+========================= [SUCCESS] Took 8.09 seconds =========================
+xPack Open On-Chip Debugger 0.12.0+dev-02228-ge5888bda3-dirty (2025-10-04-22:45)
+Licensed under GNU GPL v2
+For bug reports, read
+	http://openocd.org/doc/doxygen/bugs.html
+[stm32f4x.cpu] halted due to debug-request, current mode: Thread 
+xPSR: 0x01000000 pc: 0x08015ae0 msp: 0x20020000
+** Programming Started **
+** Programming Finished **
+** Verify Started **
+** Verified OK **
+** Resetting Target **
+shutdown command invoked

@@ -11,9 +11,9 @@ Outputs (all under --out-dir, default data/sessions):
     <session>.json  session header: scales, firmware, conditions, per-trial stats
 and one row appended to data/manifest.csv (unless --no-manifest).
 
-Example:
-    .venv/bin/python ml/capture.py --port /dev/cu.usbmodem3103 --label OPENED --split train \
-        --participant P01 --location bedroom --lighting dark --surface desk --trials 5
+Example (session A of the plan in data/PROTOCOL.md section 5; the split comes from the plan):
+    .venv/bin/python ml/capture.py --port /dev/cu.usbmodem3103 --session A --label OPENED \
+        --participant P01 --location bedroom --lighting bright --surface desk --trials 5
 """
 import argparse
 import csv
@@ -25,9 +25,12 @@ import time
 
 import serial
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from dataset import PLAN_ONLY, PLAN_SPLIT  # noqa: E402
+
 LABELS = {"IDLE": 10, "CARRIED": 10, "OPENED": 8, "ROUGH": 6}  # default trial seconds
 MANIFEST_FIELDS = [
-    "session", "label", "participant", "date", "start_time", "location", "lighting", "surface",
+    "session", "plan_session", "label", "participant", "date", "start_time", "location", "lighting", "surface",
     "power", "trials_kept", "trials_redone", "trial_seconds", "imu_samples", "dropped", "seq_gaps",
     "imu_errors", "firmware", "notes", "split",
 ]
@@ -92,6 +95,8 @@ def parse_trial(lines: list[str]) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--port", required=True)
+    ap.add_argument("--session", required=True, choices=sorted(PLAN_SPLIT), dest="plan",
+                    help="plan session from data/PROTOCOL.md section 5 (A, B, C, C2 = train; D = test)")
     ap.add_argument("--label", required=True, choices=sorted(LABELS))
     ap.add_argument("--participant", required=True, help="anonymised ID, e.g. P01 (never a name)")
     ap.add_argument("--location", default="", help="e.g. bedroom, study-desk, hallway")
@@ -102,8 +107,10 @@ def main() -> int:
     ap.add_argument("--seconds", type=int, default=0, help="trial length (default per label)")
     ap.add_argument("--auto", type=float, default=0.0,
                     help="no prompts: wait this many seconds between trials (bench tests)")
-    ap.add_argument("--split", required=True, choices=["train", "test"],
-                    help="decided BEFORE training from data/PROTOCOL.md (session plan), never after")
+    ap.add_argument("--split", choices=["train", "test"],
+                    help="optional cross-check: must match the plan session's split")
+    ap.add_argument("--again", action="store_true",
+                    help="record this plan session + class + participant even though the manifest has it")
     ap.add_argument("--notes", default="")
     ap.add_argument("--out-dir", default="data/sessions")
     ap.add_argument("--manifest", default="data/manifest.csv")
@@ -112,9 +119,20 @@ def main() -> int:
 
     if not args.participant.startswith("P") or not args.participant[1:].isdigit():
         sys.exit("participant must be an anonymised ID like P01")
+    split = PLAN_SPLIT[args.plan]
+    if args.split and args.split != split:
+        sys.exit(f"session {args.plan} is a {split} session in data/PROTOCOL.md, not {args.split}")
+    if args.plan in PLAN_ONLY and args.label not in PLAN_ONLY[args.plan]:
+        sys.exit(f"session {args.plan} is only for {', '.join(sorted(PLAN_ONLY[args.plan]))}")
+    if not args.no_manifest and os.path.exists(args.manifest) and not args.again:
+        with open(args.manifest, newline="") as f:
+            for r in csv.DictReader(f):
+                if (r.get("plan_session"), r["label"], r["participant"]) == (args.plan, args.label, args.participant):
+                    sys.exit(f"the manifest already has session {args.plan} {args.label} {args.participant} "
+                             f"({r['session']}). Pass --again to record it a second time.")
     secs = args.seconds or LABELS[args.label]
     now = dt.datetime.now()
-    session = f"{now:%Y%m%d-%H%M%S}-{args.label}-{args.participant}"
+    session = f"{now:%Y%m%d-%H%M%S}-{args.plan}-{args.label}-{args.participant}"
     os.makedirs(args.out_dir, exist_ok=True)
 
     board = Board(args.port)
@@ -125,7 +143,15 @@ def main() -> int:
     if header is None:
         sys.exit("board did not answer 'cap start' - is the KeepSafe firmware running on that port?")
     meta = dict(kv.split("=", 1) for kv in header.split(",")[4:] if "=" in kv)
-    print(f"session {session}: {args.label}, {args.trials} trials x {secs} s, firmware {meta.get('fw')}")
+    print(f"session {session}: {args.label}, {args.trials} trials x {secs} s, {split}, "
+          f"firmware {meta.get('fw')}")
+    if "lux_centi" not in meta:
+        print("  ! the board's header line is cut short (firmware before the header fix): re-flash it")
+    if meta.get("fw", "").endswith("-dirty") and not args.no_manifest:
+        print("  ! this firmware was built from uncommitted code, so the dataset can't name its exact source")
+        if not args.auto and input("  record anyway? [y/N] ").strip().lower() != "y":
+            board.send("cap stop")
+            return 1
 
     kept, redone, trial_stats, all_rows = 0, 0, [], []
     trial_no = 0
@@ -182,7 +208,8 @@ def main() -> int:
         "session": session, "label": args.label, "participant": args.participant,
         "started": now.isoformat(timespec="seconds"), "location": args.location,
         "lighting": args.lighting, "surface": args.surface, "power": args.power,
-        "trial_seconds": secs, "split": args.split, "trials": trial_stats, "trials_redone": redone,
+        "trial_seconds": secs, "plan_session": args.plan, "split": split, "trials": trial_stats,
+        "trials_redone": redone,
         "board_header": meta, "notes": args.notes,
     }
     with open(base + ".json", "w") as f:
@@ -196,13 +223,14 @@ def main() -> int:
             if new:
                 w.writeheader()
             w.writerow({
-                "session": session, "label": args.label, "participant": args.participant,
+                "session": session, "plan_session": args.plan, "label": args.label,
+                "participant": args.participant,
                 "date": f"{now:%Y-%m-%d}", "start_time": f"{now:%H:%M:%S}", "location": args.location,
                 "lighting": args.lighting, "surface": args.surface, "power": args.power,
                 "trials_kept": kept, "trials_redone": redone, "trial_seconds": secs,
                 "imu_samples": totals["samples"], "dropped": totals["dropped"], "seq_gaps": totals["seq_gaps"],
                 "imu_errors": totals["imu_errors"], "firmware": meta.get("fw", ""), "notes": args.notes,
-                "split": args.split,
+                "split": split,
             })
     print(f"\nsaved {base}.csv ({totals['samples']} samples, {kept} trials, {redone} redone)"
           f"{'' if args.no_manifest else ' and added it to ' + args.manifest}")

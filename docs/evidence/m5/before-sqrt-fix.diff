@@ -1,0 +1,13 @@
+--- a/src/model/features.c (committed, with the fix)
++++ b/src/model/features.c (before-fix variant, measured as before-sqrt-fix)
+@@ -35,8 +35,8 @@ static uint32_t isqrt_u64(uint64_t x)
+ /* Square-root estimate. On the Cortex-M4F this is one VSQRT instruction: with -Os and errno
+  * semantics GCC calls newlib's sqrtf() instead, which made feature extraction take 930 us.
+  * Precision does not matter: isqrt_u32() corrects the estimate to the exact value. */
+-#define FORCE_INLINE static inline __attribute__((always_inline))
+-#if defined(__arm__) && defined(__ARM_FP) && (__ARM_FP & 4) /* 32-bit Arm with a single-precision FPU */
++#define FORCE_INLINE static /* BEFORE-FIX VARIANT: plain static functions */
++#if 0 /* BEFORE-FIX VARIANT: __builtin_sqrtf, which -Os turns into a newlib sqrtf() call */
+ FORCE_INLINE float sqrt_estimate(float x)
+ {
+     float r;

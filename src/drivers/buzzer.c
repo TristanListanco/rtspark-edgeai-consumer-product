@@ -26,6 +26,7 @@ typedef struct {
 
 static TIM_HandleTypeDef htim8;
 static QueueHandle_t buzzer_q;
+static TaskHandle_t buzzer_task_handle;
 
 static void pin_tone(bool on)
 {
@@ -46,9 +47,10 @@ static void buzzer_task(void *arg)
     pattern_t p;
     for (;;) {
         xQueueReceive(buzzer_q, &p, portMAX_DELAY);
+        (void)ulTaskNotifyTake(pdTRUE, 0); /* a stop sent while idle must not cut this pattern */
         for (unsigned i = 0; i < p.count; i++) {
             pin_tone((i % 2U) == 0U);
-            vTaskDelay(pdMS_TO_TICKS(p.steps[i]));
+            if (ulTaskNotifyTake(pdTRUE, pdMS_TO_TICKS(p.steps[i])) != 0U) break; /* buzzer_stop() */
         }
         pin_tone(false);
     }
@@ -82,7 +84,7 @@ void buzzer_init(void)
 
     buzzer_q = xQueueCreate(4, sizeof(pattern_t));
     configASSERT(buzzer_q != NULL);
-    BaseType_t ok = xTaskCreate(buzzer_task, "buzzer", 160, NULL, 2, NULL);
+    BaseType_t ok = xTaskCreate(buzzer_task, "buzzer", 160, NULL, 2, &buzzer_task_handle);
     configASSERT(ok == pdPASS);
 }
 
@@ -101,4 +103,16 @@ bool buzzer_ok(void)
 int buzzer_beep(uint16_t ms)
 {
     return buzzer_play(&ms, 1);
+}
+
+void buzzer_stop(void)
+{
+    if (buzzer_q == NULL) return;
+    xQueueReset(buzzer_q);
+    xTaskNotifyGive(buzzer_task_handle);
+}
+
+bool buzzer_busy(void)
+{
+    return buzzer_q != NULL && uxQueueMessagesWaiting(buzzer_q) > 0;
 }

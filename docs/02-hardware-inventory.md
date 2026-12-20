@@ -30,7 +30,7 @@ Role tags follow M1: **P** primary sensing, **C** context sensing, **U** user in
 | Keys ×4 | ✅ | PC5 UP, PC1 DOWN, PC0 LEFT, PC4 RIGHT; EXTI both edges | Idle high, so **active-low**; 253 presses + 4 long presses logged | **U**: acknowledge, arm/disarm code, screens, diagnostics |
 | LED_R / LED_G | ✅ | PF12 / PF11, active-low | By eye (the BSP's "LED_B" is green) | **U**: running / heartbeat |
 | RTC + 32.768 kHz LSE | ✅ | On-chip | LSE starts; time set over CLI; kept across reset | **L**: event timestamps |
-| **W25Q64** SPI NOR, 8 MB | ✅ | SPI2 (PB13/PC2/PC3), CS PB12 | JEDEC EF 40 17; write test PASS on blank last sector | **L**: event log + settings (M6) |
+| **W25Q64** SPI NOR, 8 MB | ✅ | SPI2 (PB13/PC2/PC3), CS PB12 | JEDEC EF 40 17; write test PASS on blank last sector | **L**: event log + settings (M6): 0x700000–0x7EFFFF event ring, 0x7F0000–0x7F1FFF settings; the low 7 MB (any factory data) and the last sector (`flash test`) are not touched |
 | RW007 Wi-Fi | ✅ present | SPI2, CS PF10, INT/BUSY PG11, RST PG15 | Boots in 665–670 ms; replies with the protocol magic 98BADCFE 10325476 | **L** (optional, see §5). Held in reset |
 | CAN transceiver | ✅ present | CAN1 PB9 TX / PB8 RX (AF9) | Both lines driven by an external chip; a one-shot frame returns **ACK error (LEC 3)**: the transceiver echoes, no other node | **D**: presence test only |
 | RS485 transceiver | ✅ present | USART6, RX = **PG9**, DE/RE = PG8 | In receive mode PG9 is driven, PC7 floats | **D**: presence test only |
