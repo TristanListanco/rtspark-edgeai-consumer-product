@@ -1,0 +1,25 @@
+{
+  "generated": "2026-12-20T14:08:55",
+  "source": "bench",
+  "reference": "host-compiled C model",
+  "model_on_mcu": "PLACEHOLDER",
+  "model_info": "1,1,1,1,16,1",
+  "windows": 90,
+  "features_identical": 90,
+  "class_agree": 90,
+  "class_agreement_pct": 100.0,
+  "max_proba_diff": 4.069995880318089e-07,
+  "mcu_cycles": {
+    "median": 102830,
+    "p95": 171830,
+    "max": 172714
+  },
+  "seconds": 114.4,
+  "by_kind": {
+    "bench": 33,
+    "edge": 7,
+    "random": 10,
+    "synthetic": 40
+  },
+  "disagreements": []
+}

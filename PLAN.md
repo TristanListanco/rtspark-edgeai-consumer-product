@@ -215,7 +215,7 @@ docs/                          # report, diagrams, test plan, evidence/ (logs, p
 
 **Do**
 - [x] Implement the task architecture (table below). Sampling uses `xTaskDelayUntil`; no busy-waits. Data moves through a mutex-protected sample window with a task notification every 100 samples, a result queue, a queue set in the UI task (keys + results + CLI requests), a log queue, and the `ks_status` event group (fault/alarm/armed bits, read by the heartbeat LED).
-- [x] **Sensor validation:** the M4 cleaning rules run on every window on the MCU (gap > 15 ms, 50 identical IMU frames, light error or > 300 ms stale, 1.5 s without IMU data). An invalid window shows `SENSOR FAULT: <sensor>` and gives no prediction. I²C errors were already handled per read since M3. Range checks apply to the environment readings (−40…85 °C, 0…100 %RH) and the replay input. The `fault imu|stuck|light` command injects each fault for test T6. Measured: fault shown 0.3–1.2 s after injection, with no prediction from any faulty window.
+- [x] **Sensor validation:** the M4 cleaning rules run on every window on the MCU (gap > 15 ms, 50 identical IMU frames, light error or > 300 ms stale, 1.5 s without IMU data). An invalid window shows `SENSOR FAULT: <sensor>` and gives no prediction. I²C errors were already handled per read since M3. Range checks apply to the environment readings (−40…85 °C, 0…100 %RH) and the replay input. The `fault imu|stuck|light` command injects each fault for test T6. Measured: fault shown 0.3–1.5 s after injection, with no prediction from any faulty window.
 - [x] **Inference pipeline:** window → `ks_features` (same spec as Python) → `ks_classify` → 60 % confidence threshold (UNCERTAIN) → 2-of-3 vote → decision logic (`src/app/product.c`, concept 5.1, 56 host unit checks). Clipped windows give ROUGH by rule.
 - [x] **User feedback:**
   - the LCD shows the decided state, confidence, votes, what was sensed (tilt, light, motion, peak g), the model probabilities and the action taken; four screens (status, events, storage, sensors)
@@ -231,18 +231,18 @@ docs/                          # report, diagrams, test plan, evidence/ (logs, p
 
 | Task | Function | Priority | Stack (B), peak / allocated | Period / trigger | Communication |
 |---|---|---|---|---|---|
-| `sensor` | IMU 100 Hz + light 10 Hz, health, window fill | 4 | 412 / 2,044 | 10 ms (`xTaskDelayUntil`) | snapshot mutex; window mutex + notification to `inference`; capture stream |
-| `inference` | validate, features, model, threshold, vote | 3 | 1,316 / 3,068 | notification every 100 samples (1 s); 1.5 s timeout = no data | window → `result_q`; `ks_status` fault bits |
-| `keys` | debounce, press/long/release | 3 | 192 / 1,020 | EXTI → task notification; 20 ms debounce, 50 ms while held | → `key_q` |
+| `sensor` | IMU 100 Hz + light 10 Hz, health, window fill | 4 | 404 / 2,044 | 10 ms (`xTaskDelayUntil`) | snapshot mutex; window mutex + notification to `inference`; capture stream |
+| `inference` | validate, features, model, threshold, vote | 3 | 1,284 / 3,068 | notification every 100 samples (1 s); 1.5 s timeout = no data | window → `result_q`; `ks_status` fault bits |
+| `keys` | debounce, press/long/release | 3 | 204 / 1,020 | EXTI → task notification; 20 ms debounce, 50 ms while held | → `key_q` |
 | `ui` | decision logic, LCD, LEDs, buzzer | 2 | 1,396 / 4,092 | queue set (`key_q`, `result_q`, `cmd_q`) or 100 ms | → `log_q`; `ks_status` mode bits |
 | `env` | AHT20 temperature/humidity | 2 | 220 / 1,532 | 5 s | snapshot mutex |
 | `buzzer` | tone patterns | 2 | 152 / 636 | `buzzer_q`, stop notification | — |
 | `capture` | dataset streaming (M4) | 2 | 280 / 2,044 | stream buffer | console |
 | `logger` | events + settings → SPI flash | 1 | 884 / 2,044 | `log_q` | SPI2 mutex (driver) |
-| `cli` | service console, replay | 1 | 1,012 / 4,092 | console RX | `cmd_q` to `ui` |
-| `monitor`, `heartbeat` | live readings; LED_G / LED_R | 1 | 504 / 2,044; 104 / 508 | 1 s; 250 ms | `ks_status` |
+| `cli` | service console, replay | 1 | 988 / 4,092 | console RX | `cmd_q` to `ui` |
+| `monitor`, `heartbeat` | live readings; LED_G / LED_R | 1 | 504 / 2,044; 112 / 508 | 1 s; 250 ms | `ks_status` |
 
-Lowest free stack: 56 % (`logger`); min-ever free heap 25,368 of 65,536 B; CPU 88 % idle over 126 s.
+Lowest free stack: 56 % (`logger`); min-ever free heap 25,280 of 65,536 B; CPU 88.6 % idle over 163 s. Firmware 109,748 B flash (10.5 %), 96,500 B static RAM (73.6 %, including the 64 KB FreeRTOS heap).
 
 ---
 
