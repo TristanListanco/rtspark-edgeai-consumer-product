@@ -14,7 +14,7 @@
 #include "FreeRTOS.h"
 #include "drivers/ap3216c.h"
 #include "drivers/icm20608.h"
-#include "features.h"
+#include "ks_features.h"
 #include "task.h"
 
 #define WIN_RING 256U /* > KS_WINDOW */

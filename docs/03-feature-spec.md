@@ -7,7 +7,7 @@ This is the **only** definition of the classifier's input. Two implementations f
 
 All arithmetic is **integer**, so the two produce bit-identical feature vectors with no float rounding to drift apart. `ml/test_features.py` compiles the C file on the host and compares every feature on real bench windows and on thousands of random and edge-case windows. The firmware's `model bench` command repeats the check on the MCU itself.
 
-Spec version: **1** (`KS_FEATURE_SPEC_VERSION` in `include/features.h`, `SPEC_VERSION` in `ml/features.py`). Any change to a formula, order or unit bumps the version and invalidates the trained model.
+Spec version: **1** (`KS_FEATURE_SPEC_VERSION` in `include/ks_features.h`, `SPEC_VERSION` in `ml/features.py`). Any change to a formula, order or unit bumps the version and invalidates the trained model.
 
 ## 1. Input window
 

@@ -2,7 +2,7 @@
 
 Integer arithmetic only, so the result is bit-identical to src/model/features.c
 (checked by ml/test_features.py). Change the spec first, then both implementations,
-then bump SPEC_VERSION here and KS_FEATURE_SPEC_VERSION in include/features.h.
+then bump SPEC_VERSION here and KS_FEATURE_SPEC_VERSION in include/ks_features.h.
 """
 import math
 

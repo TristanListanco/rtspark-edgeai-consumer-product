@@ -7,7 +7,7 @@
 #include "FreeRTOS.h"
 #include "console.h"
 #include "cycles.h"
-#include "features.h"
+#include "ks_features.h"
 #include "model.h"
 #include "task.h"
 

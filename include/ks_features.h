@@ -3,8 +3,8 @@
  * Integer-only and bit-identical to ml/features.py (ml/test_features.py checks it).
  * No FreeRTOS or HAL dependency, so the host test compiles this file unchanged.
  */
-#ifndef FEATURES_H
-#define FEATURES_H
+#ifndef KS_FEATURES_H
+#define KS_FEATURES_H
 
 #include <stdint.h>
 
@@ -27,4 +27,4 @@ int ks_features(const ks_sample_t *w, unsigned n, int16_t out[KS_N_FEATURES]);
 /* Feature names in output order, for logs. */
 extern const char *const ks_feature_names[KS_N_FEATURES];
 
-#endif /* FEATURES_H */
+#endif /* KS_FEATURES_H */
