@@ -2,8 +2,11 @@
 
 BCA182 Embedded Systems Programming, Laboratory Activity No. 4 (MSU-IIT).
 
-> **Status:** M0–M3 done. M4 capture, cleaning and freeze tooling done; dataset recording in progress ([data/PROTOCOL.md](data/PROTOCOL.md)). M5 features, baseline, training/export pipeline and on-target footprint spike done ([docs/evidence/m5/](docs/evidence/m5/README.md)); training waits for the frozen dataset. M6 product firmware done and checked on the board with the placeholder model ([docs/evidence/m6/](docs/evidence/m6/README.md)): windowing, sensor validation, inference, decision logic, LCD/LED/buzzer feedback, flash event log, golden-vector replay. M7 test plan written before any test ([docs/05-test-plan.md](docs/05-test-plan.md)), test tools ready and checked on the board in simulation; the tests themselves wait for the trained model. Concept: **KeepSafe Box** ([docs/01-concept.md](docs/01-concept.md)). FreeRTOS bring-up: [docs/02-bringup-freertos.md](docs/02-bringup-freertos.md). Verified hardware + diagnostics: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md). Features: [docs/03-feature-spec.md](docs/03-feature-spec.md). Next: record the dataset, then train.
-> See [PLAN.md](PLAN.md) for milestones.
+> **Status (2026-12-20):** firmware, tools and documentation are done; **the dataset is not recorded yet**, so the trained model and the M7 system-test results are still to come. The board runs the product end to end with a placeholder model that answers UNCERTAIN for every window.
+>
+> **Lab report: [docs/06-report.md](docs/06-report.md).** Concept: [docs/01-concept.md](docs/01-concept.md) · FreeRTOS bring-up: [docs/02-bringup-freertos.md](docs/02-bringup-freertos.md) · verified hardware + diagnostics: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md) · features: [docs/03-feature-spec.md](docs/03-feature-spec.md) · test plan: [docs/05-test-plan.md](docs/05-test-plan.md) · evidence: [docs/evidence/](docs/evidence/) · demo script and Q&A: [docs/07-demo-script.md](docs/07-demo-script.md), [docs/08-qa-rehearsal.md](docs/08-qa-rehearsal.md).
+>
+> Next: record the dataset ([data/PROTOCOL.md](data/PROTOCOL.md)), train, then run the M7 tests. Milestones: [PLAN.md](PLAN.md).
 
 This is an original consumer product on the RT-Thread **RT-Spark (STM32F407ZGT6)** board. It reads onboard sensors, runs a trained ML model **on the microcontroller**, and responds to the user locally, with no Internet connection required.
 
@@ -28,7 +31,7 @@ scripts/              fpu.py (hard-float build), serial_capture.py (log capture 
 ml/                   Data capture, feature extraction, training, model export, replay, board checks
 test/host/            Host unit tests of hardware-independent firmware logic (sh test/host/run.sh)
 data/                 Data manifest, protocol, anonymized samples
-docs/                 Report, diagrams, test plan, evidence logs
+docs/                 Report (06-report.md), concept, inventory, test plan, demo script, diagrams, evidence logs
 ```
 
 ## Build and flash
@@ -62,6 +65,7 @@ Connect to the ST-LINK virtual COM port (115200 8N1), e.g. `pio device monitor`.
 | `storage` / `storage limits <RH> <T> <min>` / `storage offset <C>` | storage rule state; change the limits (0 min = 10 s test) or the temperature correction; saved in flash |
 | `log [n]` / `log info` | newest events read back from the SPI flash log; log counters |
 | `fault imu\|stuck\|light [ms]` / `fault off` | inject read errors or a stuck IMU (test T6; refused during a capture) |
+| `cap start <LABEL> <SESSION>` / `cap trial <n> <s>` / `cap stop` | capture mode (M4): streams the raw 100 Hz samples of each cued trial; driven by `ml/capture.py` |
 | `replay` | golden-vector mode, driven by `ml/replay.py` |
 | `i2cscan`, `ioprobe`, `sd`, `beep`, `reboot` | scans, Wi-Fi/CAN/RS485 probes, SD re-detect (SDIO reset first; safe to repeat with or without a card), buzzer, reset |
 
@@ -89,6 +93,7 @@ Only after the dataset is frozen (`ml/freeze_dataset.py`):
 
 ```sh
 .venv/bin/python ml/test_features.py      # Python and C features are bit-identical
+.venv/bin/python ml/check_export.py       # C model export agrees with scikit-learn (threshold fix)
 .venv/bin/python ml/train.py              # baseline, model selection, held-out test, C export
 pio run -t upload                         # firmware with the trained model
 .venv/bin/python ml/footprint.py --tag model --port <VCP port>   # flash/RAM and timing on the MCU
@@ -144,7 +149,13 @@ Without `uv`: `python3.12 -m venv .venv && .venv/bin/pip install -r ml/requireme
 
 ## Hardware
 
-See [docs/hardware-notes.md](docs/hardware-notes.md). The verified inventory goes in `docs/02-hardware-inventory.md` once M3 is done.
+Verified on the board in M3: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md) (pins, evidence, sampling rates, calibration). Pin and clock notes: [docs/hardware-notes.md](docs/hardware-notes.md).
+
+| Used by the product | Diagnostics only (presence / self-test) | Exceptions (proposed, to be confirmed by the instructor) |
+|---|---|---|
+| ICM-20608-G IMU, AP3216C light/proximity, AHT20 temperature/RH, ST7789 LCD, 19 × WS2812, buzzer, 4 keys, LED_R/LED_G, RTC, W25Q64 flash; microSD for dataset capture | RW007 Wi-Fi (probed, then held in reset: the product never uses a network), CAN and RS485 transceivers, ES8388 audio codec | I²C EEPROM not fitted (its BSP pins go to the CAN transceiver); IR not found; USB OTG not used |
+
+The handout and BSP differ from this board: the humidity sensor is an AHT20/21 (not AHT10), the flash a W25Q64 (not W25Q128), and the BSP's "LED_B" is green.
 
 ## Troubleshooting
 
@@ -156,6 +167,11 @@ See [docs/hardware-notes.md](docs/hardware-notes.md). The verified inventory goe
 | Firmware hangs in a HAL timeout at boot | Don't call HAL_Delay/HAL timeouts between the first FreeRTOS API call and `vTaskStartScheduler()` (interrupts are masked); do hardware init in a task |
 | Board prints nothing on the serial port | Use the ST-LINK VCP port (`pio device list`, "STM32 STLink"), 115200 8N1. Press RESET to see the boot banner |
 | `This port can only be used when the project options are configured to enable hardware floating point support` | `scripts/fpu.py` is missing from `extra_scripts` |
+| Upload fails or the port is missing | Close every serial monitor (VS Code, `pio device monitor`): the scripts and the upload need the port to themselves. Re-plug the USB cable; the port name can change |
+| `ml/system_test.py` refuses to run | By design it runs only on a committed build with the trained model. Commit, rebuild, flash, and check `version` (no `-dirty`, not PLACEHOLDER). `--simulate` is for tool checks only |
+| Disarm code does not work | A code set with long-press RIGHT replaces UP UP DOWN DOWN. `prod disarm` on the console always works and is logged as SERVICE |
+| Storage warning on a desk at room temperature | The board heats its own sensor (AHT20 reads 32–37 °C in a normal room). Measure against a reference thermometer and set `storage offset <C>` |
+| Console stops answering after a second `sd` (firmware before 7da8293) | Fixed in 7da8293: each `sd` resets SDIO first and never waits on the card's SCR ([defect note](docs/evidence/m7/defects/sd-redetect-hang.md)). The product does not need the card |
 
 ## License and attribution
 

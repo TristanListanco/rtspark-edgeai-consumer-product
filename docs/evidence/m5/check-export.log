@@ -1,0 +1,10 @@
+$ .venv/bin/python ml/check_export.py
+seed 20261220; 3000 training and 3000 new samples; 26 int16 features in -40..39
+model                 samples      emlearn as is   fixed export
+tree depth 8          training           2.3 % ≠        0.0 % ≠
+tree depth 8          new                2.7 % ≠        0.0 % ≠
+forest 20 x depth 8   training           1.5 % ≠        0.0 % ≠
+forest 20 x depth 8   new                1.2 % ≠        0.0 % ≠
+(≠ = share of samples where the C model's class differs from scikit-learn's)
+PASS: the fixed export agrees with scikit-learn on every sample
+exit: 0
