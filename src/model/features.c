@@ -1,5 +1,5 @@
 /* Feature extraction for one window. Spec: docs/03-feature-spec.md (version 1). */
-#include "features.h"
+#include "ks_features.h"
 
 #define MAX_WINDOW KS_WINDOW /* scratch buffer m[] is sized for one window (400 bytes of stack) */
 

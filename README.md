@@ -1,5 +1,7 @@
 # RT-Spark Edge AI Consumer Product
 
+[![CI](https://github.com/TristanListanco/rtspark-edgeai-consumer-product/actions/workflows/ci.yml/badge.svg)](https://github.com/TristanListanco/rtspark-edgeai-consumer-product/actions/workflows/ci.yml)
+
 BCA182 Embedded Systems Programming, Laboratory Activity No. 4 (MSU-IIT).
 
 > **Status (2026-12-20):** firmware, tools and documentation are done; **the dataset is not recorded yet**, so the trained model and the M7 system-test results are still to come. The board runs the product end to end with a placeholder model that answers UNCERTAIN for every window.
@@ -43,6 +45,17 @@ pio run                  # build
 pio run -t upload        # flash via ST-LINK (SWD)
 pio device monitor       # serial console, 115200 8N1 (USART1, USB-to-serial)
 ```
+
+### Continuous integration
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on every push to `main` and every pull request, on a fresh Ubuntu machine:
+
+| Job | Runs |
+|---|---|
+| Unit tests | `sh test/host/run.sh` (decision logic, 56 checks), `ml/test_features.py` (Python = C features), `ml/check_export.py` (C model export = scikit-learn), and a compile check of every Python script, with the pinned `ml/requirements.txt` |
+| Firmware build | `pio run` with PlatformIO Core 6.2.0, failing on any compiler warning; the firmware's version and size go in the run summary, and `firmware.elf`/`.bin` are kept for 30 days |
+
+The tests that need the board (`ml/m6_check.py`, `ml/replay.py`, `ml/system_test.py`) are run by hand.
 
 ## Diagnostics and service CLI
 

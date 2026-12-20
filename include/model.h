@@ -9,7 +9,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 
-#include "features.h"
+#include "ks_features.h"
 
 #define KS_N_CLASSES 4
 typedef enum { KS_IDLE = 0, KS_CARRIED = 1, KS_OPENED = 2, KS_ROUGH = 3 } ks_class_t;

@@ -431,7 +431,7 @@ The test plan section 4 adds three improvements, each evaluated from the M7 logs
 
 | Evidence asked for | Where |
 |---|---|
-| PlatformIO build and upload | [m2/build.log](evidence/m2/build.log), [m2/upload.log](evidence/m2/upload.log), [m6/replay-bench-worst-case-build.log](evidence/m6/replay-bench-worst-case-build.log), [m8/clean-clone.log](evidence/m8/clean-clone.log) |
+| PlatformIO build and upload | GitHub Actions on every push and pull request ([ci.yml](../.github/workflows/ci.yml): firmware build with no warnings, host unit tests, feature and export checks); [m2/build.log](evidence/m2/build.log), [m2/upload.log](evidence/m2/upload.log), [m6/replay-bench-worst-case-build.log](evidence/m6/replay-bench-worst-case-build.log), [m8/clean-clone.log](evidence/m8/clean-clone.log) |
 | FreeRTOS scheduler start-up and task diagnostics | [m2/serial-boot.log](evidence/m2/serial-boot.log), [m6/boot-and-stats.log](evidence/m6/boot-and-stats.log), [m6/integration-check.log](evidence/m6/integration-check.log) |
 | Sensor and module tests | [m3/serial-m3-final.log](evidence/m3/serial-m3-final.log), [m3/serial-sensors.log](evidence/m3/serial-sensors.log), [m3/serial-ui-2.log](evidence/m3/serial-ui-2.log), [m3/serial-cli-diag.log](evidence/m3/serial-cli-diag.log) |
 | On-device inference | [m5/bench-worst-case.log](evidence/m5/bench-worst-case.log), [m6/replay-bench-worst-case.json](evidence/m6/replay-bench-worst-case.json), trace lines in [m6/integration-check.log](evidence/m6/integration-check.log). With the trained model: pending (`replay --source test`, M7) |
