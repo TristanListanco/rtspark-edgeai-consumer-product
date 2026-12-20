@@ -12,7 +12,7 @@ Every training and test window must come from **the RT-Spark's own sensors**, re
 | Trial length | IDLE 10 s, CARRIED 10 s, OPENED 8 s, ROUGH 6 s |
 | Trimming | Drop the **first and last 1 s** of every trial (start/stop transitions) |
 | Window | **2 s (200 samples), hop 1 s** within one trial. A window never spans two trials or two sessions |
-| Train/test split | **By session, fixed at recording time** (`--split`). Never re-assigned after looking at results |
+| Train/test split | **By session, fixed at recording time** (`--session` A–D, §5). Never re-assigned after looking at results |
 
 ## 2. Setup (identical for every session)
 
@@ -24,10 +24,12 @@ Every training and test window must come from **the RT-Spark's own sensors**, re
 ## 3. Recording a session
 
 ```sh
-.venv/bin/python ml/capture.py --port /dev/cu.usbmodem3103 \
-    --label OPENED --split train --participant P01 \
-    --location bedroom --lighting dark --surface desk --trials 5 --notes "lid opened ~100 deg"
+.venv/bin/python ml/capture.py --port /dev/cu.usbmodem3103 --session A \
+    --label OPENED --participant P01 \
+    --location bedroom --lighting bright --surface desk --trials 5 --notes "lid opened ~100 deg"
 ```
+
+`--session` is the plan session from §5 (A, B, C, C2 or D). The script takes the train/test split from it, so a session can't be filed under the wrong split. It refuses C2 for anything but OPENED, and it refuses to record the same session, class and participant twice unless you pass `--again`. If the firmware was built from uncommitted code (`-dirty`), it warns you and asks before recording.
 
 For each trial, press **Enter**, get into position, then wait for the beeps:
 
@@ -35,11 +37,26 @@ For each trial, press **Enter**, get into position, then wait for the beeps:
 
 After each trial, the script prints the sample count and asks **keep / redo**. Redo any trial where the action was wrong or late, the cable pulled, or someone interrupted. Redone trials are counted in the manifest automatically.
 
-Each session writes `data/sessions/<id>.csv/.json/.log` and appends a row to `data/manifest.csv`. Check progress at any time:
+Each session writes `data/sessions/<id>.csv/.json/.log` (the ID includes the plan session, e.g. `20261221-101500-A-OPENED-P01`) and appends a row to `data/manifest.csv`. Check progress at any time:
 
 ```sh
-.venv/bin/python ml/dataset_status.py
+.venv/bin/python ml/dataset_status.py     # quick count from the manifest
+.venv/bin/python ml/check_dataset.py      # full check of the files, with exclusions applied (§7)
 ```
+
+### Commands for one plan session
+
+Replace the port, the plan letter, the participant and the conditions. Record the four classes back to back, in any order, under the same conditions:
+
+```sh
+P=/dev/cu.usbmodem3103; S=A; WHO=P01; WHERE="--location room1 --lighting bright --surface desk"
+.venv/bin/python ml/capture.py --port $P --session $S --participant $WHO $WHERE --label IDLE
+.venv/bin/python ml/capture.py --port $P --session $S --participant $WHO $WHERE --label CARRIED
+.venv/bin/python ml/capture.py --port $P --session $S --participant $WHO $WHERE --label OPENED
+.venv/bin/python ml/capture.py --port $P --session $S --participant $WHO $WHERE --label ROUGH --trials 8
+```
+
+Session C2 is OPENED only, in the dark: `--session C2 --label OPENED --lighting dark`.
 
 ## 4. What to do in each trial
 
@@ -86,3 +103,22 @@ Per session use 5 trials (8 for ROUGH). With 1 s trimmed from each end of a tria
 - **M7 system-test trials (20 per class)** are recorded **after the model is frozen**, with a different procedure. Do not record them now.
 - **Bench and debug captures** use `--no-manifest --out-dir <scratch folder>` so they never enter `data/sessions/`.
 - Anything removed during cleaning (M5) is listed in [`EXCLUSIONS.md`](EXCLUSIONS.md) with the reason.
+
+## 7. Cleaning and freezing (after the last session, before any training)
+
+1. **Check** the whole dataset. This changes nothing:
+
+   ```sh
+   .venv/bin/python ml/check_dataset.py
+   ```
+
+   It confirms that every file agrees with the manifest and that each split follows the plan. It warns if a test session shares a day with a training session of the same class. It then applies the cleaning rules, which were fixed before recording and apply to every class alike: a window is excluded for a dropped or missing sample, a board read error, a stuck IMU (50 identical frames, the firmware's own rule), more than 5 % saturated samples, or light readings more than 300 ms apart. A trial with under 98 % of its samples is excluded whole. Finally it counts the usable *independent* windows per class against the minimums.
+2. If a class is short, record another session under the plan (for example a second B with `--again`) rather than relaxing a rule.
+3. **Freeze**:
+
+   ```sh
+   .venv/bin/python ml/freeze_dataset.py
+   ```
+
+   It refuses if there is an error or a class is below the minimums. Otherwise it writes `data/exclusions.csv`, the rule-based block in `EXCLUSIONS.md`, and `data/FREEZE.json`, which holds the SHA-256 of every session file, the manifest and the exclusions, plus the split, window settings and rules. Commit `data/` and tag `m4-dataset`. M5 training verifies these hashes first, so any change after the freeze stops training. Check by hand with `ml/freeze_dataset.py --verify`.
+

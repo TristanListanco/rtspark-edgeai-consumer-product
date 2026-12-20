@@ -63,9 +63,11 @@ Scripted evidence capture (types commands for you):
 Follow [data/PROTOCOL.md](data/PROTOCOL.md). One command per session; the board beeps the countdown:
 
 ```sh
-.venv/bin/python ml/capture.py --port <VCP port> --label OPENED --split train --participant P01 \
-    --location bedroom --lighting dark --surface desk --trials 5
+.venv/bin/python ml/capture.py --port <VCP port> --session A --label OPENED --participant P01 \
+    --location bedroom --lighting bright --surface desk --trials 5
 .venv/bin/python ml/dataset_status.py     # progress vs. the 30/10-window minimums
+.venv/bin/python ml/check_dataset.py      # file checks + rule-based exclusions
+.venv/bin/python ml/freeze_dataset.py     # once, after the last session, before training
 ```
 
 ## ML environment

@@ -3,7 +3,10 @@
 | Script | Purpose |
 |---|---|
 | `capture.py` | record one labeled session from the board (see `data/PROTOCOL.md`) |
-| `dataset_status.py` | count sessions / independent windows per class and split vs. the lab minimums |
+| `dataset_status.py` | quick count of sessions / independent windows per class and split from the manifest |
+| `dataset.py` | shared definitions: labels, session plan and split, trim/window/hop, file readers, freeze check |
+| `check_dataset.py` | M4 cleaning: file/manifest/split checks and rule-based window exclusions (`--write` saves them) |
+| `freeze_dataset.py` | freeze the dataset into `data/FREEZE.json` before training (`--verify` re-checks the hashes) |
 
 Python 3.12 pipeline: capture, features, baseline, training, export to C.
 

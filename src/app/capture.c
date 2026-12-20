@@ -109,7 +109,9 @@ void capture_start(void)
 static void raw_line(const char *fmt, ...) __attribute__((format(printf, 1, 2)));
 static void raw_line(const char *fmt, ...)
 {
-    char buf[200];
+    /* The H header is ~250 chars with a long session ID and a git-describe version; 200 cut off
+     * env_rh_centi and lux_centi in the first bench capture. Called from the CLI task (4 KB stack). */
+    char buf[320];
     va_list ap;
     va_start(ap, fmt);
     int n = vsnprintf(buf, sizeof buf - 2, fmt, ap);
