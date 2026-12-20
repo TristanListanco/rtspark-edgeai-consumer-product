@@ -16,7 +16,7 @@ Spec version: **1** (`KS_FEATURE_SPEC_VERSION` in `include/features.h`, `SPEC_VE
 | Length | `N = 200` consecutive IMU samples (2 s at 100 Hz). Hop 1 s. Windows never span two trials (`ml/dataset.py`) |
 | Per sample | `ax, ay, az, gx, gy, gz`: raw ICM-20608 int16 (accel 4096 LSB/g at ±8 g, gyro 32.8 LSB per °/s at ±1000 °/s) |
 | | `als, ps, ir`: raw AP3216C uint16. This is the **most recent light reading completed before** the IMU sample was taken. Light runs at 10 Hz, so each value repeats on about 10 samples |
-| Validity | The window has already passed the M4 checks (no gaps, errors, stuck data or stale light). On the MCU, the M6 sensor validation applies the same rules |
+| Validity | The window has already passed the M4 checks (no gaps, errors, stuck data or stale light). On the MCU, the M6 sensor validation (`src/app/inference.c`) applies the same rules to every window: > 15 ms between samples, 50 identical 6-axis frames, a light read error or no light reading for > 300 ms make the window a SENSOR FAULT with no prediction; no IMU sample for 1.5 s is a fault too. More than 5 % clipped samples gives ROUGH by rule. At boot, samples are queued only once the first light reading exists |
 
 ## 2. Helper definitions
 

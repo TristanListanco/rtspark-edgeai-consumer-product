@@ -2,7 +2,8 @@
  *  Task       Prio  Stack (words)  Activation                 Communication
  *  monitor    1     512            every 1 s (DelayUntil)     sensors_get() snapshot, console mutex;
  *                                                             prints only while "live" is on
- *  heartbeat  1     128            every 500 ms (DelayUntil)  LED_G
+ *  heartbeat  1     128            every 250 ms (DelayUntil)  LED_G blink; LED_R from the ks_status
+ *                                                             event group (blinks on fault/alarm)
  */
 #include "monitor.h"
 
@@ -14,10 +15,11 @@
 #include "console.h"
 #include "drivers/rtc.h"
 #include "sensors.h"
+#include "status.h"
 #include "task.h"
 
 #define STATS_EVERY_S 30U
-#define MAX_TASKS     12
+#define MAX_TASKS     20 /* 14 tasks in M6; uxTaskGetSystemState returns 0 if this is too small */
 
 static TaskStatus_t task_status[MAX_TASKS];
 static volatile bool live;
@@ -87,6 +89,10 @@ void monitor_print_rtos_stats(void)
 {
     configRUN_TIME_COUNTER_TYPE total_us = 0;
     UBaseType_t n = uxTaskGetSystemState(task_status, MAX_TASKS, &total_us);
+    if (n == 0) {
+        console_printf("stats: more than %u tasks, raise MAX_TASKS in monitor.c", MAX_TASKS);
+        return;
+    }
 
     for (UBaseType_t i = 1; i < n; i++) {
         TaskStatus_t ts = task_status[i];
@@ -142,10 +148,16 @@ static void heartbeat_task(void *arg)
     (void)arg;
     TickType_t last_wake = xTaskGetTickCount();
 
-    board_led_set(LED_R_PORT, LED_R_PIN, 1); /* steady red = scheduler running */
+    unsigned n = 0;
     for (;;) {
-        board_led_toggle(LED_G_PORT, LED_G_PIN);
-        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(500));
+        /* LED_G blinks = scheduler running. LED_R: steady = normal; blinking = a sensor
+         * fault or an alarm (ks_status), a second indicator that does not need the LCD */
+        const EventBits_t st = xEventGroupGetBits(ks_status);
+        const bool alert = (st & (ST_FAULT_IMU | ST_FAULT_LIGHT | ST_ALARM)) != 0;
+        board_led_set(LED_R_PORT, LED_R_PIN, alert ? (int)(n & 1U) : 1);
+        if ((n & 1U) == 0U) board_led_toggle(LED_G_PORT, LED_G_PIN);
+        n++;
+        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(250));
     }
 }
 

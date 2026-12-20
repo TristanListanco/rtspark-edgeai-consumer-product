@@ -9,6 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <strings.h>
 
 #include "FreeRTOS.h"
 #include "capture.h"
@@ -19,9 +20,13 @@
 #include "drivers/rw007.h"
 #include "drivers/sdcard.h"
 #include "drivers/spi_flash.h"
+#include "eventlog.h"
+#include "inference.h"
 #include "io_probe.h"
 #include "model_bench.h"
 #include "monitor.h"
+#include "product.h"
+#include "replay.h"
 #include "sensors.h"
 #include "task.h"
 #include "ui.h"
@@ -49,9 +54,14 @@ static void cmd_live(int argc, char **argv)
 
 static void cmd_stats(int argc, char **argv)
 {
-    (void)argc;
-    (void)argv;
+    if (argc >= 2 && strcmp(argv[1], "reset") == 0) {
+        inference_reset_stats();
+        console_printf("inference statistics reset");
+        return;
+    }
     monitor_print_rtos_stats();
+    inference_print_stats();
+    eventlog_print_info();
 }
 
 static void cmd_i2cscan(int argc, char **argv)
@@ -215,6 +225,142 @@ static void cmd_model(int argc, char **argv)
     }
 }
 
+static int class_from_name(const char *s)
+{
+    for (int k = 0; k < KS_N_CLASSES; k++)
+        if (strcasecmp(s, ks_class_names[k]) == 0) return k;
+    unsigned v;
+    return parse_uint(s, &v, KS_N_CLASSES - 1U) ? (int)v : -1;
+}
+
+static void cmd_infer(int argc, char **argv)
+{
+    if (argc >= 3 && strcmp(argv[1], "trace") == 0) {
+        inference_set_trace(strcmp(argv[2], "off") != 0);
+        console_printf("inference trace %s: I,n,end_ms,raw,state,votes,conf%%,p_IDLE,p_CARRIED,p_OPENED,p_ROUGH "
+                       "(per mille),fault,cycles,max_gap_ms,stuck_run,saturated[,rule][,forced]",
+                       inference_trace() ? "on" : "off");
+    } else if (argc >= 3 && strcmp(argv[1], "force") == 0) {
+        int cls = class_from_name(argv[2]);
+        unsigned n = 3;
+        if (argc >= 4) parse_uint(argv[3], &n, 600);
+        if (cls < 0) {
+            console_printf("usage: infer force IDLE|CARRIED|OPENED|ROUGH [windows]");
+            return;
+        }
+        inference_force(cls, n);
+        console_printf("test hook: the next %u windows report %s (marked FORCED in the trace and the log)", n,
+                       ks_class_names[cls]);
+    } else {
+        inference_print_stats();
+    }
+}
+
+static void cmd_fault(int argc, char **argv)
+{
+    static const struct { const char *name; sensor_inject_t kind; } kinds[] = {
+        {"imu", INJECT_IMU_ERROR}, {"stuck", INJECT_IMU_STUCK}, {"light", INJECT_LIGHT_ERROR},
+    };
+    unsigned ms = 3000;
+    if (argc >= 2 && strcmp(argv[1], "off") == 0) {
+        sensors_inject(INJECT_NONE, 0);
+        console_printf("fault injection off");
+        return;
+    }
+    if (argc >= 3) parse_uint(argv[2], &ms, 60000);
+    for (unsigned i = 0; argc >= 2 && i < sizeof kinds / sizeof kinds[0]; i++) {
+        if (strcmp(argv[1], kinds[i].name) == 0) {
+            if (capture_active()) {
+                console_printf("fault: refused while a capture is running (it would spoil the dataset)");
+                return;
+            }
+            sensors_inject(kinds[i].kind, ms);
+            console_printf("fault injection: %s for %u ms (t=%lu ms)", kinds[i].name, ms, HAL_GetTick());
+            return;
+        }
+    }
+    console_printf("usage: fault imu|stuck|light [ms] | fault off");
+}
+
+static void cmd_log(int argc, char **argv)
+{
+    unsigned n = 10;
+    if (argc >= 2 && strcmp(argv[1], "info") == 0) {
+        eventlog_print_info();
+        return;
+    }
+    if (argc >= 2) parse_uint(argv[1], &n, 500);
+    eventlog_print(n);
+}
+
+static void print_product(void)
+{
+    product_t p;
+    ui_product_snapshot(&p);
+    uint32_t now = HAL_GetTick();
+    console_printf("product: mode %s%s, state %s for %lu s, unread %u, code %s%s", prod_mode_names[p.mode],
+                   p.mode == MODE_ALARM ? "" : "", ks_state_names[p.state], (now - p.state_since_ms) / 1000U,
+                   p.unread, p.cfg.code_is_default ? "DEFAULT" : "owner", p.alerting ? ", ALERTING" : "");
+    console_printf("storage: %s; T %ld.%02ld C (offset %ld), RH %ld.%02ld %%; limits RH >= %ld.%02ld %% or "
+                   "T >= %ld.%02ld C for %lu s%s",
+                   !p.env_valid ? "NO VALID READING" : p.storage_warn ? "WARNING" : p.env_over ? "over, timing" : "ok",
+                   p.t_centi / 100, labs(p.t_centi % 100), p.cfg.t_offset_centi, p.rh_centi / 100,
+                   labs(p.rh_centi % 100), p.cfg.limit_rh_centi / 100, p.cfg.limit_rh_centi % 100,
+                   p.cfg.limit_t_centi / 100, labs(p.cfg.limit_t_centi % 100), p.cfg.sustain_ms / 1000U,
+                   p.storage_warn ? "" : "");
+}
+
+static void cmd_prod(int argc, char **argv)
+{
+    ui_cmd_t c = {0};
+    if (argc >= 2 && strcmp(argv[1], "arm") == 0) c.kind = UICMD_ARM;
+    else if (argc >= 2 && strcmp(argv[1], "disarm") == 0) c.kind = UICMD_DISARM;
+    else {
+        print_product();
+        return;
+    }
+    console_printf(ui_command(&c) ? "product: request sent (service console, logged)" : "product: UI busy");
+}
+
+static bool parse_fixed(const char *s, int32_t *centi)
+{
+    /* "70", "29.5", "-1.25" -> hundredths */
+    char *end;
+    double v = strtod(s, &end);
+    if (end == s || v < -100.0 || v > 200.0) return false;
+    *centi = (int32_t)lround(v * 100.0);
+    return true;
+}
+
+static void cmd_storage(int argc, char **argv)
+{
+    ui_cmd_t c = {0};
+    unsigned minutes;
+    if (argc == 5 && strcmp(argv[1], "limits") == 0 && parse_fixed(argv[2], &c.a) && parse_fixed(argv[3], &c.b) &&
+        parse_uint(argv[4], &minutes, 1440)) {
+        c.kind = UICMD_LIMITS;
+        c.c = (int32_t)(minutes * 60U);
+        if (minutes == 0) c.c = 10; /* test setting: 10 s */
+    } else if (argc == 3 && strcmp(argv[1], "offset") == 0 && parse_fixed(argv[2], &c.a)) {
+        c.kind = UICMD_OFFSET;
+    } else if (argc == 1) {
+        print_product();
+        return;
+    } else {
+        console_printf("usage: storage | storage limits <RH %%> <T C> <minutes, 0 = 10 s test> | "
+                       "storage offset <C added to the reading>");
+        return;
+    }
+    console_printf(ui_command(&c) ? "storage: settings sent (saved to flash)" : "storage: UI busy");
+}
+
+static void cmd_replay(int argc, char **argv)
+{
+    (void)argc;
+    (void)argv;
+    replay_run();
+}
+
 static void cmd_beep(int argc, char **argv)
 {
     unsigned ms = 200;
@@ -240,7 +386,7 @@ static const struct {
     {"help", cmd_help, "this list"},
     {"diag", cmd_diag, "run the self-test (console + LCD page)"},
     {"live", cmd_live, "live on|off: 1 Hz timestamped readings"},
-    {"stats", cmd_stats, "FreeRTOS heap / stack / CPU table"},
+    {"stats", cmd_stats, "RTOS heap/stack/CPU, inference timing, log | stats reset"},
     {"i2cscan", cmd_i2cscan, "scan all three I2C buses"},
     {"rtc", cmd_rtc, "show time | rtc set YYYY-MM-DD HH:MM:SS"},
     {"flash", cmd_flash, "SPI flash info | flash test [force]"},
@@ -249,6 +395,12 @@ static const struct {
     {"ioprobe", cmd_ioprobe, "re-probe Wi-Fi, CAN and RS485"},
     {"cap", cmd_cap, "dataset capture (driven by ml/capture.py)"},
     {"model", cmd_model, "classifier info | model bench [reps]: time it on a stored window"},
+    {"infer", cmd_infer, "inference stats | trace on|off | force <class> [n]"},
+    {"replay", cmd_replay, "golden-vector replay (driven by ml/replay.py)"},
+    {"fault", cmd_fault, "inject imu|stuck|light [ms] | off (test T6)"},
+    {"log", cmd_log, "last [n] events from SPI flash | log info"},
+    {"prod", cmd_prod, "product state | prod arm | prod disarm (service)"},
+    {"storage", cmd_storage, "storage rule | limits <RH> <T> <min> | offset <C>"},
     {"beep", cmd_beep, "beep [ms]"},
     {"reboot", cmd_reboot, "software reset"},
 };

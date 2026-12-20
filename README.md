@@ -2,7 +2,7 @@
 
 BCA182 Embedded Systems Programming, Laboratory Activity No. 4 (MSU-IIT).
 
-> **Status:** M0–M3 done. M4 capture, cleaning and freeze tooling done; dataset recording in progress ([data/PROTOCOL.md](data/PROTOCOL.md)). M5 features, baseline, training/export pipeline and on-target footprint spike done ([docs/evidence/m5/](docs/evidence/m5/README.md)); training waits for the frozen dataset. Concept: **KeepSafe Box** ([docs/01-concept.md](docs/01-concept.md)). FreeRTOS bring-up: [docs/02-bringup-freertos.md](docs/02-bringup-freertos.md). Verified hardware + diagnostics: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md). Features: [docs/03-feature-spec.md](docs/03-feature-spec.md). Next: record the dataset.
+> **Status:** M0–M3 done. M4 capture, cleaning and freeze tooling done; dataset recording in progress ([data/PROTOCOL.md](data/PROTOCOL.md)). M5 features, baseline, training/export pipeline and on-target footprint spike done ([docs/evidence/m5/](docs/evidence/m5/README.md)); training waits for the frozen dataset. M6 product firmware done and checked on the board with the placeholder model ([docs/evidence/m6/](docs/evidence/m6/README.md)): windowing, sensor validation, inference, decision logic, LCD/LED/buzzer feedback, flash event log, golden-vector replay. Concept: **KeepSafe Box** ([docs/01-concept.md](docs/01-concept.md)). FreeRTOS bring-up: [docs/02-bringup-freertos.md](docs/02-bringup-freertos.md). Verified hardware + diagnostics: [docs/02-hardware-inventory.md](docs/02-hardware-inventory.md). Features: [docs/03-feature-spec.md](docs/03-feature-spec.md). Next: record the dataset, then train.
 > See [PLAN.md](PLAN.md) for milestones.
 
 This is an original consumer product on the RT-Thread **RT-Spark (STM32F407ZGT6)** board. It reads onboard sensors, runs a trained ML model **on the microcontroller**, and responds to the user locally, with no Internet connection required.
@@ -20,11 +20,13 @@ lib/emlearn/          emlearn 0.23.2 tree runtime (vendored headers)
 src/system/           Clock tree, HAL timebase (TIM6), fault handlers, RTOS hooks, syscalls
 src/drivers/          I2C buses, ICM20608, AP3216C, AHT2x, ST7789 LCD, WS2812, buzzer, keys,
                       RTC, SPI2 + W25Qxx, SDIO microSD, RW007 probe (headers in include/drivers/)
-src/app/              init, sensors, UI, CLI, diagnostics, monitor, I/O probes, capture, model bench
+src/app/              init, sensors, window, inference, product (decision logic), UI, event log,
+                      replay, CLI, diagnostics, monitor, I/O probes, capture, model bench
 src/model/            features (integer, = ml/features.py), classifier wrapper, generated model
 scripts/              fpu.py (hard-float build), serial_capture.py (log capture + scripted CLI),
                       gen_font.py (LCD font from DejaVu Sans Mono)
-ml/                   Data capture, feature extraction, training, model export
+ml/                   Data capture, feature extraction, training, model export, replay, board checks
+test/host/            Host unit tests of hardware-independent firmware logic (sh test/host/run.sh)
 data/                 Data manifest, protocol, anonymized samples
 docs/                 Report, diagrams, test plan, evidence logs
 ```
@@ -48,11 +50,17 @@ Connect to the ST-LINK virtual COM port (115200 8N1), e.g. `pio device monitor`.
 | `help` | list commands |
 | `diag` | live self-test of every component (console + LCD page) |
 | `live on` / `live off` | 1 Hz timestamped sensor readings (+ RTOS stats every 30 s) |
-| `stats` | FreeRTOS heap / stack / CPU table |
+| `stats` / `stats reset` | FreeRTOS heap / stack / CPU table, inference timing (median, p95), event-log counters |
 | `rtc set YYYY-MM-DD HH:MM:SS` | set the clock (kept across resets) |
 | `flash test` | write/verify/erase test on the blank last flash sector |
 | `calib` | IMU offsets and noise at rest |
 | `model` / `model bench [n]` | classifier info; time features + classifier + baseline on a stored real window |
+| `infer` / `infer trace on\|off` / `infer force <class> [n]` | inference counters; one `I,...` line per window; test hook that makes the next n windows report a class (marked FORCED everywhere) |
+| `prod` / `prod arm` / `prod disarm` | product mode and state; service-console arm and disarm (logged as SERVICE) |
+| `storage` / `storage limits <RH> <T> <min>` / `storage offset <C>` | storage rule state; change the limits (0 min = 10 s test) or the temperature correction; saved in flash |
+| `log [n]` / `log info` | newest events read back from the SPI flash log; log counters |
+| `fault imu\|stuck\|light [ms]` / `fault off` | inject read errors or a stuck IMU (test T6; refused during a capture) |
+| `replay` | golden-vector mode, driven by `ml/replay.py` |
 | `i2cscan`, `ioprobe`, `sd`, `beep`, `reboot` | scans, Wi-Fi/CAN/RS485 probes, SD re-detect, buzzer, reset |
 
 Scripted evidence capture (types commands for you):
@@ -85,6 +93,26 @@ pio run -t upload                         # firmware with the trained model
 ```
 
 `ml/train.py` writes `src/model/keepsafe_model.h` and `docs/evidence/m5/report.md`. It evaluates the held-out test sessions once and logs every evaluation in `docs/evidence/m5/test-evaluations.log`.
+
+## Using the product (M6)
+
+The LCD shows the decided state, its confidence and votes, what was sensed (lid tilt, light, motion, peak g) and why the box acted. LEFT/RIGHT page through STATUS, EVENTS, STORAGE and SENSORS. Keys (docs/01-concept.md 5.2):
+
+| Key | Short press (released before 1.5 s) | Long press (1.5 s) |
+|---|---|---|
+| UP | acknowledge / mute; clears "unread" | arm: 30 s to close the lid |
+| LEFT / RIGHT | previous / next screen | LEFT: calibrate the lid-tilt reference (box closed, at rest). RIGHT: set a new 4-key code (enter it twice) |
+| DOWN | — | diagnostics self-test page |
+| while armed | every key is a code digit (factory code UP UP DOWN DOWN until you set one) | ignored |
+
+Events (state changes, alarms, faults, storage warnings, acks) go to the SPI flash with RTC timestamps (`log`), whether or not a microSD card is present. Check the board end to end, and the model on the MCU against Python:
+
+```sh
+sh test/host/run.sh                                               # decision logic unit tests (host)
+.venv/bin/python ml/m6_check.py --port <VCP port>                 # decision table + fault injection on the board
+.venv/bin/python ml/replay.py --port <VCP port> --source test     # golden vectors, after training
+.venv/bin/python ml/replay.py --port <VCP port> --source bench [--worst-case]   # before training
+```
 
 ## ML environment
 

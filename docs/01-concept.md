@@ -77,14 +77,24 @@ M5 reports the baseline and model on the **same held-out sessions** so the value
 
 Default storage limits are **RH ≥ 70 % or temperature ≥ 30 °C, sustained 10 min**. Both are configurable. They are design assumptions, chosen because many medicine labels say "store below 30 °C in a dry place", and will be revisited with the measured in-box data from M3/M4.
 
-### 5.2 Inputs (initial key map)
+### 5.2 Inputs (key map, as implemented in M6)
 
-| Key | Short press | Long press |
+| Key | Short press (released before 1.5 s) | Long press (held 1.5 s) |
 |---|---|---|
-| KEY_UP | Acknowledge / mute; clears the "unread events" indicator | Arm (2 s), then close the lid within 30 s |
-| KEY_LEFT / KEY_RIGHT | Previous / next screen (status → event log → storage history) | — |
-| KEY_DOWN | — | Diagnostics / service mode (hold ≥ 1.5 s; implemented in M3) |
-| All 4 keys | 4-key disarm code (set in diagnostics; stored hashed in SPI flash) | — |
+| KEY_UP | Acknowledge / mute; clears the "unread events" indicator. During the exit delay: cancel arming | Arm, then close the lid within 30 s |
+| KEY_LEFT / KEY_RIGHT | Previous / next screen (status → event log → storage → sensors) | LEFT: calibrate the lid-tilt reference (box closed, at rest). RIGHT: set a new disarm code |
+| KEY_DOWN | — | Diagnostics / service mode (implemented in M3) |
+| All 4 keys, while armed | 4-key disarm code. Every short press is a digit; long presses are ignored, so a stranger cannot reach the menus | — |
+
+Changes from the M1 draft, made in M6: the long press is the key driver's 1.5 s (not 2 s) for every key; calibrate and set-code got the two unused long presses instead of living in the diagnostics page. The code is stored as a salted FNV-1a hash in the SPI flash. A 4-key code has only 256 values, so the hash keeps the code from sitting in plain text on the flash chip but does not resist guessing; the factory code (UP UP DOWN DOWN) is shown as a warning on the LCD until the owner sets one.
+
+**Details the M1 table left open, fixed in M6** (`src/app/product.c`, unit-tested in `test/host/test_product.c`):
+- Classifier post-processing: a window below 60 % confidence is UNCERTAIN; the decided state changes when 2 of the last 3 windows agree. A sensor fault shows at once and restarts the vote.
+- CARRIED while armed: a removal alert (beeps every 2 s) while it lasts, logged; it stops when the box is put down. OPENED while armed: 15 s grace, then the alarm.
+- The alarm sounds for at most 3 min, then goes silent while the LED keeps flashing; only the code stops it. Three wrong codes in a row while armed also raise the alarm.
+- Arming fails (error tone, logged) if the lid is still OPENED, or a sensor is faulty, when the 30 s exit delay ends. Classifier events during the exit delay never alert.
+- Storage rule: the warning clears 2 %RH / 0.5 °C below the limit (hysteresis), and a reading outside −40…85 °C or 0…100 %RH, or no reading for 15 s, turns the check off with an "ENV FAULT" event.
+- A window whose accelerometer or gyroscope is clipped on more than 5 % of samples is ROUGH by rule (marked RULE): the M4 cleaning keeps such windows out of the training data, so the model never saw one.
 
 ### 5.3 Explainable feedback
 

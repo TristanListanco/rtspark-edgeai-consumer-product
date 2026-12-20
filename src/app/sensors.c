@@ -8,6 +8,7 @@
 #include "cycles.h"
 #include "semphr.h"
 #include "task.h"
+#include "window.h"
 
 #define IMU_PERIOD_MS        10U
 #define LIGHT_EVERY_N_IMU    10U   /* 100 ms */
@@ -21,6 +22,8 @@ static ap3216c_t light;
 static aht_t env;
 
 static sensor_snapshot_t snap;
+static volatile sensor_inject_t inject_kind;
+static volatile uint32_t inject_until_ms;
 static unsigned i2c1_found = 0;
 static SemaphoreHandle_t snap_lock;
 
@@ -117,17 +120,23 @@ static void sensor_task(void *arg)
     icm20608_raw_t prev_raw = {0};
     uint32_t same_frames = 0;
     uint32_t n = 0;
+    ap3216c_reading_t last_light = {0};
+    uint32_t light_ms = 0;
+    bool have_light = false, light_err = false;
 
     for (;;) {
         bool late = xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(IMU_PERIOD_MS)) == pdFALSE;
         uint32_t now_cycles = cycles_now();
         uint32_t period_us = cycles_to_us(now_cycles - prev_cycles);
         prev_cycles = now_cycles;
+        sensor_inject_t inj = inject_kind;
+        if (inj != INJECT_NONE && (int32_t)(HAL_GetTick() - inject_until_ms) >= 0) inj = inject_kind = INJECT_NONE;
 
         /* IMU */
         if (snap.imu_health != SENSOR_ABSENT) {
             icm20608_raw_t raw;
-            i2c_status_t st = icm20608_read(&imu, &raw);
+            i2c_status_t st = (inj == INJECT_IMU_ERROR) ? I2C_ERR_TIMEOUT : icm20608_read(&imu, &raw);
+            if (st == I2C_OK && inj == INJECT_IMU_STUCK && have_prev) raw = prev_raw;
             bool stuck = false;
             if (st == I2C_OK) {
                 same_frames = (memcmp(&raw, &prev_raw, sizeof raw) == 0) ? same_frames + 1 : 0;
@@ -156,13 +165,31 @@ static void sensor_task(void *arg)
                 if (st == I2C_OK) capture_push_imu(seq, t_ms, &raw);
                 else capture_push_error(t_ms, true);
             }
+            /* classifier window: this sample + the latest light reading before it. At boot,
+             * wait for the first light reading (0.1 s) so the first window is complete; if
+             * none comes within 0.5 s the samples go in flagged and the window is a fault. */
+            if (st == I2C_OK && (have_light || n >= 50U)) {
+                uint32_t age = t_ms - light_ms;
+                window_push(&raw, &last_light, have_light ? (uint16_t)(age < WIN_AGE_NONE ? age : WIN_AGE_NONE - 1U)
+                                                          : WIN_AGE_NONE,
+                            (uint8_t)((light_err ? WIN_F_LIGHT_ERR : 0U) | (have_light ? 0U : WIN_F_NO_LIGHT)), t_ms,
+                            cycles_now());
+                light_err = false;
+            }
             have_prev = true;
         }
 
         /* Light / proximity at 10 Hz */
         if (++n % LIGHT_EVERY_N_IMU == 0U && snap.light_health != SENSOR_ABSENT) {
             ap3216c_reading_t r;
-            i2c_status_t st = ap3216c_read(&light, &r);
+            i2c_status_t st = (inj == INJECT_LIGHT_ERROR) ? I2C_ERR_TIMEOUT : ap3216c_read(&light, &r);
+            if (st == I2C_OK) {
+                last_light = r;
+                light_ms = HAL_GetTick();
+                have_light = true;
+            } else {
+                light_err = true;
+            }
             xSemaphoreTake(snap_lock, portMAX_DELAY);
             if (st != I2C_OK) {
                 snap.light_errors++;
@@ -270,4 +297,19 @@ unsigned sensors_i2c1_devices(void)
 uint8_t sensors_imu_whoami(void)
 {
     return imu.whoami;
+}
+
+void sensors_inject(sensor_inject_t kind, uint32_t ms)
+{
+    inject_until_ms = HAL_GetTick() + ms;
+    inject_kind = kind;
+}
+
+sensor_inject_t sensors_injecting(uint32_t *remaining_ms)
+{
+    sensor_inject_t k = inject_kind;
+    int32_t left = (int32_t)(inject_until_ms - HAL_GetTick());
+    if (k == INJECT_NONE || left <= 0) return INJECT_NONE;
+    if (remaining_ms != NULL) *remaining_ms = (uint32_t)left;
+    return k;
 }

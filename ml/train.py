@@ -18,7 +18,8 @@ Procedure (fixed before any data was recorded):
      docs/evidence/m5/test-evaluations.log, so every look at the test set is on record.
 
 Outputs in docs/evidence/m5/: report.md, report.json, cv_results.csv,
-misclassified_test.csv, confusion_*.png and test-evaluations.log.
+misclassified_test.csv, confusion_*.png, test-evaluations.log, and golden.csv
+(scikit-learn's prediction for every window, for the M6 on-board replay).
 
 Usage: .venv/bin/python ml/train.py            (after ml/freeze_dataset.py)
 """
@@ -89,7 +90,7 @@ def n_nodes(clf) -> int:
 def load_windows() -> dict:
     frozen = ds.verify_freeze()
     excluded = {(r["session"], int(r["trial"]), int(r["window"])) for r in csv.DictReader(open(chk.EXCL_CSV))}
-    X, y, group, split, ref = [], [], [], [], []
+    X, y, group, split, ref, start = [], [], [], [], [], []
     for r in ds.read_manifest():
         trials = ds.read_session_csv(f"data/sessions/{r['session']}.csv")
         for t, tr in sorted(trials.items()):
@@ -103,8 +104,9 @@ def load_windows() -> dict:
                 group.append(r["plan_session"])
                 split.append(r["split"])
                 ref.append((r["session"], t, w))
+                start.append(int(s))
     return {"X": np.array(X, dtype=np.int16).reshape(-1, F.N_FEATURES), "y": np.array(y), "group": np.array(group),
-            "split": np.array(split), "ref": ref, "freeze": frozen}
+            "split": np.array(split), "ref": ref, "start": start, "freeze": frozen}
 
 
 # ---- metrics ---------------------------------------------------------------------
@@ -298,6 +300,8 @@ def main() -> int:
             w.writerow(list(refs_te[i]) + [ds.LABELS[yte[i]], ds.LABELS[c_pred[i]], ds.LABELS[base_pred[i]]] +
                        [f"{p:.3f}" for p in proba[i]])
 
+    write_golden(d, clf, wrapper, os.path.join(args.out, "golden.csv"))
+
     importances = sorted(zip(F.FEATURES, clf.feature_importances_), key=lambda t: -t[1])
     report = {
         "generated": dt.datetime.now().isoformat(timespec="seconds"), "git": version, "seed": SEED,
@@ -320,6 +324,24 @@ def main() -> int:
           f"C = scikit-learn on {agree_tr:.2%} train / {agree_te:.2%} test windows")
     print(f"wrote {args.header} and {args.out}/report.md. Next: ml/footprint.py --port <port> for the MCU numbers.")
     return 0
+
+
+def write_golden(d: dict, clf, wrapper, path: str) -> None:
+    """Golden vectors for the M6 on-board replay (ml/replay.py): every window's
+    reference and scikit-learn's class and probabilities. Raw samples stay in data/."""
+    X = d["X"]
+    sk_pred = clf.predict(X)
+    sk_proba = clf.predict_proba(X)
+    c_pred = np.asarray(wrapper.predict(X), dtype=int)
+    order = [list(clf.classes_).index(c) if c in clf.classes_ else None for c in range(4)]
+    with open(path, "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["split", "session", "trial", "window", "start", "label", "sklearn_pred", "c_pred"] +
+                    [f"p_{l}" for l in ds.LABELS])
+        for i, (sid, t, win) in enumerate(d["ref"]):
+            probs = [sk_proba[i][k] if k is not None else 0.0 for k in order]
+            w.writerow([d["split"][i], sid, t, win, d["start"][i], ds.LABELS[d["y"][i]], int(sk_pred[i]),
+                        int(c_pred[i])] + [repr(float(p)) for p in probs])
 
 
 def write_markdown(r: dict, path: str) -> None:

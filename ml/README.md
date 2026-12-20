@@ -12,6 +12,8 @@
 | `train.py` | M5: threshold baseline, model selection by leave-one-session-out CV, held-out test, C export |
 | `model_export.py` | scikit-learn tree/forest to C via emlearn, with integer-exact thresholds |
 | `footprint.py` | firmware flash/RAM per component and on-MCU timing (`model bench`); worst-case spike; reference window |
+| `replay.py` | M6 golden vectors: streams windows to the board's `replay` mode, compares the MCU's features and predictions with Python's (`--source test` uses `docs/evidence/m5/golden.csv` from `train.py`; `--source bench [--worst-case]` works before training) |
+| `m6_check.py` | M6 integration check on the board: decision table with forced classifier outputs, fault injection (SENSOR FAULT within 2 s, no prediction), flash log read-back, heap/stack/timing limits |
 
 Python 3.12 pipeline: capture, features, baseline, training, export to C.
 

@@ -23,8 +23,8 @@
 #include "stream_buffer.h"
 #include "task.h"
 
-#define LINE_MAX_LEN 192
-#define RX_BUFFER    128
+#define LINE_MAX_LEN 256 /* replay R lines: 26 features + probabilities, up to ~240 chars */
+#define RX_BUFFER    1024 /* replay streams ~650 B between acks */
 #define RX_IRQ_PRIO  6U /* >= configMAX_SYSCALL_INTERRUPT_PRIORITY: ISR uses FromISR API */
 #define TX_BUFFER    4096
 #define TX_CHUNK     256

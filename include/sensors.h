@@ -60,6 +60,14 @@ void sensors_get(sensor_snapshot_t *out);
 void sensors_take_period(uint32_t *min_us, uint32_t *max_us);
 
 const char *sensor_health_str(sensor_health_t h);
+
+/* Fault injection for system test T6 (CLI "fault"). For `ms` milliseconds the sensor
+ * task fakes IMU read errors, repeats the last IMU frame (stuck sensor), or fakes
+ * light read errors. The snapshot, the capture stream and the classifier window all
+ * see the injected fault, exactly as they would see a real one. */
+typedef enum { INJECT_NONE, INJECT_IMU_ERROR, INJECT_IMU_STUCK, INJECT_LIGHT_ERROR } sensor_inject_t;
+void sensors_inject(sensor_inject_t kind, uint32_t ms);
+sensor_inject_t sensors_injecting(uint32_t *remaining_ms);
 const char *sensors_aht_variant(void);
 uint8_t sensors_imu_whoami(void);
 /* Devices that answered on i2c1 (EEPROM bus) in the boot scan. */
