@@ -65,8 +65,9 @@ void inference_set_trace(bool on);
 bool inference_trace(void);
 /* Test hook for the decision logic: the next n windows report class `cls` (marked FORCED). */
 void inference_force(int cls, unsigned n);
-/* The UI reports when an output (LCD/LED/buzzer) changed for a result. */
-void inference_note_response(const infer_result_t *r, uint32_t now_cycles);
+/* The UI reports when an output (LCD/LED/buzzer) changed for a result; returns the
+ * response time in us (0 if the result has no sample to measure from). */
+uint32_t inference_note_response(const infer_result_t *r, uint32_t now_cycles);
 
 /* Percentile helper shared with the stats printers: sorts v in place (n <= 256),
  * nearest-rank percentile. */

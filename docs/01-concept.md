@@ -91,7 +91,7 @@ Changes from the M1 draft, made in M6: the long press is the key driver's 1.5 s 
 **Details the M1 table left open, fixed in M6** (`src/app/product.c`, unit-tested in `test/host/test_product.c`):
 - Classifier post-processing: a window below 60 % confidence is UNCERTAIN; the decided state changes when 2 of the last 3 windows agree. A sensor fault shows at once and restarts the vote.
 - CARRIED while armed: a removal alert (beeps every 2 s) while it lasts, logged; it stops when the box is put down. OPENED while armed: 15 s grace, then the alarm.
-- The alarm sounds for at most 3 min, then goes silent while the LED keeps flashing; only the code stops it. Three wrong codes in a row while armed also raise the alarm.
+- The alarm sounds for at most 30 s (section 10, safety), then goes silent while the LED keeps flashing and the LCD keeps the alarm; only the code ends it. Three wrong codes in a row while armed also raise the alarm.
 - Arming fails (error tone, logged) if the lid is still OPENED, or a sensor is faulty, when the 30 s exit delay ends. Classifier events during the exit delay never alert.
 - Storage rule: the warning clears 2 %RH / 0.5 °C below the limit (hysteresis), and a reading outside −40…85 °C or 0…100 %RH, or no reading for 15 s, turns the check off with an "ENV FAULT" event.
 - A window whose accelerometer or gyroscope is clipped on more than 5 % of samples is ROUGH by rule (marked RULE): the M4 cleaning keeps such windows out of the training data, so the model never saw one.

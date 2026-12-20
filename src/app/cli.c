@@ -60,6 +60,7 @@ static void cmd_stats(int argc, char **argv)
         return;
     }
     monitor_print_rtos_stats();
+    sensors_print_counters();
     inference_print_stats();
     eventlog_print_info();
 }
@@ -238,7 +239,8 @@ static void cmd_infer(int argc, char **argv)
     if (argc >= 3 && strcmp(argv[1], "trace") == 0) {
         inference_set_trace(strcmp(argv[2], "off") != 0);
         console_printf("inference trace %s: I,n,end_ms,raw,state,votes,conf%%,p_IDLE,p_CARRIED,p_OPENED,p_ROUGH "
-                       "(per mille),fault,cycles,max_gap_ms,stuck_run,saturated[,rule][,forced]",
+                       "(per mille),fault,cycles,max_gap_ms,stuck_run,saturated,model_class[,rule][,forced]; "
+                       "A,n,response_us,screen; U,sound,<name> | U,summary | U,stop",
                        inference_trace() ? "on" : "off");
     } else if (argc >= 3 && strcmp(argv[1], "force") == 0) {
         int cls = class_from_name(argv[2]);
@@ -354,6 +356,46 @@ static void cmd_storage(int argc, char **argv)
     console_printf(ui_command(&c) ? "storage: settings sent (saved to flash)" : "storage: UI busy");
 }
 
+static void cmd_version(int argc, char **argv)
+{
+    (void)argc;
+    (void)argv;
+    ks_model_info_t mi;
+    ks_model_info(&mi);
+    console_printf("version: firmware %s, model %s (%s), feature spec %u", FW_VERSION,
+                   mi.placeholder ? "PLACEHOLDER" : "trained", mi.description, mi.feature_spec);
+}
+
+static void cmd_trial(int argc, char **argv)
+{
+    /* System-test trial (M7, driven by ml/system_test.py): the same cues as a dataset
+     * capture trial, with the product running normally. GO/STOP times are on the
+     * board clock, so the analysis can time the product's response. */
+    unsigned secs;
+    const bool sim = argc == 5 && strcmp(argv[4], "sim") == 0;
+    const int cls = class_from_name(argv[2]);
+    if ((argc != 4 && !sim) || !parse_uint(argv[3], &secs, 120) || secs == 0 || cls < 0) {
+        console_printf("usage: trial <id> IDLE|CARRIED|OPENED|ROUGH <seconds> [sim]");
+        return;
+    }
+    if (capture_active()) {
+        console_printf("trial: refused while a capture is running");
+        return;
+    }
+    console_printf("trial: %s %s READY", argv[1], argv[2]);
+    for (int i = 0; i < 3; i++) { /* beep, beep, beep, GO */
+        buzzer_beep(80);
+        vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+    buzzer_beep(400);
+    console_printf("trial: %s %s GO t=%lu", argv[1], argv[2], HAL_GetTick());
+    if (sim) inference_force(cls, secs); /* tool check only: the windows are marked forced */
+    vTaskDelay(pdMS_TO_TICKS(secs * 1000U));
+    static const uint16_t stop[] = {120, 100, 120};
+    buzzer_play(stop, 3);
+    console_printf("trial: %s %s STOP t=%lu", argv[1], argv[2], HAL_GetTick());
+}
+
 static void cmd_replay(int argc, char **argv)
 {
     (void)argc;
@@ -384,6 +426,7 @@ static const struct {
     const char *help;
 } commands[] = {
     {"help", cmd_help, "this list"},
+    {"version", cmd_version, "firmware and model version"},
     {"diag", cmd_diag, "run the self-test (console + LCD page)"},
     {"live", cmd_live, "live on|off: 1 Hz timestamped readings"},
     {"stats", cmd_stats, "RTOS heap/stack/CPU, inference timing, log | stats reset"},
@@ -397,6 +440,7 @@ static const struct {
     {"model", cmd_model, "classifier info | model bench [reps]: time it on a stored window"},
     {"infer", cmd_infer, "inference stats | trace on|off | force <class> [n]"},
     {"replay", cmd_replay, "golden-vector replay (driven by ml/replay.py)"},
+    {"trial", cmd_trial, "trial <id> <label> <s>: system-test cues (ml/system_test.py)"},
     {"fault", cmd_fault, "inject imu|stuck|light [ms] | off (test T6)"},
     {"log", cmd_log, "last [n] events from SPI flash | log info"},
     {"prod", cmd_prod, "product state | prod arm | prod disarm (service)"},

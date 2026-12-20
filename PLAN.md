@@ -262,6 +262,20 @@ Write `docs/05-test-plan.md` **before** running any test. For each test, list ID
 
 **Done when:** every number has a log file behind it, and you have **≥2 improvements backed by test results**. Tag `m7-evaluation`.
 
+**Status (2026-12-20)**
+- [x] Test plan [docs/05-test-plan.md](docs/05-test-plan.md), written before any test: preconditions, outcome definitions, procedure and pass criterion per test, improvements I1–I3, deviations log
+- [x] Firmware support:
+  - trace lines for the observed response (`A,` response time, `U,` sounds and summaries) and the model's own class on each `I,` line
+  - `trial` cues (the dataset capture's beeps) and `version`
+  - missed IMU samples counted against the board clock (`stats`)
+  - "experimental prototype" boot screen
+  - alarm sound limited to 30 s as concept section 10 says (it was 3 min), with the last repeat also ending within 30 s
+- [x] Defect found while checking the tools: a repeated `sd` re-detect could leave the console task spinning forever in the HAL's SCR read. Fixed: SDIO and DMA reset before each re-detect, 4-bit switch without the unbounded loop
+- [x] Tools: `ml/system_test.py` (refuses `-dirty` and placeholder builds) and `ml/analyze_tests.py`. Every subcommand and the analysis were checked on the board with `--simulate`, into a scratch folder, not as evidence
+- [ ] P1–P3: dataset frozen, model trained, `ml/replay.py --source test` passed on the build under test
+- [ ] T6, T3, T1 (20 per class), T1b, T4, T5, storage (AC9), T7 checklist
+- [ ] `ml/analyze_tests.py` → `docs/evidence/m7/results.md`; improvements I1 (vote) and I2 (threshold), plus I3 if a reference thermometer is available
+
 ---
 
 ## M8: Report, repo, demo (Week 5) · 5 + 5 pts

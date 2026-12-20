@@ -35,7 +35,7 @@ typedef enum {
 /* Fixed timings from the concept */
 #define PROD_ARM_EXIT_MS      30000U  /* close the lid within 30 s of arming */
 #define PROD_GRACE_MS         15000U  /* OPENED while armed: time to enter the code */
-#define PROD_ALARM_SOUND_MS   180000U /* then the alarm goes silent (LED keeps flashing) */
+#define PROD_ALARM_SOUND_MS   30000U  /* then the alarm goes silent, LED keeps flashing (concept 10: safety) */
 #define PROD_CODE_TIMEOUT_MS  5000U   /* code digits forgotten after 5 s without a key */
 #define PROD_CODE_LEN         4U
 #define PROD_MAX_WRONG        3U      /* wrong codes in a row while armed -> alarm */
