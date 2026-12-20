@@ -2,6 +2,7 @@
 #ifndef UI_H
 #define UI_H
 
+#include <stdbool.h>
 #include <stdint.h>
 
 #include "drivers/lcd.h"
@@ -21,5 +22,14 @@ typedef struct {
 bool ui_command(const ui_cmd_t *c);
 /* Copy of the product state as of the UI task's last step. */
 void ui_product_snapshot(product_t *out);
+
+/* LED matrix indicators (legend in src/app/ui.c and the README). */
+unsigned ui_matrix_count(void);
+/* Look ("green, steady") and meaning of indicator i; false if i is out of range. */
+bool ui_matrix_info(unsigned i, const char **look, const char **meaning);
+/* Indicator shown now. */
+unsigned ui_matrix_now(void);
+/* Show indicator i for ms instead of the live one (i < 0: back to live now). */
+void ui_matrix_preview(int i, uint32_t ms);
 
 #endif /* UI_H */

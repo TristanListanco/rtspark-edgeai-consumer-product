@@ -25,3 +25,6 @@ BCA182*.pdf
 
 # OS
 .DS_Store
+
+# emlearn compiles host copies of the C model here (ml/train.py, ml/check_export.py)
+/tmp/

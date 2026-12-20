@@ -1,0 +1,259 @@
+# M8: does the LED matrix light reach the AP3216C? Desk check, 2026-12-20.
+# Firmware m4-capture-tools-6-g7da8293 (clean build, placeholder model), board flat on a desk in room
+# light, no box. That firmware coloured the whole matrix by the decided state (STARTING dim white 3/255,
+# CARRIED blue 24, OPENED yellow 24/24, ROUGH orange 24/8, IDLE dim green 6), so forcing each state
+# switched the matrix while `live on` printed the light reading once a second. Forced windows and events
+# are marked FORCED. Result: als stayed between 12.37 and 12.84 lx in every matrix state.
+# Not covered: light reflected inside a closed box (see data/PROTOCOL.md section 2).
+# Output below is unaltered.
+
+live on
+[    46.993] live readings on (1 Hz, RTOS stats every 30 s)
+[    47.328] time  time-not-set (RTC)
+[    47.328] imu   ok     a=[+0.004 +0.058 +0.994] g  w=[+1.5 +0.1 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    47.328] light ok     als 12.68 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    47.328] env   ok     +36.36 C  +61.08 %RH (AHT20/21) | age 2919 ms, n 9, err 0
+[    48.328] time  time-not-set (RTC)
+[    48.328] imu   ok     a=[+0.003 +0.060 +0.993] g  w=[+1.5 +0.1 -0.3] dps  die +41.38 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    48.328] light ok     als 12.68 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    48.328] env   ok     +36.36 C  +61.08 %RH (AHT20/21) | age 3919 ms, n 9, err 0
+[    49.328] time  time-not-set (RTC)
+[    49.329] imu   ok     a=[+0.006 +0.059 +0.992] g  w=[+1.5 +0.1 -0.3] dps  die +41.39 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    49.329] light ok     als 12.52 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    49.329] env   ok     +36.36 C  +61.08 %RH (AHT20/21) | age 4920 ms, n 9, err 0
+[    50.328] time  time-not-set (RTC)
+[    50.328] imu   ok     a=[+0.005 +0.061 +0.996] g  w=[+1.5 +0.1 -0.3] dps  die +41.38 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    50.328] light ok     als 12.68 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    50.328] env   ok     +36.31 C  +60.71 %RH (AHT20/21) | age 919 ms, n 10, err 0
+[    51.328] time  time-not-set (RTC)
+[    51.328] imu   ok     a=[+0.001 +0.059 +0.992] g  w=[+1.5 +0.1 -0.3] dps  die +41.39 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    51.328] light ok     als 12.45 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    51.328] env   ok     +36.31 C  +60.71 %RH (AHT20/21) | age 1919 ms, n 10, err 0
+[    52.328] time  time-not-set (RTC)
+[    52.328] imu   ok     a=[+0.003 +0.060 +0.994] g  w=[+1.5 +0.1 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    52.328] light ok     als 12.52 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    52.328] env   ok     +36.31 C  +60.71 %RH (AHT20/21) | age 2919 ms, n 10, err 0
+[    53.328] time  time-not-set (RTC)
+[    53.328] imu   ok     a=[+0.003 +0.062 +0.991] g  w=[+1.5 +0.2 -0.3] dps  die +41.37 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    53.328] light ok     als 12.37 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    53.328] env   ok     +36.31 C  +60.71 %RH (AHT20/21) | age 3919 ms, n 10, err 0
+[    54.328] time  time-not-set (RTC)
+[    54.329] imu   ok     a=[+0.004 +0.059 +0.997] g  w=[+1.5 +0.1 -0.3] dps  die +41.36 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    54.329] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    54.329] env   ok     +36.31 C  +60.71 %RH (AHT20/21) | age 4920 ms, n 10, err 0
+[    55.328] time  time-not-set (RTC)
+[    55.328] imu   ok     a=[+0.004 +0.061 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.37 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    55.328] light ok     als 12.52 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    55.328] env   ok     +36.20 C  +60.46 %RH (AHT20/21) | age 919 ms, n 11, err 0
+infer force CARRIED 6
+[    56.087] test hook: the next 6 windows report CARRIED (marked FORCED in the trace and the log)
+[    56.328] time  time-not-set (RTC)
+[    56.328] imu   ok     a=[+0.002 +0.061 +0.992] g  w=[+1.4 +0.2 -0.3] dps  die +41.38 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    56.328] light ok     als 12.60 lx  ps 0  ir 3  obj 0 | 10/s, err 0
+[    56.328] env   ok     +36.20 C  +60.46 %RH (AHT20/21) | age 1919 ms, n 11, err 0
+[    57.328] time  time-not-set (RTC)
+[    57.328] imu   ok     a=[+0.005 +0.059 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    57.328] light ok     als 12.37 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    57.328] env   ok     +36.20 C  +60.46 %RH (AHT20/21) | age 2919 ms, n 11, err 0
+[    57.442] event: STATE #201 up 57.429s CARRIED DISARMED | DISARMED CARRIED conf 100 | peak 1000 mg, 13 lx, tilt 4 deg | placeholder model | forced
+[    58.328] time  time-not-set (RTC)
+[    58.328] imu   ok     a=[+0.005 +0.061 +0.989] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    58.328] light ok     als 12.60 lx  ps 1  ir 0  obj 0 | 10/s, err 0
+[    58.328] env   ok     +36.20 C  +60.46 %RH (AHT20/21) | age 3919 ms, n 11, err 0
+[    59.328] time  time-not-set (RTC)
+[    59.329] imu   ok     a=[+0.004 +0.059 +0.993] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    59.329] light ok     als 12.52 lx  ps 12  ir 1  obj 0 | 10/s, err 0
+[    59.329] env   ok     +36.20 C  +60.46 %RH (AHT20/21) | age 4920 ms, n 11, err 0
+[    60.328] time  time-not-set (RTC)
+[    60.328] imu   ok     a=[+0.005 +0.060 +0.990] g  w=[+1.5 +0.1 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    60.328] light ok     als 12.84 lx  ps 4  ir 0  obj 0 | 10/s, err 0
+[    60.328] env   ok     +36.17 C  +60.46 %RH (AHT20/21) | age 919 ms, n 12, err 0
+[    61.328] time  time-not-set (RTC)
+[    61.328] imu   ok     a=[+0.005 +0.061 +0.994] g  w=[+1.5 +0.1 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    61.328] light ok     als 12.60 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    61.328] env   ok     +36.17 C  +60.46 %RH (AHT20/21) | age 1919 ms, n 12, err 0
+[    62.328] time  time-not-set (RTC)
+[    62.328] imu   ok     a=[+0.004 +0.061 +0.994] g  w=[+1.4 +0.1 -0.3] dps  die +41.39 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    62.328] light ok     als 12.68 lx  ps 4  ir 0  obj 0 | 10/s, err 0
+[    62.328] env   ok     +36.17 C  +60.46 %RH (AHT20/21) | age 2919 ms, n 12, err 0
+[    63.328] time  time-not-set (RTC)
+[    63.328] imu   ok     a=[+0.006 +0.061 +0.994] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    63.328] light ok     als 12.60 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    63.328] env   ok     +36.17 C  +60.46 %RH (AHT20/21) | age 3919 ms, n 12, err 0
+[    64.328] time  time-not-set (RTC)
+[    64.329] imu   ok     a=[+0.004 +0.060 +0.994] g  w=[+1.6 +0.1 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    64.329] light ok     als 12.60 lx  ps 0  ir 5  obj 0 | 10/s, err 0
+[    64.329] env   ok     +36.17 C  +60.46 %RH (AHT20/21) | age 4920 ms, n 12, err 0
+infer force OPENED 6
+[    65.186] test hook: the next 6 windows report OPENED (marked FORCED in the trace and the log)
+[    65.328] time  time-not-set (RTC)
+[    65.328] imu   ok     a=[+0.003 +0.059 +0.997] g  w=[+1.4 +0.2 -0.3] dps  die +41.38 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    65.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    65.328] env   ok     +36.10 C  +60.48 %RH (AHT20/21) | age 919 ms, n 13, err 0
+[    66.328] time  time-not-set (RTC)
+[    66.328] imu   ok     a=[+0.004 +0.062 +0.995] g  w=[+1.5 +0.0 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    66.328] light ok     als 12.52 lx  ps 7  ir 0  obj 0 | 10/s, err 0
+[    66.328] env   ok     +36.10 C  +60.48 %RH (AHT20/21) | age 1919 ms, n 13, err 0
+[    66.442] event: STATE #202 up 66.429s OPENED DISARMED | DISARMED OPENED conf 100 | peak 1001 mg, 13 lx, tilt 4 deg | placeholder model | forced
+[    67.328] time  time-not-set (RTC)
+[    67.328] imu   ok     a=[+0.004 +0.060 +0.997] g  w=[+1.5 +0.1 -0.3] dps  die +41.39 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    67.328] light ok     als 12.84 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    67.328] env   ok     +36.10 C  +60.48 %RH (AHT20/21) | age 2919 ms, n 13, err 0
+[    68.328] time  time-not-set (RTC)
+[    68.328] imu   ok     a=[+0.005 +0.059 +0.997] g  w=[+1.5 +0.1 -0.3] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    68.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    68.328] env   ok     +36.10 C  +60.48 %RH (AHT20/21) | age 3919 ms, n 13, err 0
+[    69.328] time  time-not-set (RTC)
+[    69.329] imu   ok     a=[+0.003 +0.059 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.43 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    69.329] light ok     als 12.60 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    69.329] env   ok     +36.10 C  +60.48 %RH (AHT20/21) | age 4920 ms, n 13, err 0
+[    70.328] time  time-not-set (RTC)
+[    70.328] imu   ok     a=[+0.002 +0.059 +0.992] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    70.328] light ok     als 12.60 lx  ps 7  ir 1  obj 0 | 10/s, err 0
+[    70.328] env   ok     +36.13 C  +60.50 %RH (AHT20/21) | age 919 ms, n 14, err 0
+[    71.328] time  time-not-set (RTC)
+[    71.328] imu   ok     a=[+0.004 +0.062 +0.997] g  w=[+1.4 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    71.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    71.328] env   ok     +36.13 C  +60.50 %RH (AHT20/21) | age 1919 ms, n 14, err 0
+[    72.328] time  time-not-set (RTC)
+[    72.328] imu   ok     a=[+0.003 +0.061 +0.993] g  w=[+1.4 +0.1 -0.3] dps  die +41.38 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    72.328] light ok     als 12.60 lx  ps 0  ir 3  obj 0 | 10/s, err 0
+[    72.328] env   ok     +36.13 C  +60.50 %RH (AHT20/21) | age 2919 ms, n 14, err 0
+[    73.328] time  time-not-set (RTC)
+[    73.328] imu   ok     a=[+0.006 +0.063 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    73.328] light ok     als 12.37 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    73.328] env   ok     +36.13 C  +60.50 %RH (AHT20/21) | age 3919 ms, n 14, err 0
+infer force ROUGH 6
+[    74.076] test hook: the next 6 windows report ROUGH (marked FORCED in the trace and the log)
+[    74.328] time  time-not-set (RTC)
+[    74.329] imu   ok     a=[+0.002 +0.062 +0.993] g  w=[+1.5 +0.2 -0.3] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    74.329] light ok     als 12.52 lx  ps 3  ir 1  obj 0 | 10/s, err 0
+[    74.329] env   ok     +36.13 C  +60.50 %RH (AHT20/21) | age 4920 ms, n 14, err 0
+[    75.328] time  time-not-set (RTC)
+[    75.328] imu   ok     a=[+0.004 +0.061 +0.998] g  w=[+1.5 +0.1 -0.2] dps  die +41.43 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    75.328] light ok     als 12.52 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    75.328] env   ok     +36.10 C  +60.50 %RH (AHT20/21) | age 919 ms, n 15, err 0
+[    75.442] event: STATE #203 up 75.429s ROUGH DISARMED | DISARMED ROUGH conf 100 | peak 1000 mg, 13 lx, tilt 4 deg | placeholder model | forced
+[    76.328] time  time-not-set (RTC)
+[    76.328] imu   ok     a=[+0.004 +0.058 +0.998] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    76.328] light ok     als 12.52 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    76.328] env   ok     +36.10 C  +60.50 %RH (AHT20/21) | age 1919 ms, n 15, err 0
+[    76.329] heap: free 27416 B, min-ever free 25272 B, total 65536 B; uptime 76 s
+[    76.329]   task       st prio  stack peak/alloc (B)  min-free   cpu
+[    76.329]   IDLE       R     0     104 / 508           79 %   87.21 %
+[    76.330]   Tmr Svc    B     6     112 / 1020          89 %    0.00 %
+[    76.330]   capture    B     2     280 / 2044          86 %    0.00 %
+[    76.330]   logger     B     1     884 / 2044          56 %    0.00 %
+[    76.330]   inference  B     3    1340 / 3068          56 %    0.08 %
+[    76.330]   sensor     B     4     396 / 2044          80 %    4.42 %
+[    76.330]   env        B     2     220 / 1532          85 %    0.02 %
+[    76.330]   monitor    X     1     884 / 2044          56 %    0.01 %
+[    76.330]   heartbeat  R     1     112 / 508           77 %    0.00 %
+[    76.330]   ui         B     2    1364 / 4092          66 %    4.41 %
+[    76.330]   cli        B     1     820 / 4092          79 %    0.00 %
+[    76.330]   buzzer     B     2     152 / 636           76 %    0.00 %
+[    76.331]   keys       B     3     204 / 1020          80 %    0.00 %
+[    77.328] time  time-not-set (RTC)
+[    77.328] imu   ok     a=[+0.005 +0.062 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    77.328] light ok     als 12.60 lx  ps 0  ir 3  obj 0 | 10/s, err 0
+[    77.328] env   ok     +36.10 C  +60.50 %RH (AHT20/21) | age 2919 ms, n 15, err 0
+[    78.328] time  time-not-set (RTC)
+[    78.328] imu   ok     a=[+0.002 +0.060 +0.991] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    78.328] light ok     als 12.52 lx  ps 3  ir 0  obj 0 | 10/s, err 0
+[    78.328] env   ok     +36.10 C  +60.50 %RH (AHT20/21) | age 3919 ms, n 15, err 0
+[    79.328] time  time-not-set (RTC)
+[    79.329] imu   ok     a=[+0.006 +0.061 +0.991] g  w=[+1.4 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    79.329] light ok     als 12.84 lx  ps 0  ir 5  obj 0 | 10/s, err 0
+[    79.329] env   ok     +36.10 C  +60.50 %RH (AHT20/21) | age 4920 ms, n 15, err 0
+[    80.328] time  time-not-set (RTC)
+[    80.328] imu   ok     a=[+0.003 +0.062 +0.993] g  w=[+1.4 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    80.328] light ok     als 12.60 lx  ps 1  ir 0  obj 0 | 10/s, err 0
+[    80.328] env   ok     +36.07 C  +60.52 %RH (AHT20/21) | age 919 ms, n 16, err 0
+[    81.328] time  time-not-set (RTC)
+[    81.328] imu   ok     a=[+0.005 +0.058 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    81.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    81.328] env   ok     +36.07 C  +60.52 %RH (AHT20/21) | age 1919 ms, n 16, err 0
+[    82.328] time  time-not-set (RTC)
+[    82.328] imu   ok     a=[+0.003 +0.060 +0.990] g  w=[+1.5 +0.1 -0.3] dps  die +41.41 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    82.328] light ok     als 12.60 lx  ps 1  ir 0  obj 0 | 10/s, err 0
+[    82.328] env   ok     +36.07 C  +60.52 %RH (AHT20/21) | age 2919 ms, n 16, err 0
+infer force IDLE 6
+[    83.167] test hook: the next 6 windows report IDLE (marked FORCED in the trace and the log)
+[    83.328] time  time-not-set (RTC)
+[    83.328] imu   ok     a=[+0.005 +0.060 +0.997] g  w=[+1.5 +0.1 -0.3] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    83.328] light ok     als 12.60 lx  ps 0  ir 3  obj 0 | 10/s, err 0
+[    83.328] env   ok     +36.07 C  +60.52 %RH (AHT20/21) | age 3919 ms, n 16, err 0
+[    84.328] time  time-not-set (RTC)
+[    84.329] imu   ok     a=[+0.007 +0.062 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    84.329] light ok     als 12.60 lx  ps 0  ir 1  obj 0 | 10/s, err 0
+[    84.329] env   ok     +36.07 C  +60.52 %RH (AHT20/21) | age 4920 ms, n 16, err 0
+[    84.442] event: STATE #204 up 84.429s IDLE DISARMED | DISARMED IDLE conf 100 | peak 1001 mg, 13 lx, tilt 4 deg | placeholder model | forced
+[    85.328] time  time-not-set (RTC)
+[    85.328] imu   ok     a=[+0.003 +0.062 +0.989] g  w=[+1.5 +0.2 -0.3] dps  die +41.43 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    85.328] light ok     als 12.52 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    85.328] env   ok     +36.13 C  +60.54 %RH (AHT20/21) | age 919 ms, n 17, err 0
+[    86.328] time  time-not-set (RTC)
+[    86.328] imu   ok     a=[+0.005 +0.060 +0.993] g  w=[+1.4 +0.0 -0.3] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    86.328] light ok     als 12.60 lx  ps 0  ir 4  obj 0 | 10/s, err 0
+[    86.328] env   ok     +36.13 C  +60.54 %RH (AHT20/21) | age 1919 ms, n 17, err 0
+[    87.328] time  time-not-set (RTC)
+[    87.328] imu   ok     a=[+0.004 +0.062 +0.993] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    87.328] light ok     als 12.52 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    87.328] env   ok     +36.13 C  +60.54 %RH (AHT20/21) | age 2919 ms, n 17, err 0
+[    88.328] time  time-not-set (RTC)
+[    88.328] imu   ok     a=[+0.004 +0.061 +0.993] g  w=[+1.4 +0.1 -0.3] dps  die +41.45 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    88.328] light ok     als 12.60 lx  ps 14  ir 0  obj 0 | 10/s, err 0
+[    88.328] env   ok     +36.13 C  +60.54 %RH (AHT20/21) | age 3919 ms, n 17, err 0
+[    89.328] time  time-not-set (RTC)
+[    89.329] imu   ok     a=[+0.003 +0.060 +0.993] g  w=[+1.4 +0.2 -0.2] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    89.329] light ok     als 12.68 lx  ps 10  ir 1  obj 0 | 10/s, err 0
+[    89.329] env   ok     +36.13 C  +60.54 %RH (AHT20/21) | age 4920 ms, n 17, err 0
+[    90.328] time  time-not-set (RTC)
+[    90.328] imu   ok     a=[+0.004 +0.060 +0.989] g  w=[+1.5 +0.2 -0.3] dps  die +41.45 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    90.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    90.328] env   ok     +36.13 C  +60.51 %RH (AHT20/21) | age 919 ms, n 18, err 0
+[    91.328] time  time-not-set (RTC)
+[    91.328] imu   ok     a=[+0.006 +0.061 +0.996] g  w=[+1.5 +0.1 -0.3] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    91.328] light ok     als 12.52 lx  ps 11  ir 0  obj 0 | 10/s, err 0
+[    91.328] env   ok     +36.13 C  +60.51 %RH (AHT20/21) | age 1919 ms, n 18, err 0
+prod
+[    91.959] product: mode DISARMED, state IDLE for 7 s, unread 3, code owner
+[    91.959] storage: over, timing; T 36.13 C (offset 0), RH 60.51 %; limits RH >= 70.00 % or T >= 30.00 C for 600 s
+[    92.328] time  time-not-set (RTC)
+[    92.328] imu   ok     a=[+0.006 +0.063 +0.997] g  w=[+1.5 +0.1 -0.3] dps  die +41.45 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    92.328] light ok     als 12.60 lx  ps 0  ir 3  obj 0 | 10/s, err 0
+[    92.328] env   ok     +36.13 C  +60.51 %RH (AHT20/21) | age 2919 ms, n 18, err 0
+[    93.328] time  time-not-set (RTC)
+[    93.328] imu   ok     a=[+0.005 +0.064 +0.990] g  w=[+1.4 +0.1 -0.3] dps  die +41.44 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    93.328] light ok     als 12.45 lx  ps 3  ir 0  obj 0 | 10/s, err 0
+[    93.328] env   ok     +36.13 C  +60.51 %RH (AHT20/21) | age 3919 ms, n 18, err 0
+[    94.328] time  time-not-set (RTC)
+[    94.329] imu   ok     a=[+0.004 +0.063 +0.994] g  w=[+1.5 +0.1 -0.3] dps  die +41.45 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    94.329] light ok     als 12.52 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    94.329] env   ok     +36.13 C  +60.51 %RH (AHT20/21) | age 4920 ms, n 18, err 0
+[    95.328] time  time-not-set (RTC)
+[    95.328] imu   ok     a=[+0.006 +0.059 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    95.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    95.328] env   ok     +36.17 C  +60.52 %RH (AHT20/21) | age 919 ms, n 19, err 0
+[    96.328] time  time-not-set (RTC)
+[    96.328] imu   ok     a=[+0.006 +0.062 +0.995] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    96.328] light ok     als 12.45 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[    96.328] env   ok     +36.17 C  +60.52 %RH (AHT20/21) | age 1919 ms, n 19, err 0
+[    97.328] time  time-not-set (RTC)
+[    97.328] imu   ok     a=[+0.006 +0.061 +0.996] g  w=[+1.5 +0.1 -0.4] dps  die +41.40 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    97.328] light ok     als 12.60 lx  ps 4  ir 0  obj 0 | 10/s, err 0
+[    97.328] env   ok     +36.17 C  +60.52 %RH (AHT20/21) | age 2919 ms, n 19, err 0
+[    98.328] time  time-not-set (RTC)
+[    98.328] imu   ok     a=[+0.005 +0.060 +0.992] g  w=[+1.5 +0.2 -0.3] dps  die +41.43 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    98.328] light ok     als 12.60 lx  ps 0  ir 3  obj 0 | 10/s, err 0
+[    98.328] env   ok     +36.17 C  +60.52 %RH (AHT20/21) | age 3919 ms, n 19, err 0
+[    99.328] time  time-not-set (RTC)
+[    99.329] imu   ok     a=[+0.001 +0.060 +0.994] g  w=[+1.5 +0.1 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[    99.329] light ok     als 12.60 lx  ps 5  ir 0  obj 0 | 10/s, err 0
+[    99.329] env   ok     +36.17 C  +60.52 %RH (AHT20/21) | age 4920 ms, n 19, err 0
+[   100.328] time  time-not-set (RTC)
+[   100.328] imu   ok     a=[+0.003 +0.061 +0.992] g  w=[+1.5 +0.0 -0.3] dps  die +41.42 C | 100/s, period 9999..10000 us, err 0, sat 0, overrun 0
+[   100.328] light ok     als 12.60 lx  ps 0  ir 0  obj 0 | 10/s, err 0
+[   100.328] env   ok     +36.19 C  +60.47 %RH (AHT20/21) | age 919 ms, n 20, err 0
+live off
+[   100.976] live readings off

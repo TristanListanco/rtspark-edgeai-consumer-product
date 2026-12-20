@@ -20,6 +20,9 @@ Every training and test window must come from **the RT-Spark's own sensors**, re
 2. **USB cable:** the trials stream over USB, so the cable stays connected. Use a **long, light cable**, route it out at the hinge side with a **slack loop**, and tape it to the box so it can't pull on the board. During CARRIED and ROUGH, a helper holds the laptop and walks alongside, or you carry the laptop in a bag; either way the cable must stay slack.
 3. Flash the current firmware. Close any other serial monitor (VS Code), then find the port with `pio device list` (the "STM32 STLink" entry).
 4. Put a few light objects in the box (pens, a small pouch). **Nothing fragile, no real medicine.**
+5. **LED matrix light check (once, before the first session).** The LED matrix is on the same board as the light sensor. On a desk it made no measurable difference (12.37–12.84 lx whatever it showed, `docs/evidence/m8/matrix-light-desk.log`), but inside the closed box its light could bounce back to the sensor. With the board in the lid and the lid closed, type `live on`, then `matrix demo`, and watch `als` for the 30 s of the demo. Save the console output as `docs/evidence/m4/matrix-light-box.log`.
+   - If `als` stays at the closed-box dark level for all ten indicators, nothing more is needed.
+   - If it rises while the matrix is lit, cover the matrix with opaque tape. Keep the tape on for every session and for product use, and write it in the session notes.
 
 ## 3. Recording a session
 

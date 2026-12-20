@@ -219,7 +219,7 @@ docs/                          # report, diagrams, test plan, evidence/ (logs, p
 - [x] **Inference pipeline:** window → `ks_features` (same spec as Python) → `ks_classify` → 60 % confidence threshold (UNCERTAIN) → 2-of-3 vote → decision logic (`src/app/product.c`, concept 5.1, 56 host unit checks). Clipped windows give ROUGH by rule.
 - [x] **User feedback:**
   - the LCD shows the decided state, confidence, votes, what was sensed (tilt, light, motion, peak g), the model probabilities and the action taken; four screens (status, events, storage, sensors)
-  - WS2812 colours per state and mode (alarm flashes red), buzzer patterns (care chirp, removal alert, grace ticks, alarm, fault chirp, reminder), and LED_R blinking on fault or alarm
+  - WS2812 status light per mode (revised 2026-12-20: colour = situation, rhythm = urgency; legend in the README and `matrix`), buzzer patterns (care chirp, removal alert, grace ticks, alarm, fault chirp, reminder), and LED_R blinking on fault or alarm
   - keys: acknowledge/mute, arm, disarm code, set code, calibrate (lid tilt), diagnostics (concept 5.2)
 - [x] **Logging:** RTC-timestamped events in the W25Q64 (top 1 MB: 30,720-event ring + settings), CRC-checked, read back with `log`. The microSD card is not involved, so the product runs without one.
 - [ ] **Optional comms task:** not done. The RW007 stays in reset; the product is offline by design.
@@ -278,10 +278,12 @@ Write `docs/05-test-plan.md` **before** running any test. For each test, list ID
 
 ---
 
-## M8: Report, repo, demo (Week 5) · 5 + 5 pts
+## M8: Report, repo, demo (Week 5) · 5 + 5 pts · documents ✅ 2026-12-20; **results, video, upload test and tag wait for the dataset and M7**
+
+*Written from the existing evidence: the report (`docs/06-report.md`), the README, the demo script (`docs/07-demo-script.md`) and the Q&A sheet (`docs/08-qa-rehearsal.md`). The report's dataset, model and system-test sections say "pending" and quote no numbers until `ml/train.py` and `ml/analyze_tests.py` have written them. The clean clone of `main` built with 0 warnings and passed the host and parity tests (`docs/evidence/m8/clean-clone.log`). The upload half waits for the board.*
 
 **Do**
-- [ ] **Lab report sections:**
+- [ ] **Lab report sections** (`docs/06-report.md`: all written; dataset, model metrics and M7 results pending):
   - problem and design
   - verified hardware inventory
   - architecture/block diagram
@@ -291,7 +293,7 @@ Write `docs/05-test-plan.md` **before** running any test. For each test, list ID
   - test results
   - limitations
   - technical references
-- [ ] **README contents:**
+- [x] **README contents:**
   - overview
   - hardware and exceptions
   - build/flash steps
@@ -299,16 +301,16 @@ Write `docs/05-test-plan.md` **before** running any test. For each test, list ID
   - how to reproduce training
   - troubleshooting notes
   - license and attribution for FreeRTOS, ST HAL, and any ported drivers
-- [ ] **Data and model files:** data manifest, anonymized sample data or the capture procedure, model artifacts, and training config.
-- [ ] **Demo video** showing:
+- [ ] **Data and model files:** data manifest, anonymized sample data or the capture procedure, model artifacts, and training config. *Procedure (`data/PROTOCOL.md`) and training config (`ml/train.py`, fixed search space and seed) are in the repo; the manifest, sessions, `FREEZE.json` and the trained model come with the dataset.*
+- [ ] **Demo video** (shot list in `docs/07-demo-script.md`; record after M7) showing:
   - boot and scheduler log
   - diagnostics for every verified component
   - each product class in action
   - **operation with the network disabled**
   - one failure case
-- [ ] **Clean-clone test:** clone the repo into a fresh folder, then `pio run -t upload`.
-- [ ] **Q&A rehearsal:** be ready to explain the firmware, model, hardware roles, and test results.
-- [ ] Tag `v1.0-submission`.
+- [ ] **Clean-clone test:** clone the repo into a fresh folder, then `pio run -t upload`. *Build and host tests done from a fresh clone of `main` (`docs/evidence/m8/clean-clone.log`); upload not done (board not connected). Repeat on the final commit before tagging.*
+- [ ] **Q&A rehearsal:** be ready to explain the firmware, model, hardware roles, and test results. *Sheet: `docs/08-qa-rehearsal.md`; fill in the result answers after M7.*
+- [ ] Tag `v1.0-submission` (only after the results are in).
 
 ---
 
@@ -333,14 +335,14 @@ Write `docs/05-test-plan.md` **before** running any test. For each test, list ID
 - [ ] ≥3 classes (or anomaly detection with ≥20 nominal and ≥20 abnormal test windows across 2 scenarios)
 - [ ] ≥30 training and ≥10 held-out test windows per class from separate sessions
 - [ ] Baseline vs. trained model comparison, confusion matrix, per-class precision/recall
-- [ ] ≥3 independently scheduled FreeRTOS tasks with queues/semaphores/mutexes/event groups, plus the task table
-- [ ] Primary function uses ≥2 sensing modalities, ≥1 input, ≥1 local output
-- [ ] Every present component reachable in the product or diagnostic mode, with exceptions documented
+- [x] ≥3 independently scheduled FreeRTOS tasks with queues/semaphores/mutexes/event groups, plus the task table *(11 tasks; report section 4)*
+- [x] Primary function uses ≥2 sensing modalities, ≥1 input, ≥1 local output *(IMU + light; keys; LCD, LEDs, buzzer)*
+- [x] Every present component reachable in the product or diagnostic mode, with exceptions documented *(M3 inventory section 5; instructor confirmation pending)*
 - [ ] ≥20 independent system trials per class
 - [ ] ≥50 inference timings with median and p95, plus sampling-to-response delay
 - [ ] Flash, RAM, heap, and stack high-water-mark report, plus model footprint
 - [ ] ≥15 min soak test, ≥5 min offline run, and 1 controlled failure case
 - [ ] At least one privacy, one safety, and one accessibility assessment; "experimental prototype" wording
-- [ ] ≥2 improvements backed by tests
+- [x] ≥2 improvements backed by tests *(VSQRT features −33 %, export threshold fix, SD re-detect fix: report section 7.3; I1–I3 follow in M7)*
 - [ ] Repo contents: source, `platformio.ini`, board manifest, FreeRTOSConfig, drivers, build/flash steps, license/attribution, troubleshooting notes, data manifest, model artifacts
 - [ ] Demo video, including network-disabled operation

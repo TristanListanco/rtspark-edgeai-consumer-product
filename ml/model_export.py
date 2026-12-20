@@ -3,7 +3,7 @@
 Fixes the threshold rounding: scikit-learn sends a sample left when x <= t (t is a
 midpoint such as 123.5), and the C runtime goes left when x < T. For integer features
 that means T = floor(t) + 1. emlearn writes int(t) instead, so an x equal to floor(t)
-took the other branch: 13.6 % of predictions disagreed in a test on integer data.
+took the other branch. ml/check_export.py shows the effect (docs/evidence/m5/check-export.log).
 
 The generated header holds the model tables plus metadata macros, and the baseline
 thresholds for the M6 fallback. Include it in exactly one C file (src/model/model.c).

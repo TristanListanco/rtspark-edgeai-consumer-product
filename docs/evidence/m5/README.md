@@ -44,7 +44,7 @@ The scheduler is suspended inside each run, but interrupts still run, so the max
 
 ## 4. Export correctness found during M5
 
-emlearn 0.23.2 writes a scikit-learn threshold such as 123.5 as `int(123.5) = 123` and tests `x < 123`, but scikit-learn sends `x = 123` left. In a test on integer data, the compiled C model disagreed with scikit-learn on **13.6 %** of samples. `ml/model_export.py` writes `floor(t) + 1` instead, and agreement is then 100 % for both a tree and a forest. `ml/train.py` re-checks the agreement on every training and test window, and reports the test metrics from the C model's own predictions.
+emlearn 0.23.2 writes a scikit-learn threshold such as 123.5 as `int(123.5) = 123` and tests `x < 123`, but scikit-learn sends `x = 123` left. In a first test on integer data, the compiled C model disagreed with scikit-learn on 13.6 % of samples; that run was not saved. `ml/model_export.py` writes `floor(t) + 1` instead. `ml/check_export.py` repeats the comparison with a fixed seed and saves it (`check-export.log`): emlearn as is disagrees on 1.2–2.7 % of samples, the fixed export on 0.0 %, for both a tree and a 20-tree forest. `ml/train.py` re-checks the agreement on every training and test window, and reports the test metrics from the C model's own predictions.
 
 ## 5. Reproduce
 
