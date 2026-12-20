@@ -1,0 +1,64 @@
+version
+[    18.682] version: firmware m4-capture-tools-6-g7da8293, model PLACEHOLDER (placeholder: no trained model yet, always IDLE), feature spec 1
+sd
+[    19.537] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    19.537] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    20.785] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    20.785] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    22.039] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    22.039] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    23.289] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    23.289] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    24.550] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    24.551] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    25.808] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    25.808] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    27.064] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    27.064] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    28.327] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    28.327] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    29.589] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    29.589] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    30.851] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    30.851] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    32.110] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    32.110] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    33.367] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    33.367] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    34.635] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    34.635] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    35.901] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    35.901] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    37.169] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    37.169] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    38.434] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    38.434] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    39.697] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    39.697] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    40.951] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    40.951] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    42.212] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    42.212] sd: block 0 has 0x55AA, first partition type 0xee
+sd
+[    43.477] sd: SDHC/SDXC, manufacturer 0x03, product 'SD32G', 62357504 blocks (30448 MB)
+[    43.477] sd: block 0 has 0x55AA, first partition type 0xee
+version
+[    44.745] version: firmware m4-capture-tools-6-g7da8293, model PLACEHOLDER (placeholder: no trained model yet, always IDLE), feature spec 1

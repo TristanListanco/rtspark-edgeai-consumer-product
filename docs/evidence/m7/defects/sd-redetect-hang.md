@@ -23,4 +23,6 @@
 1. Every `sd_init()` first resets the SDIO peripheral (RCC force/release reset) and re-initialises both DMA streams and the HAL handle, so a re-detect always starts from the reset state.
 2. The 4-bit switch is done with CMD55 + ACMD6 directly, then the block length is set. These are the same steps as `HAL_SD_ConfigWideBusOperation()` without the SCR read: the 4-bit bus is mandatory for SD memory cards (SD Physical Layer specification), and every command used has a bounded response timeout.
 
-T6 part (b) now completes: both re-detects answer, and the run continues to the restart test. The board check after the fix is to be saved here from the clean committed build.
+T6 part (b) now completes: both re-detects answer, and the run continues to the restart test.
+
+**Check after the fix:** `sd-redetect-after-fix.log` is the raw console of the clean build `m4-capture-tools-6-g7da8293` (card inserted). It holds `version`, then `sd` 20 times in a row, 1.2 s apart, then `version` again. All 20 re-detects read block 0 over the 4-bit bus with DMA (`block 0 has 0x55AA`), and the console still answered afterwards. The no-card path is exercised by T6 part (b) itself.
